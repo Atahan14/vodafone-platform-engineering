@@ -1,0 +1,306 @@
+========== FINAL V2 PRECHECK ==========
+2026-12-09T21:07:33+03:00
+Dockerfile: OK
+.dockerignore: OK
+app/EnvBanner.js: OK
+next.config.mjs: OK
+package.json: OK
+package-lock.json: OK
+true
+========== START V2 ENVIRONMENTS ==========
+42ee81e58f32711430a3da2c09e582aacf94b214597e169cee59eca619c62f08
+[PASS] dev health UP
+true
+[PASS] dev immutable image and security
+[PASS] Read-only: /
+[PASS] Read-only: /app
+[PASS] Read-only: /app/.next/static
+[PASS] Writable: /tmp
+[PASS] Writable: /app/.next/cache
+[PASS] Runtime process and filesystem security
+[PASS] Runtime build tools absent
+a4d523a55e6f0ea6104db9d0323fdb5052600eaabe5cce61d0e71472a9ddd908
+[PASS] test health UP
+true
+[PASS] test immutable image and security
+[PASS] Read-only: /
+[PASS] Read-only: /app
+[PASS] Read-only: /app/.next/static
+[PASS] Writable: /tmp
+[PASS] Writable: /app/.next/cache
+[PASS] Runtime process and filesystem security
+[PASS] Runtime build tools absent
+1738ad7d8b88bba97f0cbfaf7c1ff4968d807a0aaca7317750b8b38c5b15048a
+[PASS] prod health UP
+true
+[PASS] prod immutable image and security
+[PASS] Read-only: /
+[PASS] Read-only: /app
+[PASS] Read-only: /app/.next/static
+[PASS] Writable: /tmp
+[PASS] Writable: /app/.next/cache
+[PASS] Runtime process and filesystem security
+[PASS] Runtime build tools absent
+========== BACKEND DATA ==========
+true
+========== SEMANTIC HTML VALIDATION ==========
+[
+  {
+    "environment": "dev",
+    "rendered_banner": "DEV",
+    "backend_order_count": 50,
+    "rendered_order_count": 10,
+    "rendered_order_ids": [
+      "ORD-1001",
+      "ORD-1002",
+      "ORD-1003",
+      "ORD-1004",
+      "ORD-1005",
+      "ORD-1006",
+      "ORD-1007",
+      "ORD-1008",
+      "ORD-1009",
+      "ORD-1010"
+    ],
+    "status": "PASS"
+  },
+  {
+    "environment": "test",
+    "rendered_banner": "TEST",
+    "backend_order_count": 50,
+    "rendered_order_count": 10,
+    "rendered_order_ids": [
+      "ORD-1001",
+      "ORD-1002",
+      "ORD-1003",
+      "ORD-1004",
+      "ORD-1005",
+      "ORD-1006",
+      "ORD-1007",
+      "ORD-1008",
+      "ORD-1009",
+      "ORD-1010"
+    ],
+    "status": "PASS"
+  },
+  {
+    "environment": "prod",
+    "rendered_banner": "PROD",
+    "backend_order_count": 50,
+    "rendered_order_count": 10,
+    "rendered_order_ids": [
+      "ORD-1001",
+      "ORD-1002",
+      "ORD-1003",
+      "ORD-1004",
+      "ORD-1005",
+      "ORD-1006",
+      "ORD-1007",
+      "ORD-1008",
+      "ORD-1009",
+      "ORD-1010"
+    ],
+    "status": "PASS"
+  }
+]
+true
+========== SOURCE-ONLY CACHED REBUILD ==========
+Original and benchmark source checksums:
+97e768b696f05cc1bdff86b4d6440de67f28f7406643a4a29618899f4368445d  app/EnvBanner.js
+dce82732af379363397a7765e42127a000f16486d074ab4d4e0e685b0412db99  /tmp/tmp.dx1aqrCtz2/app/EnvBanner.js
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.74kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 3.7s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/node:22-alpine@sha256:750acbd93d017727b50aec1285cbc6a2a0321a87163aefc5a4fe8d0b78d35735
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 154B done
+#5 DONE 0.0s
+
+#6 [dependencies 1/4] FROM docker.io/library/node:22-alpine@sha256:750acbd93d017727b50aec1285cbc6a2a0321a87163aefc5a4fe8d0b78d35735
+#6 resolve docker.io/library/node:22-alpine@sha256:750acbd93d017727b50aec1285cbc6a2a0321a87163aefc5a4fe8d0b78d35735 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 41.90kB done
+#7 DONE 0.0s
+
+#8 [dependencies 2/4] WORKDIR /app
+#8 CACHED
+
+#9 [dependencies 3/4] COPY package.json package-lock.json ./
+#9 CACHED
+
+#10 [builder 4/9] COPY package.json package-lock.json ./
+#10 CACHED
+
+#11 [dependencies 4/4] RUN --mount=type=cache,id=vf-web-npm,target=/root/.npm,sharing=locked     npm ci --no-audit --no-fund
+#11 CACHED
+
+#12 [builder 3/9] COPY --from=dependencies /app/node_modules ./node_modules
+#12 CACHED
+
+#13 [builder 5/9] COPY next.config.mjs ./
+#13 CACHED
+
+#14 [builder 6/9] COPY app/ ./app/
+#14 DONE 0.0s
+
+#15 [builder 7/9] COPY lib/ ./lib/
+#15 DONE 0.0s
+
+#16 [builder 8/9] RUN npm test
+#16 0.755 
+#16 0.755 > web-portal@1.0.0 test
+#16 0.755 > node --test
+#16 0.755 
+#16 0.839 TAP version 13
+#16 0.939 # Subtest: formats amounts as Turkish lira
+#16 0.941 ok 1 - formats amounts as Turkish lira
+#16 0.941   ---
+#16 0.941   duration_ms: 17.93578
+#16 0.941   type: 'test'
+#16 0.941   ...
+#16 0.941 # Subtest: translates known statuses
+#16 0.942 ok 2 - translates known statuses
+#16 0.942   ---
+#16 0.942   duration_ms: 0.330578
+#16 0.942   type: 'test'
+#16 0.942   ...
+#16 0.943 # Subtest: passes unknown statuses through
+#16 0.944 ok 3 - passes unknown statuses through
+#16 0.944   ---
+#16 0.944   duration_ms: 0.171133
+#16 0.944   type: 'test'
+#16 0.944   ...
+#16 0.954 1..3
+#16 0.954 # tests 3
+#16 0.954 # suites 0
+#16 0.954 # pass 3
+#16 0.954 # fail 0
+#16 0.954 # cancelled 0
+#16 0.954 # skipped 0
+#16 0.954 # todo 0
+#16 0.954 # duration_ms 155.076256
+#16 DONE 1.0s
+
+#17 [builder 9/9] RUN npm run build
+#17 0.520 
+#17 0.520 > web-portal@1.0.0 build
+#17 0.520 > next build
+#17 0.520 
+#17 0.991 ▲ Next.js 16.5.0 (Turbopack)
+#17 1.021 ✓ Running next.config.mjs took 30ms
+#17 1.054 
+#17 1.081   Creating an optimized production build ...
+#17 3.018 ✓ Compiled successfully in 1919ms
+#17 3.023   Running TypeScript ...
+#17 3.027   Finished TypeScript in 3ms ...
+#17 3.029   Collecting page data using 3 workers ...
+#17 3.603   Generating static pages using 3 workers (0/2) ...
+#17 3.727 ✓ Generating static pages using 3 workers (2/2) in 124ms
+#17 3.733   Finalizing page optimization ...
+#17 3.957 
+#17 3.960 Route (app)
+#17 3.960 ┌ ƒ /
+#17 3.960 ├ ƒ /_not-found
+#17 3.960 └ ƒ /api/health
+#17 3.960 
+#17 3.960 
+#17 3.960 ƒ  (Dynamic)  server-rendered on demand
+#17 3.960 
+#17 DONE 4.0s
+
+#18 [runtime 3/5] RUN rm -rf /usr/local/lib/node_modules/npm         /opt/yarn-*     && rm -f /usr/local/bin/npm         /usr/local/bin/npx         /usr/local/bin/yarn         /usr/local/bin/yarnpkg         /usr/local/bin/corepack     && rm -rf /usr/local/lib/node_modules/corepack     && mkdir -p /app/.next/cache     && chgrp -R 0 /app     && chmod -R g=u /app
+#18 CACHED
+
+#19 [runtime 4/5] COPY --from=builder --chown=0:0 /app/.next/standalone ./
+#19 DONE 0.2s
+
+#20 [runtime 5/5] COPY --from=builder --chown=0:0 /app/.next/static ./.next/static
+#20 DONE 0.0s
+
+#21 exporting to image
+#21 exporting layers
+#21 exporting layers 2.3s done
+#21 exporting manifest sha256:0f16d9923f7882d21353fef803148cfddddfc00b050e51e09245387b8756d4a0 done
+#21 exporting config sha256:df741d908c2702087dd86585a983cd417a0238f317b8aa8fa98454b86c02bf42 done
+#21 exporting attestation manifest sha256:6991f4b2ea0665a36360bc1c9a6552b7ffaf72da848de0f0003e0d9d426cc3f8 done
+#21 exporting manifest list sha256:75bc84aa54f9ee50b3db665c34beec6ea2a251400e1f3020adf86dc89d96bcf2 done
+#21 naming to docker.io/library/vf-web-portal:1.0.0-v2-cache-test done
+#21 unpacking to docker.io/library/vf-web-portal:1.0.0-v2-cache-test
+#21 unpacking to docker.io/library/vf-web-portal:1.0.0-v2-cache-test 0.4s done
+#21 DONE 2.8s
+Cached build exit code: 0
+Cached build duration: 13 seconds
+========== CACHE VALIDATION ==========
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#3 CACHED
+--
+#8 [dependencies 2/4] WORKDIR /app
+#8 CACHED
+--
+#9 [dependencies 3/4] COPY package.json package-lock.json ./
+#9 CACHED
+--
+#10 [builder 4/9] COPY package.json package-lock.json ./
+#10 CACHED
+--
+#11 [dependencies 4/4] RUN --mount=type=cache,id=vf-web-npm,target=/root/.npm,sharing=locked     npm ci --no-audit --no-fund
+#11 CACHED
+--
+#12 [builder 3/9] COPY --from=dependencies /app/node_modules ./node_modules
+#12 CACHED
+--
+#13 [builder 5/9] COPY next.config.mjs ./
+#13 CACHED
+--
+#18 [runtime 3/5] RUN rm -rf /usr/local/lib/node_modules/npm         /opt/yarn-*     && rm -f /usr/local/bin/npm         /usr/local/bin/npx         /usr/local/bin/yarn         /usr/local/bin/yarnpkg         /usr/local/bin/corepack     && rm -rf /usr/local/lib/node_modules/corepack     && mkdir -p /app/.next/cache     && chgrp -R 0 /app     && chmod -R g=u /app
+#18 CACHED
+#16 0.954 # pass 3
+#16 0.954 # fail 0
+[PASS] Dependency layer reused and tests executed
+========== BUILD COMPARISON ==========
+V2 initial build: 31 seconds
+V2 cached source-only rebuild: 13 seconds
+Time saved: 18 seconds
+Time reduction: 58.06%
+Speedup: 2.38x
+========== FINAL SOURCE INTEGRITY ==========
+Dockerfile: OK
+.dockerignore: OK
+app/EnvBanner.js: OK
+next.config.mjs: OK
+package.json: OK
+package-lock.json: OK
+========== STOP OLD V1 FRONTEND CONTAINERS ==========
+vf-web-portal-v1-dev
+vf-web-portal-v1-test
+vf-web-portal-v1-prod
+========== FINAL APPLICATION STATUS ==========
+NAMES                   IMAGE                    STATUS          PORTS
+vf-web-portal-v2-prod   acec1b3ddf0b             Up 19 seconds   127.0.0.1:8096->8080/tcp
+vf-web-portal-v2-test   acec1b3ddf0b             Up 26 seconds   127.0.0.1:8095->8080/tcp
+vf-web-portal-v2-dev    acec1b3ddf0b             Up 32 seconds   127.0.0.1:8094->8080/tcp
+vf-orders-api-v3-test   vf-orders-api:1.0.0-v3   Up 49 minutes   127.0.0.1:8082->8080/tcp
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT   MEM %     NET I/O           BLOCK I/O   PIDS
+42ee81e58f32   vf-web-portal-v2-dev    0.00%     37.25MiB / 512MiB   7.28%     7.52kB / 12kB     0B / 0B     11
+a4d523a55e6f   vf-web-portal-v2-test   0.00%     37.01MiB / 512MiB   7.23%     7.24kB / 12kB     0B / 0B     11
+1738ad7d8b88   vf-web-portal-v2-prod   0.00%     36.64MiB / 512MiB   7.16%     7.03kB / 12kB     0B / 0B     11
+71611c93cbc7   vf-orders-api-v3-test   0.24%     156.4MiB / 512MiB   30.54%    75.5kB / 76.4kB   0B / 0B     29
+========== FINAL VALIDATION ==========
+Security gate: PASS
+Runtime regression: PASS
+Cached rebuild: PASS
+========== FINAL V2 VALIDATION COMPLETED ==========

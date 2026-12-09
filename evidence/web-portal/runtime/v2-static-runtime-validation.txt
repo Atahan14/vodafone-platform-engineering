@@ -1,0 +1,20 @@
+NAME="Alpine Linux"
+ID=alpine
+VERSION_ID=3.25.0
+PRETTY_NAME="Alpine Linux v3.25"
+HOME_URL="https://alpinelinux.org/"
+BUG_REPORT_URL="https://gitlab.alpinelinux.org/alpine/aports/-/issues"
+Node.js version:
+v22.24.0
+[PASS] Tool absent: npm
+[PASS] Tool absent: npx
+[PASS] Tool absent: yarn
+[PASS] Tool absent: yarnpkg
+[PASS] Tool absent: corepack
+[PASS] Tool absent: gcc
+[PASS] Tool absent: g++
+[PASS] Tool absent: make
+[PASS] Tool absent: git
+[PASS] Standalone artifacts
+========== NATIVE DEPENDENCY TEST ==========
+{"sharp":"0.35.6","vips":"8.18.8","outputBytes":97,"status":"PASS"}

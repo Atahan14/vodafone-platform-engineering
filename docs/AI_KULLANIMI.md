@@ -532,3 +532,41 @@ gerçekleştirilen çalışmaları kapsamaktadır.
 Sonraki görevlerde ortaya çıkan AI önerileri,
 hatalar ve doğrulama sonuçları bu dokümana
 eklenecektir.
+
+---
+
+## Web Portal - Additional AI Findings
+
+### Heredoc pipeline error
+
+AI generated a Python heredoc with incorrect pipe placement.
+The measurement script failed after a successful image build.
+Correcting the syntax preserved the image and 138-second result.
+
+### Missing Docker metadata
+
+AI assumed Config.User existed in all image metadata.
+Alpine inspection failed because this field was absent.
+JSON inspection with jq fallback corrected the issue.
+
+### Rejected Trixie hypothesis
+
+AI suggested Trixie as a security improvement.
+Measured results showed 83 HIGH and 1 CRITICAL findings.
+The alternative was rejected based on evidence.
+
+Distroless had one fixable glibc finding.
+Alpine had zero OS findings and 35 bundled npm findings.
+Final Alpine application scan reported zero HIGH/CRITICAL.
+
+Base and application scan scopes were distinguished.
+No vulnerabilities were suppressed.
+
+### Limitations
+
+V2 initial build reused an existing npm cache.
+Alpine lifecycle metadata warning remains unresolved.
+Build-stage npm findings remain a supply-chain concern.
+
+The operator executed all commands and supplied actual outputs.
+AI did not independently execute or attest to lab measurements.

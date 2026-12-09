@@ -1,0 +1,7 @@
+{
+  "HIGH": 24,
+  "CRITICAL": 1,
+  "total": 25,
+  "unique_vulnerability_ids": 11,
+  "fixable": 16
+}

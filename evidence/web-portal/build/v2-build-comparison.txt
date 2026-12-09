@@ -1,0 +1,5 @@
+V2 initial build: 31 seconds
+V2 cached source-only rebuild: 13 seconds
+Time saved: 18 seconds
+Time reduction: 58.06%
+Speedup: 2.38x

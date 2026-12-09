@@ -1,0 +1,11 @@
+Version: 0.77.0
+Vulnerability DB:
+  Version: 2
+  UpdatedAt: 2026-12-09 13:20:02.076774632 +0000 UTC
+  NextUpdate: 2026-12-10 13:20:02.076774263 +0000 UTC
+  DownloadedAt: 2026-12-09 17:06:30.46374473 +0000 UTC
+Java DB:
+  Version: 1
+  UpdatedAt: 2026-12-08 00:58:21.392359393 +0000 UTC
+  NextUpdate: 2026-12-11 00:58:21.392358852 +0000 UTC
+  DownloadedAt: 2026-12-08 18:57:02.518391971 +0000 UTC

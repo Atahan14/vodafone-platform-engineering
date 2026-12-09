@@ -1,0 +1,43 @@
+{
+  "bookworm_application": {
+    "HIGH": 24,
+    "CRITICAL": 1,
+    "total": 25,
+    "unique_vulnerability_ids": 11,
+    "fixable": 16
+  },
+  "trixie_base": {
+    "HIGH": 83,
+    "CRITICAL": 1,
+    "total": 84,
+    "unique_vulnerability_ids": 47,
+    "fixable": 38,
+    "no_fixed_version": 46
+  },
+  "distroless_base": {
+    "candidate": "distroless",
+    "image": "gcr.io/distroless/nodejs22-debian13:nonroot",
+    "image_id": "sha256:df9874dc88ade797f8d64afe03815591fc71eb3d8d4a86bf2bda04275b21dab1",
+    "HIGH": 1,
+    "CRITICAL": 0,
+    "total": 1,
+    "unique_vulnerability_ids": 1,
+    "fixable": 1,
+    "no_fixed_version": 0,
+    "os_findings": 1,
+    "language_findings": 0
+  },
+  "alpine_base": {
+    "candidate": "alpine",
+    "image": "node:22-alpine",
+    "image_id": "sha256:750acbd93d017727b50aec1285cbc6a2a0321a87163aefc5a4fe8d0b78d35735",
+    "HIGH": 34,
+    "CRITICAL": 1,
+    "total": 35,
+    "unique_vulnerability_ids": 34,
+    "fixable": 35,
+    "no_fixed_version": 0,
+    "os_findings": 0,
+    "language_findings": 35
+  }
+}

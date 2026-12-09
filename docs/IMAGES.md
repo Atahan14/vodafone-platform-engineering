@@ -666,3 +666,130 @@ Bu bölüm Next.js containerization, runtime
 environment configuration, build performance,
 runtime security ve vulnerability validation
 sonuçları ile tamamlanacaktır.
+
+---
+
+## Web Portal - Final Container Implementation
+
+### Architecture
+
+- Three-stage Dockerfile: dependencies, builder, runtime.
+- Node.js 22.24.0, Alpine 3.25.0, Next.js 16.5.0.
+- Base image pinned by SHA256 digest.
+- Reproducible npm ci with BuildKit dependency cache.
+- Standalone production output.
+- Runtime APP_ENV instead of build-time NEXT_PUBLIC_ENV_NAME.
+- Application business logic and dependency lock preserved.
+- Package managers and build tools absent from runtime filesystem.
+
+### Measured results
+
+| Metric | Bookworm V1 | Alpine V2 |
+|---|---:|---:|
+| Image size | 415.05 MB | 327.93 MB |
+| Initial build | 138 sec | 31 sec |
+| Unit tests | 3/3 | 3/3 |
+| HIGH | 24 | 0 |
+| CRITICAL | 1 | 0 |
+| Security gate | FAIL | PASS |
+
+Image size reduction: 87.12 MB (20.99%).
+
+### Cached rebuild
+
+- V2 initial build: 31 seconds.
+- Source-only cached rebuild: 13 seconds.
+- Improvement: 58.06%, 2.38x speedup.
+- Dependency layer reused; tests and compilation rerun.
+- Original source and final image unchanged.
+
+The initial V2 build benefited from an existing npm cache.
+V1 and V2 timings are not controlled cold-cache comparisons.
+
+### Base image evaluation
+
+| Candidate | Scope | HIGH | CRITICAL |
+|---|---|---:|---:|
+| Bookworm | Application | 24 | 1 |
+| Trixie | Base | 83 | 1 |
+| Distroless | Base | 1 | 0 |
+| Alpine | Base | 34 | 1 |
+| Alpine V2 | Application | 0 | 0 |
+
+Alpine had zero reported OS findings. Its bundled npm dependencies
+accounted for 35 findings. The final runtime excludes package managers.
+All stages use Alpine to preserve native dependency compatibility.
+
+Sharp 0.35.6 and libvips 8.18.8 successfully generated a 97-byte PNG.
+
+No vulnerabilities were ignored. Trivy scanned 19 OS packages
+and 21 Node.js packages. Alpine EOL metadata warning and build-stage
+npm vulnerabilities remain documented limitations.
+Deleted files may remain in lower image layers.
+
+Hadolint: zero errors/warnings, one informational DL3059 finding.
+Separate test and build RUN instructions are retained for diagnostics.
+
+### Runtime security
+
+All three final containers passed:
+
+- Arbitrary UID 1000750000, GID 0.
+- Read-only root filesystem.
+- All capabilities dropped.
+- NoNewPrivs and default Docker seccomp.
+- EROFS negative write tests.
+- Writable /tmp and /app/.next/cache mounts.
+- CPU limit 250m, memory limit 512 MiB.
+
+Example run command after starting orders-api on vf-case-network:
+
+    docker run --rm --network vf-case-network \
+      --user 1000750000:0 --read-only --cap-drop=ALL \
+      --security-opt=no-new-privileges:true \
+      --cpus=0.25 --memory=512m \
+      --tmpfs /tmp:rw,nosuid,nodev,size=64m,mode=1777 \
+      --tmpfs /app/.next/cache:rw,nosuid,nodev,noexec,size=64m,uid=1000750000,gid=0,mode=0770 \
+      -e APP_ENV=prod \
+      -e ORDERS_API_URL=http://orders-api:8080 \
+      -p 127.0.0.1:8080:8080 \
+      vf-web-portal:1.0.0-v2
+
+### Build once, deploy anywhere
+
+| Environment | Banner | Backend orders | Rendered rows | Result |
+|---|---|---:|---:|---|
+| DEV | DEV | 50 | 10 | PASS |
+| TEST | TEST | 50 | 10 | PASS |
+| PROD | PROD | 50 | 10 | PASS |
+
+All environments used the identical image ID with zero rebuilds.
+Semantic HTML validation compared rendered order IDs with backend data.
+
+Final image ID:
+sha256:acec1b3ddf0b4f6491c28820aabe221cb487d8ac51edeca45b3f613205714983
+
+### Final Task 1 results
+
+| Metric | Orders API V3 | Web Portal V2 |
+|---|---:|---:|
+| Image size | 503.18 MB | 327.93 MB |
+| Unit tests | 6/6 | 3/3 |
+| HIGH / CRITICAL | 0 / 0 | 0 / 0 |
+| Cached rebuild | 16 sec | 13 sec |
+| Runtime security | PASS | PASS |
+| Hadolint gate | PASS | PASS |
+
+Image sizes are Docker inspect values, not compressed transfer sizes.
+Runtime memory snapshots are not production sizing evidence.
+
+### Evidence
+
+- [Build comparison](../evidence/web-portal/build/v2-build-comparison.txt)
+- [Image size comparison](../evidence/web-portal/build/v2-image-size-comparison.txt)
+- [Candidate benchmark](../evidence/web-portal/security/all-candidates-comparison.json)
+- [Trivy report](../evidence/web-portal/security/v2-trivy-report.json)
+- [Security gate](../evidence/web-portal/security/v2-trivy-gate.log)
+- [Runtime validation](../evidence/web-portal/runtime/v2-final-validation.txt)
+- [Environment results](../evidence/web-portal/runtime/v2-multi-environment-results.json)
+- [Cached build](../evidence/web-portal/build/v2-cached-rebuild.log)

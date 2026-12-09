@@ -1,0 +1,127 @@
+[
+  {
+    "file": "build/v1-build-status.txt",
+    "original_sha256": "9893374a27b59bdb775049ff7d8cc83c4c735c93730f9711245753debb543b5e",
+    "repository_sha256": "9893374a27b59bdb775049ff7d8cc83c4c735c93730f9711245753debb543b5e"
+  },
+  {
+    "file": "build/v2-build-status.txt",
+    "original_sha256": "7b191372130808e3d58f60b125d0dffbec6b297785ffc624da9d231278d8403c",
+    "repository_sha256": "7b191372130808e3d58f60b125d0dffbec6b297785ffc624da9d231278d8403c"
+  },
+  {
+    "file": "build/v2-image-inspect.json",
+    "original_sha256": "3d4536286196480a1077cc07f64e69facb6b995eb1018bf5810fbf75a80f61bc",
+    "repository_sha256": "7c87f9f390be8d4454786e56d45d3eb21aa366dd3e7ffbc5c80b6f53acfd3708"
+  },
+  {
+    "file": "build/v2-initial-build.log",
+    "original_sha256": "435ab8444cc472035a5851855a4f96865fb587037468d458caf120974e126563",
+    "repository_sha256": "435ab8444cc472035a5851855a4f96865fb587037468d458caf120974e126563"
+  },
+  {
+    "file": "build/v2-cached-rebuild.log",
+    "original_sha256": "0dc7e89d1f12d7528cc615b6bf451a6354e72491471dc6d8bd35d44c0e1ea74a",
+    "repository_sha256": "0dc7e89d1f12d7528cc615b6bf451a6354e72491471dc6d8bd35d44c0e1ea74a"
+  },
+  {
+    "file": "build/v2-build-comparison.txt",
+    "original_sha256": "5e89cdfeb37369edd56a117d6b83ed94aff279d47ddbc12099a3c8b934971b6e",
+    "repository_sha256": "5e89cdfeb37369edd56a117d6b83ed94aff279d47ddbc12099a3c8b934971b6e"
+  },
+  {
+    "file": "build/v2-image-size-comparison.txt",
+    "original_sha256": "92afc06e7d5dc4ea275b7b61119537531e07a649463895165f9de3af4b91e03f",
+    "repository_sha256": "92afc06e7d5dc4ea275b7b61119537531e07a649463895165f9de3af4b91e03f"
+  },
+  {
+    "file": "security/v1-trivy-summary.json",
+    "original_sha256": "65851877f6fa59fb28ab1a45e601b16a9496410a92f45e16fe80855abce310fd",
+    "repository_sha256": "8b8f47d63cad4d37564cfc3203eb50e662a82c06ed90ebd088e6504455633780"
+  },
+  {
+    "file": "security/v1-trivy-gate.log",
+    "original_sha256": "31031d3fbcce5198181010d953b893ace045bd32e7fdaefee6aaaf58fde89014",
+    "repository_sha256": "31031d3fbcce5198181010d953b893ace045bd32e7fdaefee6aaaf58fde89014"
+  },
+  {
+    "file": "security/all-candidates-comparison.json",
+    "original_sha256": "d0a18a3f760ac5c98ff81fcc19bfdcb5ba8ab02915499184e5791c8e072a2cfc",
+    "repository_sha256": "716771c81131ee12089da2a9b39ffc19d30d7904b6aeee646c9315b5a2d0b0e3"
+  },
+  {
+    "file": "security/v2-trivy-report.json",
+    "original_sha256": "e4555848ed72faee7de4caae7630fb6662880c9779e659dd970370dd7420b0ac",
+    "repository_sha256": "72c4a44ca3505eee4f0ba32c4241d0add6940af32f2cda36888de2fdc22ff464"
+  },
+  {
+    "file": "security/v2-trivy-summary.json",
+    "original_sha256": "c4618675a5aadbd2b83a755c099c07aa8da1658ba4aba70fe92c3922cfa9d60a",
+    "repository_sha256": "3c01b1ae9dd2d4213f39e9f2e0172ca4489b9ae4490eb8d56e7677768151173c"
+  },
+  {
+    "file": "security/v2-trivy-targets.json",
+    "original_sha256": "9c2d10db4917d476a94315c4021eea680e397e24351396e835bbe390d58a79ff",
+    "repository_sha256": "0333a01f9d095548baf3769f48d884b989c6febd4ab52e60f92a076a59ecb8a6"
+  },
+  {
+    "file": "security/v2-trivy-gate.log",
+    "original_sha256": "75a71d74f72be8f99714e52e818b2fc9e73b34ef243954e4992d9c5d34dfbd0a",
+    "repository_sha256": "75a71d74f72be8f99714e52e818b2fc9e73b34ef243954e4992d9c5d34dfbd0a"
+  },
+  {
+    "file": "security/v2-trivy-gate-status.txt",
+    "original_sha256": "c26de83abdc9496cd1301470918ec39ecca1cf389ef0ae1c6504da1800d1c431",
+    "repository_sha256": "c26de83abdc9496cd1301470918ec39ecca1cf389ef0ae1c6504da1800d1c431"
+  },
+  {
+    "file": "security/v2-trivy-database.txt",
+    "original_sha256": "dffd6574a3e0af9a3e73462098fb2284b089464f01197aeba896f8b278e63c60",
+    "repository_sha256": "dffd6574a3e0af9a3e73462098fb2284b089464f01197aeba896f8b278e63c60"
+  },
+  {
+    "file": "runtime/v2-static-runtime-validation.txt",
+    "original_sha256": "f9614881287a830c17e677a2497c7d0453d27609094cd08303dbedee7bef521c",
+    "repository_sha256": "f9614881287a830c17e677a2497c7d0453d27609094cd08303dbedee7bef521c"
+  },
+  {
+    "file": "runtime/v2-final-validation.txt",
+    "original_sha256": "0bb0d70fc97ff2a8de13aae302b5cff571f9927feded2c8e32dc89bc9f13259f",
+    "repository_sha256": "0bb0d70fc97ff2a8de13aae302b5cff571f9927feded2c8e32dc89bc9f13259f"
+  },
+  {
+    "file": "runtime/v2-multi-environment-results.json",
+    "original_sha256": "56d5172e6bf561f8e4b666b198fc8f1ba9e7c74ccef9087cdfb9c15c8c746011",
+    "repository_sha256": "5ffe598d98a2559f071717a6482cc38386fa5df90c78921fe37b8bf943559033"
+  },
+  {
+    "file": "implementation/Dockerfile-v1",
+    "original_sha256": "bdcc1299ed1462168d05c4db1e131bf5b28b027a9a25a270ef7a941257d10b3d",
+    "repository_sha256": "bdcc1299ed1462168d05c4db1e131bf5b28b027a9a25a270ef7a941257d10b3d"
+  },
+  {
+    "file": "implementation/Dockerfile-v2",
+    "original_sha256": "71118c05bdf4a90f260b582564d528f885110e69574934e0424b64bea5515b35",
+    "repository_sha256": "71118c05bdf4a90f260b582564d528f885110e69574934e0424b64bea5515b35"
+  },
+  {
+    "file": "implementation/v2-source-sha256.txt",
+    "original_sha256": "0e8ac03ec676a1859ee41d033c260285f1284f58d7a323807ac27ae9efb914b6",
+    "repository_sha256": "0e8ac03ec676a1859ee41d033c260285f1284f58d7a323807ac27ae9efb914b6"
+  },
+  {
+    "file": "implementation/runtime-environment.patch",
+    "original_sha256": "b6d8188808cc149dda791c3f6a278f99c2ab3f64f843881234babcee8b839a0e",
+    "repository_sha256": "b6d8188808cc149dda791c3f6a278f99c2ab3f64f843881234babcee8b839a0e"
+  },
+  {
+    "file": "troubleshooting/build-measurement-script-issue.txt",
+    "original_sha256": "cd15324734ab2617fed8626c4db325aaae84624a5d7262ee3c34136c6c10686c",
+    "repository_sha256": "cd15324734ab2617fed8626c4db325aaae84624a5d7262ee3c34136c6c10686c"
+  },
+  {
+    "file": "troubleshooting/alpine-inspect-script-issue.txt",
+    "original_sha256": "6d76aca8ce236668adb8bb62d0f283ae50ee90cff487f9c9f8e2766708d90816",
+    "repository_sha256": "6d76aca8ce236668adb8bb62d0f283ae50ee90cff487f9c9f8e2766708d90816"
+  }
+]

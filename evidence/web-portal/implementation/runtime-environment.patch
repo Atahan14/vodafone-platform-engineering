@@ -1,0 +1,32 @@
+diff --git a/apps/web-portal/app/EnvBanner.js b/apps/web-portal/app/EnvBanner.js
+index f4fab37..e4be1c1 100644
+--- a/apps/web-portal/app/EnvBanner.js
++++ b/apps/web-portal/app/EnvBanner.js
+@@ -1,10 +1,11 @@
+-'use client';
++import { connection } from 'next/server';
+ 
+ const colors = { dev: '#2563eb', test: '#d97706', prod: '#dc2626' };
+ 
+-// Ortam adı build sırasında NEXT_PUBLIC_ENV_NAME değişkeninden okunur.
+-export default function EnvBanner() {
+-  const env = process.env.NEXT_PUBLIC_ENV_NAME || 'local';
++// Read the environment at request time, not during image build.
++export default async function EnvBanner() {
++  await connection();
++  const env = process.env.APP_ENV || 'local';
+   return (
+     <div style={{ background: colors[env] ?? '#4b5563', color: 'white', padding: '0.5rem 1.5rem' }}>
+       Ortam: <strong>{env.toUpperCase()}</strong>
+diff --git a/apps/web-portal/next.config.mjs b/apps/web-portal/next.config.mjs
+index 4678774..e25a6a2 100644
+--- a/apps/web-portal/next.config.mjs
++++ b/apps/web-portal/next.config.mjs
+@@ -1,4 +1,6 @@
+ /** @type {import('next').NextConfig} */
+-const nextConfig = {};
++const nextConfig = {
++  output: 'standalone',
++};
+ 
+ export default nextConfig;

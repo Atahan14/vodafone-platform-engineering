@@ -1,0 +1,6 @@
+Issue: Docker image inspect template failed.
+Cause: Config.User was absent in Alpine image metadata.
+Impact: Alpine benchmark interrupted before vulnerability scan.
+Resolution: Parse image inspection JSON with jq and a fallback.
+Existing image preserved: Yes
+Dockerfile modified: No

@@ -1,0 +1,16 @@
+[
+  {
+    "target": "sha256:acec1b3ddf0b4f6491c28820aabe221cb487d8ac51edeca45b3f613205714983 (alpine 3.25.0)",
+    "class": "os-pkgs",
+    "type": "alpine",
+    "packages": 19,
+    "vulnerabilities": 0
+  },
+  {
+    "target": "Node.js",
+    "class": "lang-pkgs",
+    "type": "node-pkg",
+    "packages": 21,
+    "vulnerabilities": 0
+  }
+]

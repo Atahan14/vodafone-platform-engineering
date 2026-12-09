@@ -1,0 +1,7 @@
+Issue: Incorrect heredoc and pipe placement
+Impact: Image size formatting and subsequent checks interrupted
+Application build exit code: 0
+Original build duration: 138 seconds
+Resolution: Place pipe and tee on the heredoc invocation line
+Rebuild required: No
+Original build artifacts preserved: Yes

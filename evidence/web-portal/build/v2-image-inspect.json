@@ -1,0 +1,13 @@
+{
+  "Id": "sha256:acec1b3ddf0b4f6491c28820aabe221cb487d8ac51edeca45b3f613205714983",
+  "Size": 327927088,
+  "Architecture": "amd64",
+  "User": "1000750000:0",
+  "Entrypoint": [
+    "docker-entrypoint.sh"
+  ],
+  "Cmd": [
+    "node",
+    "server.js"
+  ]
+}

@@ -1,0 +1,134 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.74kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 3.7s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/node:22-alpine@sha256:750acbd93d017727b50aec1285cbc6a2a0321a87163aefc5a4fe8d0b78d35735
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 154B done
+#5 DONE 0.0s
+
+#6 [dependencies 1/4] FROM docker.io/library/node:22-alpine@sha256:750acbd93d017727b50aec1285cbc6a2a0321a87163aefc5a4fe8d0b78d35735
+#6 resolve docker.io/library/node:22-alpine@sha256:750acbd93d017727b50aec1285cbc6a2a0321a87163aefc5a4fe8d0b78d35735 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 41.90kB done
+#7 DONE 0.0s
+
+#8 [dependencies 2/4] WORKDIR /app
+#8 CACHED
+
+#9 [dependencies 3/4] COPY package.json package-lock.json ./
+#9 CACHED
+
+#10 [builder 4/9] COPY package.json package-lock.json ./
+#10 CACHED
+
+#11 [dependencies 4/4] RUN --mount=type=cache,id=vf-web-npm,target=/root/.npm,sharing=locked     npm ci --no-audit --no-fund
+#11 CACHED
+
+#12 [builder 3/9] COPY --from=dependencies /app/node_modules ./node_modules
+#12 CACHED
+
+#13 [builder 5/9] COPY next.config.mjs ./
+#13 CACHED
+
+#14 [builder 6/9] COPY app/ ./app/
+#14 DONE 0.0s
+
+#15 [builder 7/9] COPY lib/ ./lib/
+#15 DONE 0.0s
+
+#16 [builder 8/9] RUN npm test
+#16 0.755 
+#16 0.755 > web-portal@1.0.0 test
+#16 0.755 > node --test
+#16 0.755 
+#16 0.839 TAP version 13
+#16 0.939 # Subtest: formats amounts as Turkish lira
+#16 0.941 ok 1 - formats amounts as Turkish lira
+#16 0.941   ---
+#16 0.941   duration_ms: 17.93578
+#16 0.941   type: 'test'
+#16 0.941   ...
+#16 0.941 # Subtest: translates known statuses
+#16 0.942 ok 2 - translates known statuses
+#16 0.942   ---
+#16 0.942   duration_ms: 0.330578
+#16 0.942   type: 'test'
+#16 0.942   ...
+#16 0.943 # Subtest: passes unknown statuses through
+#16 0.944 ok 3 - passes unknown statuses through
+#16 0.944   ---
+#16 0.944   duration_ms: 0.171133
+#16 0.944   type: 'test'
+#16 0.944   ...
+#16 0.954 1..3
+#16 0.954 # tests 3
+#16 0.954 # suites 0
+#16 0.954 # pass 3
+#16 0.954 # fail 0
+#16 0.954 # cancelled 0
+#16 0.954 # skipped 0
+#16 0.954 # todo 0
+#16 0.954 # duration_ms 155.076256
+#16 DONE 1.0s
+
+#17 [builder 9/9] RUN npm run build
+#17 0.520 
+#17 0.520 > web-portal@1.0.0 build
+#17 0.520 > next build
+#17 0.520 
+#17 0.991 ▲ Next.js 16.5.0 (Turbopack)
+#17 1.021 ✓ Running next.config.mjs took 30ms
+#17 1.054 
+#17 1.081   Creating an optimized production build ...
+#17 3.018 ✓ Compiled successfully in 1919ms
+#17 3.023   Running TypeScript ...
+#17 3.027   Finished TypeScript in 3ms ...
+#17 3.029   Collecting page data using 3 workers ...
+#17 3.603   Generating static pages using 3 workers (0/2) ...
+#17 3.727 ✓ Generating static pages using 3 workers (2/2) in 124ms
+#17 3.733   Finalizing page optimization ...
+#17 3.957 
+#17 3.960 Route (app)
+#17 3.960 ┌ ƒ /
+#17 3.960 ├ ƒ /_not-found
+#17 3.960 └ ƒ /api/health
+#17 3.960 
+#17 3.960 
+#17 3.960 ƒ  (Dynamic)  server-rendered on demand
+#17 3.960 
+#17 DONE 4.0s
+
+#18 [runtime 3/5] RUN rm -rf /usr/local/lib/node_modules/npm         /opt/yarn-*     && rm -f /usr/local/bin/npm         /usr/local/bin/npx         /usr/local/bin/yarn         /usr/local/bin/yarnpkg         /usr/local/bin/corepack     && rm -rf /usr/local/lib/node_modules/corepack     && mkdir -p /app/.next/cache     && chgrp -R 0 /app     && chmod -R g=u /app
+#18 CACHED
+
+#19 [runtime 4/5] COPY --from=builder --chown=0:0 /app/.next/standalone ./
+#19 DONE 0.2s
+
+#20 [runtime 5/5] COPY --from=builder --chown=0:0 /app/.next/static ./.next/static
+#20 DONE 0.0s
+
+#21 exporting to image
+#21 exporting layers
+#21 exporting layers 2.3s done
+#21 exporting manifest sha256:0f16d9923f7882d21353fef803148cfddddfc00b050e51e09245387b8756d4a0 done
+#21 exporting config sha256:df741d908c2702087dd86585a983cd417a0238f317b8aa8fa98454b86c02bf42 done
+#21 exporting attestation manifest sha256:6991f4b2ea0665a36360bc1c9a6552b7ffaf72da848de0f0003e0d9d426cc3f8 done
+#21 exporting manifest list sha256:75bc84aa54f9ee50b3db665c34beec6ea2a251400e1f3020adf86dc89d96bcf2 done
+#21 naming to docker.io/library/vf-web-portal:1.0.0-v2-cache-test done
+#21 unpacking to docker.io/library/vf-web-portal:1.0.0-v2-cache-test
+#21 unpacking to docker.io/library/vf-web-portal:1.0.0-v2-cache-test 0.4s done
+#21 DONE 2.8s

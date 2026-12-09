@@ -1,0 +1,4 @@
+V1 image: 415.05 MB
+V2 image: 327.93 MB
+Size difference: 87.12 MB
+Size reduction: 20.99%
