@@ -1,0 +1,15 @@
+{
+  "before": {
+    "HIGH": 3,
+    "CRITICAL": 0,
+    "total": 3,
+    "fixable": 3
+  },
+  "after": {
+    "HIGH": 0,
+    "CRITICAL": 0,
+    "total": 0,
+    "fixable": 0
+  },
+  "removed_findings": 3
+}

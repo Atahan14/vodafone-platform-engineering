@@ -1,0 +1,250 @@
+6:
+2026-12-08 19:07:38
+Full thread dump OpenJDK 64-Bit Server VM (21.0.13.1+2-LTS mixed mode, sharing)
+                 JDK version: OpenJDK Runtime Environment Temurin-21.0.13.1+2 (21.0.13.1+2) (build 21.0.13.1+2-LTS)
+
+Threads class SMR info:
+_java_thread_list=0x000073fb74002040, length=15, elements={
+0x000073fbfc02b090, 0x000073fbfc144700, 0x000073fbfc145c70, 0x000073fbfc147400,
+0x000073fbfc148a40, 0x000073fbfc149fe0, 0x000073fbfc14bb20, 0x000073fbfc14d1e0,
+0x000073fbfc1ce0c0, 0x000073fbfc1d1510, 0x000073fbfd6549b0, 0x000073fbfd6550c0,
+0x000073fbfd670500, 0x000073fbfd671260, 0x000073fb74000ff0
+}
+
+"main" #1 [143] prio=5 os_prio=0 cpu=4043.23ms elapsed=506.32s tid=0x000073fbfc02b090 nid=143 waiting on condition  [0x000073fc02b47000]
+   java.lang.Thread.State: WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13.1/Native Method)
+	at java.util.concurrent.locks.LockSupport.park(java.base@21.0.13.1/LockSupport.java:371)
+	at org.eclipse.aether.util.concurrency.RunnableErrorForwarder.awaitTerminationOfAllRunnables(RunnableErrorForwarder.java:108)
+	at org.eclipse.aether.util.concurrency.RunnableErrorForwarder.await(RunnableErrorForwarder.java:84)
+	at org.eclipse.aether.connector.basic.BasicRepositoryConnector.get(BasicRepositoryConnector.java:267)
+	at org.eclipse.aether.internal.impl.DefaultArtifactResolver.performDownloads(DefaultArtifactResolver.java:550)
+	at org.eclipse.aether.internal.impl.DefaultArtifactResolver.resolve(DefaultArtifactResolver.java:450)
+	at org.eclipse.aether.internal.impl.DefaultArtifactResolver.resolveArtifacts(DefaultArtifactResolver.java:261)
+	at org.eclipse.aether.internal.impl.DefaultRepositorySystem.resolveDependencies(DefaultRepositorySystem.java:353)
+	at org.apache.maven.plugin.surefire.SurefireDependencyResolver.resolveDependencies(SurefireDependencyResolver.java:168)
+	at org.apache.maven.plugin.surefire.SurefireDependencyResolver.resolveDependencies(SurefireDependencyResolver.java:144)
+	at org.apache.maven.plugin.surefire.SurefireDependencyResolver.getProviderClasspath(SurefireDependencyResolver.java:188)
+	at org.apache.maven.plugin.surefire.SurefireDependencyResolver.getProviderClasspathAsMap(SurefireDependencyResolver.java:201)
+	at org.apache.maven.plugin.surefire.AbstractSurefireMojo$JUnitPlatformProviderInfo.getProviderClasspath(AbstractSurefireMojo.java:3246)
+	at org.apache.maven.plugin.surefire.AbstractSurefireMojo.newStartupConfigWithClasspath(AbstractSurefireMojo.java:2005)
+	at org.apache.maven.plugin.surefire.AbstractSurefireMojo.createStartupConfiguration(AbstractSurefireMojo.java:1991)
+	at org.apache.maven.plugin.surefire.AbstractSurefireMojo.createForkStarter(AbstractSurefireMojo.java:2451)
+	at org.apache.maven.plugin.surefire.AbstractSurefireMojo.executeProvider(AbstractSurefireMojo.java:1475)
+	at org.apache.maven.plugin.surefire.AbstractSurefireMojo.executeAfterPreconditionsChecked(AbstractSurefireMojo.java:1258)
+	at org.apache.maven.plugin.surefire.AbstractSurefireMojo.execute(AbstractSurefireMojo.java:1092)
+	at org.apache.maven.plugin.DefaultBuildPluginManager.executeMojo(DefaultBuildPluginManager.java:126)
+	at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute2(MojoExecutor.java:328)
+	at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute(MojoExecutor.java:316)
+	at org.apache.maven.lifecycle.internal.MojoExecutor.execute(MojoExecutor.java:212)
+	at org.apache.maven.lifecycle.internal.MojoExecutor.execute(MojoExecutor.java:174)
+	at org.apache.maven.lifecycle.internal.MojoExecutor.access$000(MojoExecutor.java:75)
+	at org.apache.maven.lifecycle.internal.MojoExecutor$1.run(MojoExecutor.java:162)
+	at org.apache.maven.plugin.DefaultMojosExecutionStrategy.execute(DefaultMojosExecutionStrategy.java:39)
+	at org.apache.maven.lifecycle.internal.MojoExecutor.execute(MojoExecutor.java:159)
+	at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject(LifecycleModuleBuilder.java:105)
+	at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject(LifecycleModuleBuilder.java:73)
+	at org.apache.maven.lifecycle.internal.builder.singlethreaded.SingleThreadedBuilder.build(SingleThreadedBuilder.java:53)
+	at org.apache.maven.lifecycle.internal.LifecycleStarter.execute(LifecycleStarter.java:118)
+	at org.apache.maven.DefaultMaven.doExecute(DefaultMaven.java:261)
+	at org.apache.maven.DefaultMaven.doExecute(DefaultMaven.java:173)
+	at org.apache.maven.DefaultMaven.execute(DefaultMaven.java:101)
+	at org.apache.maven.cli.MavenCli.execute(MavenCli.java:919)
+	at org.apache.maven.cli.MavenCli.doMain(MavenCli.java:285)
+	at org.apache.maven.cli.MavenCli.main(MavenCli.java:207)
+	at java.lang.invoke.DirectMethodHandle$Holder.invokeStatic(java.base@21.0.13.1/DirectMethodHandle$Holder)
+	at java.lang.invoke.LambdaForm$MH/0x000073fb8c009400.invoke(java.base@21.0.13.1/LambdaForm$MH)
+	at java.lang.invoke.LambdaForm$MH/0x000073fb8c009800.invokeExact_MT(java.base@21.0.13.1/LambdaForm$MH)
+	at jdk.internal.reflect.DirectMethodHandleAccessor.invokeImpl(java.base@21.0.13.1/DirectMethodHandleAccessor.java:155)
+	at jdk.internal.reflect.DirectMethodHandleAccessor.invoke(java.base@21.0.13.1/DirectMethodHandleAccessor.java:103)
+	at java.lang.reflect.Method.invoke(java.base@21.0.13.1/Method.java:580)
+	at org.codehaus.plexus.classworlds.launcher.Launcher.launchEnhanced(Launcher.java:255)
+	at org.codehaus.plexus.classworlds.launcher.Launcher.launch(Launcher.java:201)
+	at org.codehaus.plexus.classworlds.launcher.Launcher.mainWithExitCode(Launcher.java:362)
+	at org.codehaus.plexus.classworlds.launcher.Launcher.main(Launcher.java:314)
+
+"Reference Handler" #9 [151] daemon prio=10 os_prio=0 cpu=1.80ms elapsed=506.30s tid=0x000073fbfc144700 nid=151 waiting on condition  [0x000073fc00d0e000]
+   java.lang.Thread.State: RUNNABLE
+	at java.lang.ref.Reference.waitForReferencePendingList(java.base@21.0.13.1/Native Method)
+	at java.lang.ref.Reference.processPendingReferences(java.base@21.0.13.1/Reference.java:246)
+	at java.lang.ref.Reference$ReferenceHandler.run(java.base@21.0.13.1/Reference.java:208)
+
+"Finalizer" #10 [152] daemon prio=8 os_prio=0 cpu=0.46ms elapsed=506.30s tid=0x000073fbfc145c70 nid=152 in Object.wait()  [0x000073fc00c0e000]
+   java.lang.Thread.State: WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@21.0.13.1/Native Method)
+	- waiting on <0x0000000084a95cb0> (a java.lang.ref.NativeReferenceQueue$Lock)
+	at java.lang.Object.wait(java.base@21.0.13.1/Object.java:366)
+	at java.lang.Object.wait(java.base@21.0.13.1/Object.java:339)
+	at java.lang.ref.NativeReferenceQueue.await(java.base@21.0.13.1/NativeReferenceQueue.java:48)
+	at java.lang.ref.ReferenceQueue.remove0(java.base@21.0.13.1/ReferenceQueue.java:158)
+	at java.lang.ref.NativeReferenceQueue.remove(java.base@21.0.13.1/NativeReferenceQueue.java:89)
+	- locked <0x0000000084a95cb0> (a java.lang.ref.NativeReferenceQueue$Lock)
+	at java.lang.ref.Finalizer$FinalizerThread.run(java.base@21.0.13.1/Finalizer.java:173)
+
+"Signal Dispatcher" #11 [153] daemon prio=9 os_prio=0 cpu=0.42ms elapsed=506.29s tid=0x000073fbfc147400 nid=153 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Service Thread" #12 [154] daemon prio=9 os_prio=0 cpu=0.59ms elapsed=506.29s tid=0x000073fbfc148a40 nid=154 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Monitor Deflation Thread" #13 [155] daemon prio=9 os_prio=0 cpu=123.54ms elapsed=506.29s tid=0x000073fbfc149fe0 nid=155 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"C2 CompilerThread0" #14 [156] daemon prio=9 os_prio=0 cpu=3410.61ms elapsed=506.29s tid=0x000073fbfc14bb20 nid=156 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+   No compile task
+
+"C1 CompilerThread0" #16 [157] daemon prio=9 os_prio=0 cpu=1936.10ms elapsed=506.29s tid=0x000073fbfc14d1e0 nid=157 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+   No compile task
+
+"Notification Thread" #17 [158] daemon prio=9 os_prio=0 cpu=0.14ms elapsed=506.29s tid=0x000073fbfc1ce0c0 nid=158 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Common-Cleaner" #18 [159] daemon prio=8 os_prio=0 cpu=2.28ms elapsed=506.28s tid=0x000073fbfc1d1510 nid=159 waiting on condition  [0x000073fc0043e000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13.1/Native Method)
+	- parking to wait for  <0x0000000084a95ea8> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13.1/LockSupport.java:269)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(java.base@21.0.13.1/AbstractQueuedSynchronizer.java:1886)
+	at java.lang.ref.ReferenceQueue.await(java.base@21.0.13.1/ReferenceQueue.java:71)
+	at java.lang.ref.ReferenceQueue.remove0(java.base@21.0.13.1/ReferenceQueue.java:143)
+	at java.lang.ref.ReferenceQueue.remove(java.base@21.0.13.1/ReferenceQueue.java:218)
+	at jdk.internal.ref.CleanerImpl.run(java.base@21.0.13.1/CleanerImpl.java:140)
+	at java.lang.Thread.runWith(java.base@21.0.13.1/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13.1/Thread.java:1583)
+	at jdk.internal.misc.InnocuousThread.run(java.base@21.0.13.1/InnocuousThread.java:186)
+
+"BasicRepositoryConnector-repo.maven.apache.org-0-0" #27 [170] daemon prio=5 os_prio=0 cpu=21.10ms elapsed=497.31s tid=0x000073fbfd6549b0 nid=170 waiting on condition  [0x000073fc001fd000]
+   java.lang.Thread.State: WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13.1/Native Method)
+	- parking to wait for  <0x000000008b7117b8> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.util.concurrent.locks.LockSupport.park(java.base@21.0.13.1/LockSupport.java:371)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(java.base@21.0.13.1/AbstractQueuedSynchronizer.java:519)
+	at java.util.concurrent.ForkJoinPool.unmanagedBlock(java.base@21.0.13.1/ForkJoinPool.java:3780)
+	at java.util.concurrent.ForkJoinPool.managedBlock(java.base@21.0.13.1/ForkJoinPool.java:3725)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(java.base@21.0.13.1/AbstractQueuedSynchronizer.java:1746)
+	at java.util.concurrent.LinkedBlockingQueue.take(java.base@21.0.13.1/LinkedBlockingQueue.java:435)
+	at java.util.concurrent.ThreadPoolExecutor.getTask(java.base@21.0.13.1/ThreadPoolExecutor.java:1070)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(java.base@21.0.13.1/ThreadPoolExecutor.java:1130)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(java.base@21.0.13.1/ThreadPoolExecutor.java:642)
+	at java.lang.Thread.runWith(java.base@21.0.13.1/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13.1/Thread.java:1583)
+
+"BasicRepositoryConnector-repo.maven.apache.org-0-1" #28 [171] daemon prio=5 os_prio=0 cpu=33.66ms elapsed=497.31s tid=0x000073fbfd6550c0 nid=171 waiting on condition  [0x000073fbe0112000]
+   java.lang.Thread.State: WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13.1/Native Method)
+	- parking to wait for  <0x000000008b7117b8> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.util.concurrent.locks.LockSupport.park(java.base@21.0.13.1/LockSupport.java:371)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(java.base@21.0.13.1/AbstractQueuedSynchronizer.java:519)
+	at java.util.concurrent.ForkJoinPool.unmanagedBlock(java.base@21.0.13.1/ForkJoinPool.java:3780)
+	at java.util.concurrent.ForkJoinPool.managedBlock(java.base@21.0.13.1/ForkJoinPool.java:3725)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(java.base@21.0.13.1/AbstractQueuedSynchronizer.java:1746)
+	at java.util.concurrent.LinkedBlockingQueue.take(java.base@21.0.13.1/LinkedBlockingQueue.java:435)
+	at java.util.concurrent.ThreadPoolExecutor.getTask(java.base@21.0.13.1/ThreadPoolExecutor.java:1070)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(java.base@21.0.13.1/ThreadPoolExecutor.java:1130)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(java.base@21.0.13.1/ThreadPoolExecutor.java:642)
+	at java.lang.Thread.runWith(java.base@21.0.13.1/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13.1/Thread.java:1583)
+
+"BasicRepositoryConnector-repo.maven.apache.org-0-2" #29 [172] daemon prio=5 os_prio=0 cpu=24.59ms elapsed=497.31s tid=0x000073fbfd670500 nid=172 runnable  [0x000073fb8affd000]
+   java.lang.Thread.State: RUNNABLE
+	at sun.nio.ch.Net.poll(java.base@21.0.13.1/Native Method)
+	at sun.nio.ch.NioSocketImpl.park(java.base@21.0.13.1/NioSocketImpl.java:191)
+	at sun.nio.ch.NioSocketImpl.timedRead(java.base@21.0.13.1/NioSocketImpl.java:280)
+	at sun.nio.ch.NioSocketImpl.implRead(java.base@21.0.13.1/NioSocketImpl.java:304)
+	at sun.nio.ch.NioSocketImpl.read(java.base@21.0.13.1/NioSocketImpl.java:346)
+	at sun.nio.ch.NioSocketImpl$1.read(java.base@21.0.13.1/NioSocketImpl.java:796)
+	at java.net.Socket$SocketInputStream.read(java.base@21.0.13.1/Socket.java:1099)
+	at sun.security.ssl.SSLSocketInputRecord.read(java.base@21.0.13.1/SSLSocketInputRecord.java:489)
+	at sun.security.ssl.SSLSocketInputRecord.readFully(java.base@21.0.13.1/SSLSocketInputRecord.java:472)
+	at sun.security.ssl.SSLSocketInputRecord.decodeInputRecord(java.base@21.0.13.1/SSLSocketInputRecord.java:243)
+	at sun.security.ssl.SSLSocketInputRecord.decode(java.base@21.0.13.1/SSLSocketInputRecord.java:181)
+	at sun.security.ssl.SSLTransport.decode(java.base@21.0.13.1/SSLTransport.java:111)
+	at sun.security.ssl.SSLSocketImpl.decode(java.base@21.0.13.1/SSLSocketImpl.java:1508)
+	at sun.security.ssl.SSLSocketImpl.readApplicationRecord(java.base@21.0.13.1/SSLSocketImpl.java:1479)
+	at sun.security.ssl.SSLSocketImpl$AppInputStream.read(java.base@21.0.13.1/SSLSocketImpl.java:1066)
+	at org.apache.http.impl.io.SessionInputBufferImpl.streamRead(SessionInputBufferImpl.java:137)
+	at org.apache.http.impl.io.SessionInputBufferImpl.read(SessionInputBufferImpl.java:197)
+	at org.apache.http.impl.io.ContentLengthInputStream.read(ContentLengthInputStream.java:176)
+	at org.apache.http.conn.EofSensorInputStream.read(EofSensorInputStream.java:135)
+	at org.apache.http.conn.EofSensorInputStream.read(EofSensorInputStream.java:148)
+	at org.eclipse.aether.spi.connector.transport.AbstractTransporter.copy(AbstractTransporter.java:164)
+	at org.eclipse.aether.spi.connector.transport.AbstractTransporter.utilGet(AbstractTransporter.java:95)
+	at org.eclipse.aether.transport.http.HttpTransporter.access$300(HttpTransporter.java:113)
+	at org.eclipse.aether.transport.http.HttpTransporter$EntityGetter.handle(HttpTransporter.java:724)
+	at org.eclipse.aether.transport.http.HttpTransporter.execute(HttpTransporter.java:534)
+	at org.eclipse.aether.transport.http.HttpTransporter.implGet(HttpTransporter.java:479)
+	at org.eclipse.aether.spi.connector.transport.AbstractTransporter.get(AbstractTransporter.java:64)
+	at org.eclipse.aether.connector.basic.BasicRepositoryConnector$GetTaskRunner.runTask(BasicRepositoryConnector.java:484)
+	at org.eclipse.aether.connector.basic.BasicRepositoryConnector$TaskRunner.run(BasicRepositoryConnector.java:416)
+	at org.eclipse.aether.util.concurrency.RunnableErrorForwarder.lambda$wrap$0(RunnableErrorForwarder.java:66)
+	at org.eclipse.aether.util.concurrency.RunnableErrorForwarder$$Lambda/0x000073fb8c487ba0.run(Unknown Source)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(java.base@21.0.13.1/ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(java.base@21.0.13.1/ThreadPoolExecutor.java:642)
+	at java.lang.Thread.runWith(java.base@21.0.13.1/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13.1/Thread.java:1583)
+
+"BasicRepositoryConnector-repo.maven.apache.org-0-3" #30 [173] daemon prio=5 os_prio=0 cpu=19.17ms elapsed=497.31s tid=0x000073fbfd671260 nid=173 runnable  [0x000073fb8aefd000]
+   java.lang.Thread.State: RUNNABLE
+	at sun.nio.ch.Net.poll(java.base@21.0.13.1/Native Method)
+	at sun.nio.ch.NioSocketImpl.park(java.base@21.0.13.1/NioSocketImpl.java:191)
+	at sun.nio.ch.NioSocketImpl.timedRead(java.base@21.0.13.1/NioSocketImpl.java:280)
+	at sun.nio.ch.NioSocketImpl.implRead(java.base@21.0.13.1/NioSocketImpl.java:304)
+	at sun.nio.ch.NioSocketImpl.read(java.base@21.0.13.1/NioSocketImpl.java:346)
+	at sun.nio.ch.NioSocketImpl$1.read(java.base@21.0.13.1/NioSocketImpl.java:796)
+	at java.net.Socket$SocketInputStream.read(java.base@21.0.13.1/Socket.java:1099)
+	at sun.security.ssl.SSLSocketInputRecord.read(java.base@21.0.13.1/SSLSocketInputRecord.java:489)
+	at sun.security.ssl.SSLSocketInputRecord.readFully(java.base@21.0.13.1/SSLSocketInputRecord.java:472)
+	at sun.security.ssl.SSLSocketInputRecord.decodeInputRecord(java.base@21.0.13.1/SSLSocketInputRecord.java:243)
+	at sun.security.ssl.SSLSocketInputRecord.decode(java.base@21.0.13.1/SSLSocketInputRecord.java:181)
+	at sun.security.ssl.SSLTransport.decode(java.base@21.0.13.1/SSLTransport.java:111)
+	at sun.security.ssl.SSLSocketImpl.decode(java.base@21.0.13.1/SSLSocketImpl.java:1508)
+	at sun.security.ssl.SSLSocketImpl.readApplicationRecord(java.base@21.0.13.1/SSLSocketImpl.java:1479)
+	at sun.security.ssl.SSLSocketImpl$AppInputStream.read(java.base@21.0.13.1/SSLSocketImpl.java:1066)
+	at org.apache.http.impl.io.SessionInputBufferImpl.streamRead(SessionInputBufferImpl.java:137)
+	at org.apache.http.impl.io.SessionInputBufferImpl.read(SessionInputBufferImpl.java:197)
+	at org.apache.http.impl.io.ContentLengthInputStream.read(ContentLengthInputStream.java:176)
+	at org.apache.http.conn.EofSensorInputStream.read(EofSensorInputStream.java:135)
+	at org.apache.http.conn.EofSensorInputStream.read(EofSensorInputStream.java:148)
+	at org.eclipse.aether.spi.connector.transport.AbstractTransporter.copy(AbstractTransporter.java:164)
+	at org.eclipse.aether.spi.connector.transport.AbstractTransporter.utilGet(AbstractTransporter.java:95)
+	at org.eclipse.aether.transport.http.HttpTransporter.access$300(HttpTransporter.java:113)
+	at org.eclipse.aether.transport.http.HttpTransporter$EntityGetter.handle(HttpTransporter.java:724)
+	at org.eclipse.aether.transport.http.HttpTransporter.execute(HttpTransporter.java:534)
+	at org.eclipse.aether.transport.http.HttpTransporter.implGet(HttpTransporter.java:479)
+	at org.eclipse.aether.spi.connector.transport.AbstractTransporter.get(AbstractTransporter.java:64)
+	at org.eclipse.aether.connector.basic.BasicRepositoryConnector$GetTaskRunner.runTask(BasicRepositoryConnector.java:484)
+	at org.eclipse.aether.connector.basic.BasicRepositoryConnector$TaskRunner.run(BasicRepositoryConnector.java:416)
+	at org.eclipse.aether.util.concurrency.RunnableErrorForwarder.lambda$wrap$0(RunnableErrorForwarder.java:66)
+	at org.eclipse.aether.util.concurrency.RunnableErrorForwarder$$Lambda/0x000073fb8c487ba0.run(Unknown Source)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(java.base@21.0.13.1/ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(java.base@21.0.13.1/ThreadPoolExecutor.java:642)
+	at java.lang.Thread.runWith(java.base@21.0.13.1/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13.1/Thread.java:1583)
+
+"Attach Listener" #31 [194] daemon prio=9 os_prio=0 cpu=0.49ms elapsed=0.10s tid=0x000073fb74000ff0 nid=194 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"GC Thread#3" os_prio=0 cpu=28.13ms elapsed=505.67s tid=0x000073fb7800eee0 nid=164 runnable  
+
+"GC Thread#2" os_prio=0 cpu=54.87ms elapsed=505.94s tid=0x000073fb780073f0 nid=163 runnable  
+
+"GC Thread#1" os_prio=0 cpu=46.58ms elapsed=505.94s tid=0x000073fb78006b80 nid=162 runnable  
+
+"VM Thread" os_prio=0 cpu=46.35ms elapsed=506.30s tid=0x000073fbfc13afd0 nid=150 runnable  
+
+"VM Periodic Task Thread" os_prio=0 cpu=612.20ms elapsed=506.30s tid=0x000073fbfc129280 nid=149 waiting on condition  
+
+"G1 Service" os_prio=0 cpu=37.02ms elapsed=506.31s tid=0x000073fbfc116c00 nid=148 runnable  
+
+"G1 Refine#0" os_prio=0 cpu=752.31ms elapsed=506.31s tid=0x000073fbfc115c40 nid=147 runnable  
+
+"G1 Conc#0" os_prio=0 cpu=77.83ms elapsed=506.32s tid=0x000073fbfc093b90 nid=146 runnable  
+
+"G1 Main Marker" os_prio=0 cpu=0.62ms elapsed=506.32s tid=0x000073fbfc092bf0 nid=145 runnable  
+
+"GC Thread#0" os_prio=0 cpu=53.74ms elapsed=506.32s tid=0x000073fbfc081f30 nid=144 runnable  
+
+JNI global refs: 18, weak refs: 0
+

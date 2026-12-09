@@ -1,0 +1,233 @@
+========== SOURCE INTEGRITY ==========
+========== ORIGINAL IMAGE IDENTITIES ==========
+V1: sha256:594967a0fae0f912a2bb2ce2b3302f920a11fdfa47272e7aabbc6b0063447790
+V2: sha256:e4d212861eb4f07b3cbb2224911dc018aca8f958c528e3d53fa65e46affad2db
+========== CREATE ISOLATED BUILD CONTEXT ==========
+========== SOURCE HASH BEFORE CHANGE ==========
+38fa50393f9c60511e73ee49290aafd689bea06b37ec713ba5464017e62cee0d  src/main/java/com/example/orders/OrdersApplication.java
+========== COMMENT ONLY CHANGE ==========
+========== SOURCE HASH AFTER CHANGE ==========
+41fd0a5fdc7c2cfcf625fca552a4e3fed489aa5b25ee70978c2c9db977c60034  src/main/java/com/example/orders/OrdersApplication.java
+========== VERIFY BUILD CONFIGURATION ==========
+[PASS] Build configuration unchanged
+========== INITIAL V2 BUILD DURATION ==========
+847 seconds
+========== START V2 CACHED REBUILD ==========
+2026-12-09T20:01:09+03:00
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.44kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 2.5s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/eclipse-temurin:21-jdk-jammy
+#4 DONE 2.4s
+
+#5 [internal] load metadata for docker.io/library/eclipse-temurin:21-jre-jammy
+#5 DONE 3.6s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 146B done
+#6 DONE 0.0s
+
+#7 [build 1/8] FROM docker.io/library/eclipse-temurin:21-jdk-jammy@sha256:d8f38a1b0dd10ea48bfdd161614157d29ef6154ca86371446dcd54cadcda8faf
+#7 resolve docker.io/library/eclipse-temurin:21-jdk-jammy@sha256:d8f38a1b0dd10ea48bfdd161614157d29ef6154ca86371446dcd54cadcda8faf 0.0s done
+#7 DONE 0.0s
+
+#8 [runtime 1/4] FROM docker.io/library/eclipse-temurin:21-jre-jammy@sha256:a1f290685211bdddc1bae17d9de360807e6e2c21db84111d9420416786905e9c
+#8 resolve docker.io/library/eclipse-temurin:21-jre-jammy@sha256:a1f290685211bdddc1bae17d9de360807e6e2c21db84111d9420416786905e9c 0.0s done
+#8 DONE 0.0s
+
+#9 [internal] load build context
+#9 transferring context: 24.96kB done
+#9 DONE 0.0s
+
+#10 [build 2/8] WORKDIR /workspace
+#10 CACHED
+
+#11 [build 3/8] COPY .mvn/ .mvn/
+#11 CACHED
+
+#12 [build 4/8] COPY --chmod=755 mvnw ./
+#12 CACHED
+
+#13 [build 5/8] COPY pom.xml ./
+#13 CACHED
+
+#14 [build 6/8] RUN --mount=type=cache,id=vf-orders-maven,target=/root/.m2,sharing=locked     ./mvnw -B -Daether.connector.connectTimeout=10000 -Daether.connector.requestTimeout=60000 -Daether.connector.http.retryHandler.count=2 dependency:go-offline
+#14 CACHED
+
+#15 [build 7/8] COPY src/ src/
+#15 DONE 0.0s
+
+#16 [build 8/8] RUN --mount=type=cache,id=vf-orders-maven,target=/root/.m2,sharing=locked     ./mvnw -B -Daether.connector.connectTimeout=10000 -Daether.connector.requestTimeout=60000 -Daether.connector.http.retryHandler.count=2 verify
+#16 1.424 [INFO] Scanning for projects...
+#16 1.662 [INFO] 
+#16 1.662 [INFO] -----------------------< com.example:orders-api >-----------------------
+#16 1.662 [INFO] Building orders-api 1.0.0
+#16 1.662 [INFO]   from pom.xml
+#16 1.662 [INFO] --------------------------------[ jar ]---------------------------------
+#16 1.977 [INFO] 
+#16 1.977 [INFO] --- spring-boot:4.2.0:build-info (default) @ orders-api ---
+#16 2.227 [INFO] 
+#16 2.227 [INFO] --- resources:3.5.0:resources (default-resources) @ orders-api ---
+#16 2.300 [INFO] Copying 1 resource from src/main/resources to target/classes
+#16 2.311 [INFO] Copying 0 resource from src/main/resources to target/classes
+#16 2.311 [INFO] 
+#16 2.311 [INFO] --- compiler:3.16.0:compile (default-compile) @ orders-api ---
+#16 2.426 [INFO] Recompiling the module because of changed source code.
+#16 2.434 [INFO] Compiling 6 source files with javac [debug parameters release 21] to target/classes
+#16 3.165 [INFO] 
+#16 3.165 [INFO] --- resources:3.5.0:testResources (default-testResources) @ orders-api ---
+#16 3.171 [INFO] skip non existing resourceDirectory /workspace/src/test/resources
+#16 3.171 [INFO] 
+#16 3.171 [INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ orders-api ---
+#16 3.184 [INFO] Recompiling the module because of changed dependency.
+#16 3.185 [INFO] Compiling 3 source files with javac [debug parameters release 21] to target/test-classes
+#16 3.429 [INFO] 
+#16 3.429 [INFO] --- surefire:3.6.1:test (default-test) @ orders-api ---
+#16 3.544 [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+#16 3.586 [INFO] 
+#16 3.586 [INFO] -------------------------------------------------------
+#16 3.586 [INFO]  T E S T S
+#16 3.586 [INFO] -------------------------------------------------------
+#16 4.239 [INFO] Running com.example.orders.FraudScoringServiceTest
+#16 4.483 [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.220 s -- in com.example.orders.FraudScoringServiceTest
+#16 4.484 [INFO] Running com.example.orders.OrderServiceTest
+#16 4.498 [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.031 s -- in com.example.orders.OrderServiceTest
+#16 4.504 [INFO] Running com.example.orders.OrdersApplicationTest
+#16 4.697 17:01:20.281 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.orders.OrdersApplicationTest]: OrdersApplicationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+#16 4.798 17:01:20.425 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.example.orders.OrdersApplication for test class com.example.orders.OrdersApplicationTest
+#16 5.200 
+#16 5.200   .   ____          _            __ _ _
+#16 5.200  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+#16 5.200 ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+#16 5.200  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+#16 5.200   '  |____| .__|_| |_|_| |_\__, | / / / /
+#16 5.200  =========|_|==============|___/=/_/_/_/
+#16 5.200 
+#16 5.200  :: Spring Boot ::                (v4.2.0)
+#16 5.200 
+#16 5.303 2026-12-09T17:01:20.855Z  INFO 170 --- [orders-api] [           main] c.example.orders.OrdersApplicationTest   : Starting OrdersApplicationTest using Java 21.0.13.1 with PID 170 (started by root in /workspace)
+#16 5.303 2026-12-09T17:01:20.859Z  INFO 170 --- [orders-api] [           main] c.example.orders.OrdersApplicationTest   : No active profile set, falling back to 1 default profile: "default"
+#16 6.706 2026-12-09T17:01:22.238Z  INFO 170 --- [orders-api] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'
+#16 6.706 2026-12-09T17:01:22.293Z  INFO 170 --- [orders-api] [           main] c.example.orders.OrdersApplicationTest   : Started OrdersApplicationTest in 1.741 seconds (process running for 3.007)
+#16 6.750 2026-12-09T17:01:22.371Z  INFO 170 --- [orders-api] [           main] com.example.orders.CacheWarmer           : Cache written to /tmp/orders-api-test-cache/orders-cache.txt
+#16 6.803 Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+#16 7.087 OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+#16 7.105 WARNING: A Java agent has been loaded dynamically (/root/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar)
+#16 7.105 WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+#16 7.105 WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+#16 7.105 WARNING: Dynamic loading of agents will be disallowed by default in a future release
+#16 7.413 [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.894 s -- in com.example.orders.OrdersApplicationTest
+#16 7.442 [INFO] 
+#16 7.442 [INFO] Results:
+#16 7.442 [INFO] 
+#16 7.442 [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+#16 7.442 [INFO] 
+#16 7.445 [INFO] 
+#16 7.445 [INFO] --- jar:3.5.1:jar (default-jar) @ orders-api ---
+#16 7.654 [INFO] Building jar: /workspace/target/orders-api-1.0.0.jar
+#16 7.702 [INFO] 
+#16 7.702 [INFO] --- spring-boot:4.2.0:repackage (repackage) @ orders-api ---
+#16 7.888 [INFO] Replacing main artifact /workspace/target/orders-api-1.0.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+#16 7.888 [INFO] The original artifact has been renamed to /workspace/target/orders-api-1.0.0.jar.original
+#16 7.888 [INFO] ------------------------------------------------------------------------
+#16 7.888 [INFO] BUILD SUCCESS
+#16 7.888 [INFO] ------------------------------------------------------------------------
+#16 7.890 [INFO] Total time:  6.486 s
+#16 7.890 [INFO] Finished at: 2026-12-09T17:01:23Z
+#16 7.890 [INFO] ------------------------------------------------------------------------
+#16 DONE 8.0s
+
+#17 [runtime 2/4] WORKDIR /app
+#17 CACHED
+
+#18 [runtime 3/4] RUN mkdir -p /app/cache     && chgrp -R 0 /app     && chmod -R g=u /app
+#18 CACHED
+
+#19 [runtime 4/4] COPY --from=build --chown=0:0 --chmod=444     /workspace/target/orders-api-1.0.0.jar     /app/app.jar
+#19 DONE 0.1s
+
+#20 exporting to image
+#20 exporting layers
+#20 exporting layers 0.7s done
+#20 exporting manifest sha256:4326c4a7b31cf56e8c6da784c2849ce99b523911d96feaa1fdbda11f414c8c1b done
+#20 exporting config sha256:de649386462262ecd5a0fe76dd1de7c61d2f826bb40a5d1fd7597e800ee8e874 done
+#20 exporting attestation manifest sha256:2252b63fc77d9a38039e8dbb27f569104a3855b0f2c9d15a4e430a4ef5190dae done
+#20 exporting manifest list sha256:c73dfeceac589198ba45b1039292f76b47c5d653eb11bdc1b54b9dbfb07f1511 done
+#20 naming to docker.io/library/vf-orders-api:1.0.0-v2-cache-test done
+#20 unpacking to docker.io/library/vf-orders-api:1.0.0-v2-cache-test 0.2s done
+#20 DONE 1.0s
+========== BUILD RESULT ==========
+Build exit code: 0
+Build duration: 15 seconds
+Finished at: 2026-12-09T20:01:24+03:00
+========== DOCKER CACHE EVIDENCE ==========
+#3 CACHED
+#10 CACHED
+#11 CACHED
+#12 CACHED
+#13 CACHED
+#14 [build 6/8] RUN --mount=type=cache,id=vf-orders-maven,target=/root/.m2,sharing=locked     ./mvnw -B -Daether.connector.connectTimeout=10000 -Daether.connector.requestTimeout=60000 -Daether.connector.http.retryHandler.count=2 dependency:go-offline
+#14 CACHED
+#15 [build 7/8] COPY src/ src/
+#16 [build 8/8] RUN --mount=type=cache,id=vf-orders-maven,target=/root/.m2,sharing=locked     ./mvnw -B -Daether.connector.connectTimeout=10000 -Daether.connector.requestTimeout=60000 -Daether.connector.http.retryHandler.count=2 verify
+#17 CACHED
+#18 CACHED
+========== MAVEN DOWNLOAD EVIDENCE ==========
+[INFO] No Maven artifact download logs detected
+========== SOURCE RECOMPILATION ==========
+#16 2.426 [INFO] Recompiling the module because of changed source code.
+#16 2.434 [INFO] Compiling 6 source files with javac [debug parameters release 21] to target/classes
+#16 3.184 [INFO] Recompiling the module because of changed dependency.
+#16 3.185 [INFO] Compiling 3 source files with javac [debug parameters release 21] to target/test-classes
+========== UNIT TEST RESULTS ==========
+#16 4.483 [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.220 s -- in com.example.orders.FraudScoringServiceTest
+#16 4.498 [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.031 s -- in com.example.orders.OrderServiceTest
+#16 7.413 [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.894 s -- in com.example.orders.OrdersApplicationTest
+#16 7.442 [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+#16 7.888 [INFO] BUILD SUCCESS
+[PASS] All six unit tests executed successfully
+========== BUILD PERFORMANCE COMPARISON ==========
+V2 initial build: 847 seconds
+V2 cached rebuild: 15 seconds
+Time saved: 832 seconds
+Time reduction: 98.23%
+Speedup: 56.47x
+========== TEST IMAGE ==========
+Image ID: sha256:c73dfeceac589198ba45b1039292f76b47c5d653eb11bdc1b54b9dbfb07f1511
+Size: 451602216
+User: 1000750000:0
+Architecture: amd64
+========== ORIGINAL SOURCE VERIFICATION ==========
+[PASS] Original source unchanged
+========== ORIGINAL IMAGE VERIFICATION ==========
+[PASS] V1 and V2 images unchanged
+========== ORIGINAL APPLICATION HEALTH ==========
+{
+  "groups": [
+    "liveness",
+    "readiness"
+  ],
+  "status": "UP"
+}
+========== BUILDKIT CACHE ==========
+kbpjtcl2xs7rcdpgx39icgv2j    true          47.13MB*   22 hours ago
+kgcyjtmwzkltzuunxlmftks9y    true          47.13MB*   Less than a second ago
+24mt0pgberz9qo63u0whm8pi4    true          53.23MB*   23 hours ago
+wq3f6qrpuzq2ihj9yd4wcba67    true          158.5MB*   23 hours ago
+4udeo3kr0zerakynzfdtfrd1f    true          369MB      22 hours ago
+au3dpddjxcxceeze0h8ddq12x*   true          370.2MB    1 second ago
+Shared:		420MB
+Private:	861.6MB
+Reclaimable:	1.282GB
+Total:		1.282GB
+========== V2 CACHED REBUILD COMPLETED ==========

@@ -1,0 +1,393 @@
+========== HOST NETWORK ==========
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             [REDACTED_PRIVATE_IP]/24 metric 100 fe80::20c:29ff:febd:1adc/64 
+docker0          UP             fe80::542f:b3ff:fe85:4f44/64 
+veth7e2cebf@if2  UP             fe80::ac9a:58ff:fea6:9383/64 
+default via [REDACTED_PRIVATE_IP] dev ens33 proto dhcp src [REDACTED_PRIVATE_IP] metric 100 
+[REDACTED_PRIVATE_IP]/24 dev ens33 proto kernel scope link src [REDACTED_PRIVATE_IP] metric 100 
+[REDACTED_PRIVATE_IP] dev ens33 proto dhcp scope link src [REDACTED_PRIVATE_IP] metric 100 
+========== HOST DNS ==========
+# This is /run/systemd/resolve/stub-resolv.conf managed by man:systemd-resolved(8).
+# Do not edit.
+#
+# This file might be symlinked as /etc/resolv.conf. If you're looking at
+# /etc/resolv.conf and seeing this text, you have followed the symlink.
+#
+# This is a dynamic resolv.conf file for connecting local clients to the
+# internal DNS stub resolver of systemd-resolved. This file lists all
+# configured search domains.
+#
+# Run "resolvectl status" to see details about the uplink DNS servers
+# currently in use.
+#
+# Third party programs should typically not access this file directly, but only
+# through the symlink at /etc/resolv.conf. To manage man:resolv.conf(5) in a
+# different way, replace this symlink by a static file or a different symlink.
+#
+# See man:systemd-resolved.service(8) for details about the supported modes of
+# operation for /etc/resolv.conf.
+
+nameserver 127.0.0.53
+options edns0 trust-ad
+search localdomain
+Global
+         Protocols: -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+  resolv.conf mode: stub
+
+Link 2 (ens33)
+    Current Scopes: DNS
+         Protocols: +DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+Current DNS Server: [REDACTED_PRIVATE_IP]
+       DNS Servers: [REDACTED_PRIVATE_IP]
+        DNS Domain: localdomain
+
+Link 3 (docker0)
+    Current Scopes: none
+         Protocols: -DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+
+Link 16 (veth7e2cebf)
+    Current Scopes: none
+         Protocols: -DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+========== DOCKER DAEMON CONFIG ==========
+{
+  "log-driver": "json-file",
+  "log-opts": {
+    "max-size": "10m",
+    "max-file": "3"
+  }
+}
+========== DOCKER BRIDGE ==========
+3: docker0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default 
+    link/ether 56:2f:b3:85:4f:44 brd ff:ff:ff:ff:ff:ff
+    inet6 fe80::542f:b3ff:fe85:4f44/64 scope link 
+       valid_lft forever preferred_lft forever
+NETWORK ID     NAME      DRIVER    SCOPE
+f4e348e2c1aa   bridge    bridge    local
+dd84fb0314e3   host      host      local
+d5279f820e17   none      null      local
+[
+    {
+        "Name": "bridge",
+        "Id": "f4e348e2c1aa0c34a3f79e4d874ee1ccb8205e0d8c8a154a19cef5f9c83953e4",
+        "Created": "2026-12-08T20:52:27.745237907+03:00",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "[REDACTED_PRIVATE_IP]/16",
+                    "Gateway": "[REDACTED_PRIVATE_IP]"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {
+            "com.docker.network.bridge.default_bridge": "true",
+            "com.docker.network.bridge.enable_icc": "true",
+            "com.docker.network.bridge.enable_ip_masquerade": "true",
+            "com.docker.network.bridge.host_binding_ipv4": "0.0.0.0",
+            "com.docker.network.bridge.name": "docker0",
+            "com.docker.network.driver.mtu": "1500"
+        },
+        "Labels": {},
+        "Containers": {
+            "17259a6db2759680900a6373c9a7bce047825e8ae33e037a54461c5e854f1509": {
+                "Name": "vf-orders-api-test",
+                "EndpointID": "6183bc3243d222dfeb4023ae71ecb50836d3136dcf067395bbc1e6179fe2534c",
+                "MacAddress": "da:79:84:7e:47:4b",
+                "IPv4Address": "[REDACTED_PRIVATE_IP]/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "[REDACTED_PRIVATE_IP]/16": {
+                        "IPsInUse": 4,
+                        "DynamicIPsAvailable": 65532
+                    }
+                }
+            }
+        }
+    }
+]
+========== IP FORWARDING ==========
+net.ipv4.ip_forward = 1
+net.ipv6.conf.all.forwarding = 0
+========== FIREWALL STATUS ==========
+Status: inactive
+========== IPTABLES BACKEND ==========
+iptables v1.8.10 (nf_tables)
+========== IPTABLES FILTER ==========
+Chain INPUT (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain FORWARD (policy DROP 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+ 256K  347M DOCKER-USER  0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+ 256K  347M DOCKER-FORWARD  0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+
+Chain OUTPUT (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain DOCKER (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 ACCEPT     6    --  !docker0 docker0  0.0.0.0/0            [REDACTED_PRIVATE_IP]           tcp dpt:8080
+    0     0 DROP       0    --  !docker0 docker0  0.0.0.0/0            0.0.0.0/0           
+
+Chain DOCKER-BRIDGE (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 DOCKER     0    --  *      docker0  0.0.0.0/0            0.0.0.0/0           
+
+Chain DOCKER-CT (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+ 152K  342M ACCEPT     0    --  *      docker0  0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+
+Chain DOCKER-FORWARD (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+ 256K  347M DOCKER-CT  0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+ 104K 4898K DOCKER-INTERNAL  0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+ 104K 4898K DOCKER-BRIDGE  0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+ 104K 4898K ACCEPT     0    --  docker0 *       0.0.0.0/0            0.0.0.0/0           
+
+Chain DOCKER-INTERNAL (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain DOCKER-USER (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+========== IPTABLES NAT ==========
+Chain PREROUTING (policy ACCEPT 76 packets, 9634 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+    4   208 DOCKER     0    --  *      *       0.0.0.0/0            0.0.0.0/0            ADDRTYPE match dst-type LOCAL
+
+Chain INPUT (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain OUTPUT (policy ACCEPT 659 packets, 51643 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 DOCKER     0    --  *      *       0.0.0.0/0           !127.0.0.0/8          ADDRTYPE match dst-type LOCAL
+
+Chain POSTROUTING (policy ACCEPT 659 packets, 51643 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+   27  1669 MASQUERADE  0    --  *      !docker0  [REDACTED_PRIVATE_IP]/16        0.0.0.0/0           
+
+Chain DOCKER (2 references)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 DNAT       6    --  !docker0 *       0.0.0.0/0            127.0.0.1            tcp dpt:8080 to:[REDACTED_PRIVATE_IP]:8080
+========== NFTABLES RULES ==========
+# Warning: table ip nat is managed by iptables-nft, do not touch!
+table ip nat {
+	chain PREROUTING {
+		type nat hook prerouting priority dstnat; policy accept;
+		fib daddr type local counter packets 4 bytes 208 jump DOCKER
+	}
+
+	chain OUTPUT {
+		type nat hook output priority dstnat; policy accept;
+		ip daddr != 127.0.0.0/8 fib daddr type local counter packets 0 bytes 0 jump DOCKER
+	}
+
+	chain POSTROUTING {
+		type nat hook postrouting priority srcnat; policy accept;
+		ip saddr [REDACTED_PRIVATE_IP]/16 oifname != "docker0" counter packets 27 bytes 1669 masquerade
+	}
+
+	chain DOCKER {
+		ip daddr 127.0.0.1 iifname != "docker0" tcp dport 8080 counter packets 0 bytes 0 dnat to [REDACTED_PRIVATE_IP]:8080
+	}
+}
+# Warning: table ip filter is managed by iptables-nft, do not touch!
+table ip filter {
+	chain DOCKER-FORWARD {
+		counter packets 256465 bytes 347238827 jump DOCKER-CT
+		counter packets 104077 bytes 4897575 jump DOCKER-INTERNAL
+		counter packets 104077 bytes 4897575 jump DOCKER-BRIDGE
+		iifname "docker0" counter packets 104077 bytes 4897575 accept
+	}
+
+	chain FORWARD {
+		type filter hook forward priority filter; policy drop;
+		counter packets 256465 bytes 347238827 jump DOCKER-USER
+		counter packets 256465 bytes 347238827 jump DOCKER-FORWARD
+	}
+
+	chain DOCKER-USER {
+	}
+
+	chain DOCKER {
+		ip daddr [REDACTED_PRIVATE_IP] iifname != "docker0" oifname "docker0" tcp dport 8080 counter packets 0 bytes 0 accept
+		iifname != "docker0" oifname "docker0" counter packets 0 bytes 0 drop
+	}
+
+	chain DOCKER-BRIDGE {
+		oifname "docker0" counter packets 0 bytes 0 jump DOCKER
+	}
+
+	chain DOCKER-CT {
+		oifname "docker0" ct state related,established counter packets 152388 bytes 342341252 accept
+	}
+
+	chain DOCKER-INTERNAL {
+	}
+}
+# Warning: table ip6 nat is managed by iptables-nft, do not touch!
+table ip6 nat {
+	chain PREROUTING {
+		type nat hook prerouting priority dstnat; policy accept;
+		fib daddr type local counter packets 0 bytes 0 jump DOCKER
+	}
+
+	chain OUTPUT {
+		type nat hook output priority dstnat; policy accept;
+		ip6 daddr != ::1 fib daddr type local counter packets 0 bytes 0 jump DOCKER
+	}
+
+	chain DOCKER {
+	}
+}
+table ip6 filter {
+	chain DOCKER-FORWARD {
+		counter packets 0 bytes 0 jump DOCKER-CT
+		counter packets 0 bytes 0 jump DOCKER-INTERNAL
+		counter packets 0 bytes 0 jump DOCKER-BRIDGE
+	}
+
+	chain FORWARD {
+		type filter hook forward priority filter; policy accept;
+		counter packets 0 bytes 0 jump DOCKER-USER
+		counter packets 0 bytes 0 jump DOCKER-FORWARD
+	}
+
+	chain DOCKER-USER {
+	}
+
+	chain DOCKER {
+	}
+
+	chain DOCKER-BRIDGE {
+	}
+
+	chain DOCKER-CT {
+	}
+
+	chain DOCKER-INTERNAL {
+	}
+}
+table ip raw {
+	chain PREROUTING {
+		type filter hook prerouting priority raw; policy accept;
+		ip daddr [REDACTED_PRIVATE_IP] iifname != "docker0" counter packets 0 bytes 0 drop
+		ip daddr 127.0.0.1 iifname != "lo" tcp dport 8080 counter packets 0 bytes 0 drop
+	}
+}
+========== CONTAINER STATUS ==========
+CONTAINER ID   IMAGE                       COMMAND                  CREATED        STATUS        PORTS                      NAMES
+17259a6db275   vf-orders-api:1.0.0-local   "java -jar /app/app.…"   17 hours ago   Up 17 hours   127.0.0.1:8080->8080/tcp   vf-orders-api-test
+Running=true
+OOMKilled=false
+RestartCount=0
+PID=6410
+Networks={"bridge":{"IPAMConfig":null,"Links":null,"Aliases":null,"DriverOpts":null,"GwPriority":0,"NetworkID":"f4e348e2c1aa0c34a3f79e4d874ee1ccb8205e0d8c8a154a19cef5f9c83953e4","EndpointID":"6183bc3243d222dfeb4023ae71ecb50836d3136dcf067395bbc1e6179fe2534c","Gateway":"[REDACTED_PRIVATE_IP]","IPAddress":"[REDACTED_PRIVATE_IP]","MacAddress":"da:79:84:7e:47:4b","IPPrefixLen":16,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"DNSNames":null}}
+========== APPLICATION LOGS ==========
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-08T18:41:22.462Z  INFO 1 --- [orders-api] [           main] com.example.orders.OrdersApplication     : Starting OrdersApplication v1.0.0 using Java 21.0.13.1 with PID 1 (/app/app.jar started by ? in /app)
+2026-12-08T18:41:22.555Z  INFO 1 --- [orders-api] [           main] com.example.orders.OrdersApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-12-08T18:41:38.562Z  INFO 1 --- [orders-api] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-12-08T18:41:38.857Z  INFO 1 --- [orders-api] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-08T18:41:38.858Z  INFO 1 --- [orders-api] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-08T18:41:39.856Z  INFO 1 --- [orders-api] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 16600 ms
+2026-12-08T18:41:50.862Z  INFO 1 --- [orders-api] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'
+2026-12-08T18:41:51.858Z  INFO 1 --- [orders-api] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-12-08T18:41:52.155Z  INFO 1 --- [orders-api] [           main] com.example.orders.OrdersApplication     : Started OrdersApplication in 34.7 seconds (process running for 39.352)
+2026-12-08T18:41:53.858Z  INFO 1 --- [orders-api] [           main] com.example.orders.CacheWarmer           : Cache written to /app/cache/orders-cache.txt
+2026-12-08T18:41:53.959Z  INFO 1 --- [orders-api] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-08T18:41:53.959Z  INFO 1 --- [orders-api] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-08T18:41:53.961Z  INFO 1 --- [orders-api] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+========== APPLICATION LISTENING PORT ==========
+LISTEN 0      4096       127.0.0.1:8080      0.0.0.0:*    users:(("docker-proxy",pid=6455,fd=8))                
+========== HOST HEALTH CHECK ==========
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 127.0.0.1:8080...
+* Connected to 127.0.0.1 (127.0.0.1) port 8080
+> GET /actuator/health HTTP/1.1
+> Host: 127.0.0.1:8080
+> User-Agent: curl/8.5.0
+> Accept: */*
+> 
+  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:03 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:04 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:05 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:06 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:07 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:08 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:09 --:--:--     0* Operation timed out after 10002 milliseconds with 0 bytes received
+  0     0    0     0    0     0      0      0 --:--:--  0:00:10 --:--:--     0
+* Closing connection
+curl: (28) Operation timed out after 10002 milliseconds with 0 bytes received
+========== DIRECT CONTAINER HEALTH ==========
+{"groups":["liveness","readiness"],"status":"UP"}
+========== DOCKER DEFAULT DNS TEST ==========
+# Generated by Docker Engine.
+# This file can be edited; Docker Engine will not make further changes once it
+# has been modified.
+
+nameserver [REDACTED_PRIVATE_IP]
+search localdomain
+
+# Based on host file: '/run/systemd/resolve/resolv.conf' (legacy)
+# Overrides: []
+DNS test exit code: 2
+========== ALTERNATIVE DNS TEST ==========
+# Generated by Docker Engine.
+# This file can be edited; Docker Engine will not make further changes once it
+# has been modified.
+
+nameserver 1.1.1.1
+nameserver 8.8.8.8
+search localdomain
+
+# Based on host file: '/run/systemd/resolve/resolv.conf' (legacy)
+# Overrides: [nameservers]
+Alternative DNS exit code: 124
+========== HOST NETWORK COMPARISON ==========
+104.18.19.12    STREAM repo.apache.maven.org.cdn.cloudflare.net
+104.18.19.12    DGRAM  
+104.18.19.12    RAW    
+104.18.18.12    STREAM 
+104.18.18.12    DGRAM  
+104.18.18.12    RAW    
+Host network test exit code: 0
+========== DOCKER SERVICE LOGS ==========
+Dec 09 14:29:40 vf-platform-lab dockerd[2532]: time="2026-12-09T14:29:40.083465440+03:00" level=info msg="detected 127.0.0.53 nameserver, assuming systemd-resolved, so using resolv.conf: /run/systemd/resolve/resolv.conf"
+Dec 09 14:29:40 vf-platform-lab dockerd[2532]: time="2026-12-09T14:29:40.084354281+03:00" level=info msg="detected 127.0.0.53 nameserver, assuming systemd-resolved, so using resolv.conf: /run/systemd/resolve/resolv.conf"
+Dec 09 14:29:41 vf-platform-lab dockerd[2532]: time="2026-12-09T14:29:41.368837263+03:00" level=info msg="detected 127.0.0.53 nameserver, assuming systemd-resolved, so using resolv.conf: /run/systemd/resolve/resolv.conf"
+Dec 09 14:29:41 vf-platform-lab dockerd[2532]: time="2026-12-09T14:29:41.749573404+03:00" level=info msg="sbJoin: gwep4 ''->'46693c0ff575', gwep6 ''->''" span="[build 6/8] RUN --mount=type=cache,id=vf-orders-maven,target=/root/.m2,sharing=locked     ./mvnw -B -Daether.connector.connectTimeout=10000 -Daether.connector.requestTimeout=60000 -Daether.connector.http.retryHandler.count=2 dependency:go-offline" spanID=98cc8c8efbf6aab2 traceID=f9e3afbfd0496bfb39a3244c5d855575
+Dec 09 14:29:43 vf-platform-lab dockerd[2532]: time="2026-12-09T14:29:43.804373730+03:00" level=warning msg="healthcheck failed" actualDuration="707.211µs" error="Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" timeout=15s
+Dec 09 14:29:48 vf-platform-lab dockerd[2532]: time="2026-12-09T14:29:48.804831927+03:00" level=error msg="healthcheck failed fatally" error="session healthcheck failed fatally: Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\""
+Dec 09 14:29:54 vf-platform-lab dockerd[2532]: time="2026-12-09T14:29:54.173267273+03:00" level=warning msg="failed to read oom_kill event" error="open /sys/fs/cgroup/system.slice:docker:l05c3zo5ce6oi1a40ow9ks0by/memory.events: no such file or directory" span="[build 6/8] RUN --mount=type=cache,id=vf-orders-maven,target=/root/.m2,sharing=locked     ./mvnw -B -Daether.connector.connectTimeout=10000 -Daether.connector.requestTimeout=60000 -Daether.connector.http.retryHandler.count=2 dependency:go-offline" spanID=98cc8c8efbf6aab2 traceID=f9e3afbfd0496bfb39a3244c5d855575
+Dec 09 14:29:54 vf-platform-lab dockerd[2532]: time="2026-12-09T14:29:54.264464115+03:00" level=error msg=/moby.buildkit.v1.Control/Solve error="rpc error: code = Unknown desc = process \"/bin/sh -c ./mvnw -B -Daether.connector.connectTimeout=10000 -Daether.connector.requestTimeout=60000 -Daether.connector.http.retryHandler.count=2 dependency:go-offline\" did not complete successfully: exit code: 1" spanID=6c8cadc22d51009f traceID=f9e3afbfd0496bfb39a3244c5d855575
+Dec 09 14:29:58 vf-platform-lab dockerd[2532]: time="2026-12-09T14:29:58.839283119+03:00" level=warning msg="healthcheck failed" actualDuration="535.079µs" error="Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" timeout=15s
+Dec 09 14:30:03 vf-platform-lab dockerd[2532]: time="2026-12-09T14:30:03.838231188+03:00" level=error msg="healthcheck failed fatally" error="session healthcheck failed fatally: Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\""
+Dec 09 14:31:02 vf-platform-lab dockerd[2532]: time="2026-12-09T14:31:02.495989720+03:00" level=info msg="sbJoin: gwep4 ''->'cc3257e5b893', gwep6 ''->''" eid=cc3257e5b893 ep=interesting_perlman net=bridge nid=f4e348e2c1aa
+Dec 09 14:31:27 vf-platform-lab dockerd[2532]: time="2026-12-09T14:31:27.148561212+03:00" level=info msg="received task-delete event from containerd" container=01e9bb87b9df81ef725b5290cdf3d135f697e04d8113a3420a390fed053c8181 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+Dec 09 14:32:55 vf-platform-lab dockerd[2532]: time="2026-12-09T14:32:55.067201297+03:00" level=info msg="sbJoin: gwep4 ''->'0a4d891d70cc', gwep6 ''->''" eid=0a4d891d70cc ep=inspiring_neumann net=bridge nid=f4e348e2c1aa
+Dec 09 14:33:07 vf-platform-lab dockerd[2532]: time="2026-12-09T14:33:07.407637527+03:00" level=info msg="received task-delete event from containerd" container=d55bd36083b1cabce8cc8e32ec692ed463009435d28a6a151f5f1d36d241e66b module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+Dec 09 14:33:07 vf-platform-lab dockerd[2532]: time="2026-12-09T14:33:07.704805245+03:00" level=info msg="sbJoin: gwep4 ''->'e8d2a29a8a98', gwep6 ''->''" eid=e8d2a29a8a98 ep=clever_kowalevski net=bridge nid=f4e348e2c1aa
+Dec 09 14:33:32 vf-platform-lab dockerd[2532]: time="2026-12-09T14:33:32.363856461+03:00" level=info msg="received task-delete event from containerd" container=fccb1506acc1773ff08dca2d881a9883c606e0d3e0d0c4c69259d03fc31dd4a6 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+Dec 09 14:33:32 vf-platform-lab dockerd[2532]: time="2026-12-09T14:33:32.644830809+03:00" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=a72e609c2b63 ep=friendly_rhodes net=host nid=dd84fb0314e3
+Dec 09 14:33:32 vf-platform-lab dockerd[2532]: time="2026-12-09T14:33:32.697140031+03:00" level=info msg="received task-delete event from containerd" container=ba9fbf189f632c2019c8d454e5749dcc78bacc67394714ae0c74aefc87a9de2f module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+========== DIAGNOSTIC COMPLETED ==========

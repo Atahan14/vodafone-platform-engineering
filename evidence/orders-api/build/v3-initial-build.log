@@ -1,0 +1,132 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.12kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 3.6s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/eclipse-temurin:21-jdk-jammy
+#4 DONE 2.0s
+
+#5 [internal] load metadata for docker.io/library/eclipse-temurin:21-jre-jammy
+#5 DONE 2.0s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 146B done
+#6 DONE 0.0s
+
+#7 [build 1/8] FROM docker.io/library/eclipse-temurin:21-jdk-jammy@sha256:d8f38a1b0dd10ea48bfdd161614157d29ef6154ca86371446dcd54cadcda8faf
+#7 resolve docker.io/library/eclipse-temurin:21-jdk-jammy@sha256:d8f38a1b0dd10ea48bfdd161614157d29ef6154ca86371446dcd54cadcda8faf 0.0s done
+#7 DONE 0.0s
+
+#8 [runtime 1/5] FROM docker.io/library/eclipse-temurin:21-jre-jammy@sha256:a1f290685211bdddc1bae17d9de360807e6e2c21db84111d9420416786905e9c
+#8 resolve docker.io/library/eclipse-temurin:21-jre-jammy@sha256:a1f290685211bdddc1bae17d9de360807e6e2c21db84111d9420416786905e9c 0.0s done
+#8 CACHED
+
+#9 [internal] load build context
+#9 transferring context: 1.33kB done
+#9 DONE 0.0s
+
+#10 [build 7/8] COPY src/ src/
+#10 CACHED
+
+#11 [build 3/8] COPY .mvn/ .mvn/
+#11 CACHED
+
+#12 [build 5/8] COPY pom.xml ./
+#12 CACHED
+
+#13 [build 6/8] RUN --mount=type=cache,id=vf-orders-maven,target=/root/.m2,sharing=locked     ./mvnw -B -Daether.connector.connectTimeout=10000 -Daether.connector.requestTimeout=60000 -Daether.connector.http.retryHandler.count=2 dependency:go-offline
+#13 CACHED
+
+#14 [build 2/8] WORKDIR /workspace
+#14 CACHED
+
+#15 [build 4/8] COPY --chmod=755 mvnw ./
+#15 CACHED
+
+#16 [build 8/8] RUN --mount=type=cache,id=vf-orders-maven,target=/root/.m2,sharing=locked     ./mvnw -B -Daether.connector.connectTimeout=10000 -Daether.connector.requestTimeout=60000 -Daether.connector.http.retryHandler.count=2 verify
+#16 CACHED
+
+#17 [runtime 2/5] RUN apt-get update     -o Acquire::Retries=2     -o Acquire::http::Timeout=30     -o Acquire::https::Timeout=30     && DEBIAN_FRONTEND=noninteractive apt-get install -y         --no-install-recommends         --only-upgrade         libc-bin         libc6         locales     && for package in libc-bin libc6 locales; do         installed="$(dpkg-query -W -f='${Version}' "$package")";         dpkg --compare-versions "$installed" ge "2.35-0ubuntu3.19"             || exit 1;     done     && rm -rf /var/lib/apt/lists/*
+#17 0.807 Get:1 http://security.ubuntu.com/ubuntu jammy-security InRelease [129 kB]
+#17 1.017 Get:2 http://security.ubuntu.com/ubuntu jammy-security/restricted amd64 Packages [8,311 kB]
+#17 1.446 Get:3 http://archive.ubuntu.com/ubuntu jammy InRelease [270 kB]
+#17 1.744 Get:4 http://archive.ubuntu.com/ubuntu jammy-updates InRelease [128 kB]
+#17 2.142 Get:5 http://archive.ubuntu.com/ubuntu jammy-backports InRelease [127 kB]
+#17 2.762 Get:6 http://archive.ubuntu.com/ubuntu jammy/multiverse amd64 Packages [266 kB]
+#17 3.762 Get:7 http://archive.ubuntu.com/ubuntu jammy/universe amd64 Packages [17.5 MB]
+#17 3.941 Get:8 http://security.ubuntu.com/ubuntu jammy-security/multiverse amd64 Packages [110 kB]
+#17 3.945 Get:9 http://security.ubuntu.com/ubuntu jammy-security/main amd64 Packages [4,656 kB]
+#17 10.56 Get:10 http://security.ubuntu.com/ubuntu jammy-security/universe amd64 Packages [1,378 kB]
+#17 47.77 Get:11 http://archive.ubuntu.com/ubuntu jammy/restricted amd64 Packages [164 kB]
+#17 48.78 Get:12 http://archive.ubuntu.com/ubuntu jammy/main amd64 Packages [1,792 kB]
+#17 53.18 Get:13 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages [1,677 kB]
+#17 57.12 Get:14 http://archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages [8,613 kB]
+#17 76.59 Get:15 http://archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 Packages [104 kB]
+#17 77.60 Get:16 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages [4,975 kB]
+#17 86.62 Get:17 http://archive.ubuntu.com/ubuntu jammy-backports/main amd64 Packages [82.9 kB]
+#17 86.68 Get:18 http://archive.ubuntu.com/ubuntu jammy-backports/universe amd64 Packages [35.6 kB]
+#17 86.72 Fetched 50.3 MB in 1min 26s (581 kB/s)
+#17 86.72 Reading package lists...
+#17 87.97 Reading package lists...
+#17 89.21 Building dependency tree...
+#17 89.45 Reading state information...
+#17 89.70 Suggested packages:
+#17 89.70   manpages glibc-doc
+#17 89.70 Recommended packages:
+#17 89.70   libnss-nis libnss-nisplus
+#17 89.75 The following packages will be upgraded:
+#17 89.76   libc-bin libc6 locales
+#17 91.19 3 upgraded, 0 newly installed, 0 to remove and 20 not upgraded.
+#17 91.19 Need to get 8,190 kB of archives.
+#17 91.19 After this operation, 2,048 B of additional disk space will be used.
+#17 91.19 Get:1 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libc6 amd64 2.35-0ubuntu3.19 [3,235 kB]
+#17 105.2 Get:2 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libc-bin amd64 2.35-0ubuntu3.19 [706 kB]
+#17 107.3 Get:3 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 locales all 2.35-0ubuntu3.19 [4,249 kB]
+#17 118.8 debconf: delaying package configuration, since apt-utils is not installed
+#17 118.9 Fetched 8,190 kB in 29s (283 kB/s)
+#17 118.9 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 7914 files and directories currently installed.)
+#17 119.0 Preparing to unpack .../libc6_2.35-0ubuntu3.19_amd64.deb ...
+#17 119.2 Unpacking libc6:amd64 (2.35-0ubuntu3.19) over (2.35-0ubuntu3.18) ...
+#17 119.7 Setting up libc6:amd64 (2.35-0ubuntu3.19) ...
+#17 120.9 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 7914 files and directories currently installed.)
+#17 120.9 Preparing to unpack .../libc-bin_2.35-0ubuntu3.19_amd64.deb ...
+#17 120.9 Unpacking libc-bin (2.35-0ubuntu3.19) over (2.35-0ubuntu3.18) ...
+#17 121.0 Setting up libc-bin (2.35-0ubuntu3.19) ...
+#17 121.1 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 7914 files and directories currently installed.)
+#17 121.1 Preparing to unpack .../locales_2.35-0ubuntu3.19_all.deb ...
+#17 121.1 Unpacking locales (2.35-0ubuntu3.19) over (2.35-0ubuntu3.18) ...
+#17 122.1 Setting up locales (2.35-0ubuntu3.19) ...
+#17 123.0 Generating locales (this might take a while)...
+#17 123.0   en_US.UTF-8... done
+#17 124.7 Generation complete.
+#17 DONE 124.8s
+
+#18 [runtime 3/5] WORKDIR /app
+#18 DONE 0.0s
+
+#19 [runtime 4/5] RUN mkdir -p /app/cache     && chgrp -R 0 /app     && chmod -R g=u /app
+#19 DONE 0.2s
+
+#20 [runtime 5/5] COPY --from=build --chown=0:0 --chmod=444     /workspace/target/orders-api-1.0.0.jar     /app/app.jar
+#20 DONE 0.1s
+
+#21 exporting to image
+#21 exporting layers
+#21 exporting layers 1.4s done
+#21 exporting manifest sha256:068c402f04e4f9e52d36827fa1640f3bb110d6688c87e259521da5ed804360f4
+#21 exporting manifest sha256:068c402f04e4f9e52d36827fa1640f3bb110d6688c87e259521da5ed804360f4 done
+#21 exporting config sha256:ddf35762f60963fc1b27c74d79222fa7072ea742bfab51120b32d73440e7286e done
+#21 exporting attestation manifest sha256:280be988476f14bf46503483c2504560e3a566f93de1b2644d4197e1fd4f0468 done
+#21 exporting manifest list sha256:8507fe9ae67c07da804bb8cce8082b2a06a184cb9ec0da6af12632c8d4c0c2a6 done
+#21 naming to docker.io/library/vf-orders-api:1.0.0-v3 done
+#21 unpacking to docker.io/library/vf-orders-api:1.0.0-v3
+#21 unpacking to docker.io/library/vf-orders-api:1.0.0-v3 0.4s done
+#21 DONE 1.8s

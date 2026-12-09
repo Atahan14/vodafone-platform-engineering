@@ -1,0 +1,159 @@
+========== V2 IMAGE IDENTITY ==========
+Image ID: sha256:e4d212861eb4f07b3cbb2224911dc018aca8f958c528e3d53fa65e46affad2db
+User: 1000750000:0
+Size: 451602188
+Architecture: amd64
+========== V1 HEALTH PRECHECK ==========
+{
+  "groups": [
+    "liveness",
+    "readiness"
+  ],
+  "status": "UP"
+}
+========== PORT AND CONTAINER CHECK ==========
+========== START SECURE V2 CONTAINER ==========
+d55ff6bc69daf9d8408bf3fae901d4593ba88a29515756bc2ea3b784e327e2e4
+========== WAIT FOR V2 READINESS ==========
+Attempt 1: V2 application starting...
+Attempt 2: V2 application starting...
+Attempt 3: V2 application starting...
+Attempt 4: V2 application starting...
+Attempt 5: V2 application starting...
+Attempt 6: V2 application starting...
+Attempt 7: V2 application starting...
+Attempt 8: V2 application starting...
+Attempt 9: V2 application starting...
+Attempt 10: V2 application starting...
+Attempt 11: V2 application starting...
+Attempt 12: V2 application starting...
+Attempt 13: V2 application starting...
+Attempt 14: V2 application starting...
+Attempt 15: V2 application starting...
+Attempt 16: V2 application starting...
+{
+  "status": "UP"
+}
+Readiness observed after: 51 seconds
+========== V2 HEALTH ENDPOINTS ==========
+--- /actuator/health ---
+{
+  "groups": [
+    "liveness",
+    "readiness"
+  ],
+  "status": "UP"
+}
+--- /actuator/health/liveness ---
+{
+  "status": "UP"
+}
+--- /actuator/health/readiness ---
+{
+  "status": "UP"
+}
+========== V2 APPLICATION INFO ==========
+{
+  "app": "orders-api",
+  "version": "1.0.0",
+  "environment": "dev",
+  "hostname": "d55ff6bc69da",
+  "dbPasswordConfigured": true,
+  "cacheDir": "/app/cache",
+  "cacheWritable": true
+}
+========== V2 ORDERS API ==========
+50
+========== V2 ORDER SUMMARY ==========
+{
+  "orderCount": 50,
+  "totalAmount": 53967.25,
+  "byStatus": {
+    "DELIVERED": 16,
+    "PREPARING": 17,
+    "SHIPPED": 17
+  },
+  "highRiskCount": 8
+}
+========== V2 PROMETHEUS METRICS ==========
+jvm_info{runtime="OpenJDK Runtime Environment",vendor="Eclipse Adoptium",version="21.0.13.1+2-LTS"} 1
+jvm_buffer_count_buffers{id="direct"} 11.0
+jvm_buffer_count_buffers{id="mapped"} 0.0
+jvm_buffer_count_buffers{id="mapped - 'non-volatile memory'"} 0.0
+jvm_buffer_memory_used_bytes{id="direct"} 92160.0
+========== V2 SECURITY CONFIGURATION ==========
+Running=true
+User=1000750000:0
+ReadOnly=true
+Privileged=false
+CapDrop=["ALL"]
+SecurityOpt=["no-new-privileges:true"]
+NanoCPUs=250000000
+Memory=536870912
+OOMKilled=false
+========== PROCESS IDENTITY ==========
+uid=1000750000 gid=0(root) groups=0(root)
+Uid:	1000750000	1000750000	1000750000	1000750000
+Gid:	0	0	0	0
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	0000000000000000
+NoNewPrivs:	1
+Seccomp:	2
+========== READ-ONLY FILESYSTEM TEST ==========
+touch: cannot touch '/app/forbidden-write-test': Read-only file system
+[PASS] Root filesystem write rejected
+========== WRITABLE TMP AND CACHE ==========
+-rw-r--r-- 1 1000750000 root 41 Dec  9 17:03 /app/cache/orders-cache.txt
+[PASS] Temporary directories writable
+========== RUNTIME BUILD TOOLS CHECK ==========
+[PASS] javac not installed
+[PASS] mvn not installed
+[PASS] node not installed
+[PASS] npm not installed
+========== V1 AND V2 RESOURCE SNAPSHOT ==========
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT   MEM %     NET I/O           BLOCK I/O    PIDS
+17259a6db275   vf-orders-api-test      0.25%     180.2MiB / 512MiB   35.20%    11.5kB / 6.47kB   136MB / 0B   29
+d55ff6bc69da   vf-orders-api-v2-test   0.44%     147.6MiB / 512MiB   28.82%    6.42kB / 23.5kB   1.4MB / 0B   29
+========== V1 AND V2 HEALTH ==========
+--- Port 8080 ---
+{
+  "groups": [
+    "liveness",
+    "readiness"
+  ],
+  "status": "UP"
+}
+--- Port 8081 ---
+{
+  "groups": [
+    "liveness",
+    "readiness"
+  ],
+  "status": "UP"
+}
+========== V2 APPLICATION LOGS ==========
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-09T17:02:58.917Z  INFO 1 --- [orders-api] [           main] com.example.orders.OrdersApplication     : Starting OrdersApplication v1.0.0 using Java 21.0.13.1 with PID 1 (/app/app.jar started by ? in /app)
+2026-12-09T17:02:59.010Z  INFO 1 --- [orders-api] [           main] com.example.orders.OrdersApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-12-09T17:03:18.617Z  INFO 1 --- [orders-api] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-12-09T17:03:19.009Z  INFO 1 --- [orders-api] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-09T17:03:19.010Z  INFO 1 --- [orders-api] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-09T17:03:20.109Z  INFO 1 --- [orders-api] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 20204 ms
+2026-12-09T17:03:32.817Z  INFO 1 --- [orders-api] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'
+2026-12-09T17:03:34.210Z  INFO 1 --- [orders-api] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-12-09T17:03:34.516Z  INFO 1 --- [orders-api] [           main] com.example.orders.OrdersApplication     : Started OrdersApplication in 41.501 seconds (process running for 46.285)
+2026-12-09T17:03:35.917Z  INFO 1 --- [orders-api] [           main] com.example.orders.CacheWarmer           : Cache written to /app/cache/orders-cache.txt
+2026-12-09T17:03:36.915Z  INFO 1 --- [orders-api] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-09T17:03:36.916Z  INFO 1 --- [orders-api] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-09T17:03:36.917Z  INFO 1 --- [orders-api] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+========== V2 RUNTIME VALIDATION COMPLETED ==========

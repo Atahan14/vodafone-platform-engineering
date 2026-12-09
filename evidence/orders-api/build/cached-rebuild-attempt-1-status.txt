@@ -1,0 +1,1 @@
+Attempt 1: Cancelled due to Maven Surefire dependency transfer stall.

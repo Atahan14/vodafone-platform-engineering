@@ -1,0 +1,44 @@
+# syntax=docker/dockerfile:1
+
+# =========================================================
+# Stage 1: Build and test
+# =========================================================
+FROM eclipse-temurin:21-jdk-jammy AS build
+
+WORKDIR /workspace
+
+COPY .mvn/ .mvn/
+COPY --chmod=755 mvnw ./
+COPY pom.xml ./
+
+# Cache dependencies independently of application source.
+RUN ./mvnw -B -ntp dependency:go-offline
+
+COPY src/ src/
+
+# Compile, execute tests and package the application.
+RUN ./mvnw -B -ntp verify
+
+# =========================================================
+# Stage 2: Secure runtime
+# =========================================================
+FROM eclipse-temurin:21-jre-jammy AS runtime
+
+WORKDIR /app
+
+ENV APP_ENV=local \
+    CACHE_DIR=/app/cache
+
+RUN mkdir -p /app/cache \
+    && chgrp -R 0 /app \
+    && chmod -R g=u /app
+
+COPY --from=build --chown=0:0 --chmod=444 \
+    /workspace/target/orders-api-1.0.0.jar \
+    /app/app.jar
+
+USER 1000750000:0
+
+EXPOSE 8080
+
+ENTRYPOINT ["java", "-jar", "/app/app.jar"]

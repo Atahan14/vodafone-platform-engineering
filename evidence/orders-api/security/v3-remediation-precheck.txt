@@ -1,0 +1,107 @@
+========== PRESERVE FAILED SECURITY GATE ==========
+========== VULNERABILITY DETAILS ==========
+CVE-2026-136270	libc-bin	2.35-0ubuntu3.18	2.35-0ubuntu3.19	HIGH
+CVE-2026-136270	libc6	2.35-0ubuntu3.18	2.35-0ubuntu3.19	HIGH
+CVE-2026-136270	locales	2.35-0ubuntu3.18	2.35-0ubuntu3.19	HIGH
+========== CURRENT BASE IMAGE ==========
+Current base image: sha256:a1f290685211bdddc1bae17d9de360807e6e2c21db84111d9420416786905e9c
+========== CHECK UPDATED BASE IMAGE ==========
+21-jre-jammy: Pulling from library/eclipse-temurin
+Digest: sha256:a1f290685211bdddc1bae17d9de360807e6e2c21db84111d9420416786905e9c
+Status: Image is up to date for eclipse-temurin:21-jre-jammy
+docker.io/library/eclipse-temurin:21-jre-jammy
+Previous ID: sha256:a1f290685211bdddc1bae17d9de360807e6e2c21db84111d9420416786905e9c
+Current ID:  sha256:a1f290685211bdddc1bae17d9de360807e6e2c21db84111d9420416786905e9c
+[INFO] Base image unchanged
+========== BASE IMAGE PACKAGE ANALYSIS ==========
+--- Installed packages ---
+libc-bin	2.35-0ubuntu3.18
+libc6:amd64	2.35-0ubuntu3.18
+locales	2.35-0ubuntu3.18
+--- Update package index ---
+Get:1 http://security.ubuntu.com/ubuntu jammy-security InRelease [129 kB]
+Get:2 http://security.ubuntu.com/ubuntu jammy-security/main amd64 Packages [4,656 kB]
+Get:3 http://security.ubuntu.com/ubuntu jammy-security/multiverse amd64 Packages [110 kB]
+Get:4 http://security.ubuntu.com/ubuntu jammy-security/restricted amd64 Packages [8,311 kB]
+Get:5 http://archive.ubuntu.com/ubuntu jammy InRelease [270 kB]
+Get:6 http://security.ubuntu.com/ubuntu jammy-security/universe amd64 Packages [1,378 kB]
+Ign:5 http://archive.ubuntu.com/ubuntu jammy InRelease
+Get:7 http://archive.ubuntu.com/ubuntu jammy-updates InRelease [128 kB]
+Get:8 http://archive.ubuntu.com/ubuntu jammy-backports InRelease [127 kB]
+Get:9 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages [4,975 kB]
+Get:10 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages [1,677 kB]
+Get:11 http://archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 Packages [104 kB]
+Get:12 http://archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages [8,613 kB]
+Get:5 http://archive.ubuntu.com/ubuntu jammy InRelease [270 kB]
+Get:13 http://archive.ubuntu.com/ubuntu jammy-backports/universe amd64 Packages [35.6 kB]
+Get:14 http://archive.ubuntu.com/ubuntu jammy-backports/main amd64 Packages [82.9 kB]
+Get:15 http://archive.ubuntu.com/ubuntu jammy/universe amd64 Packages [17.5 MB]
+Get:16 http://archive.ubuntu.com/ubuntu jammy/main amd64 Packages [1,792 kB]
+Get:17 http://archive.ubuntu.com/ubuntu jammy/multiverse amd64 Packages [266 kB]
+Get:18 http://archive.ubuntu.com/ubuntu jammy/restricted amd64 Packages [164 kB]
+Fetched 50.1 MB in 54s (920 kB/s)
+Reading package lists...
+--- Available package versions ---
+libc-bin:
+  Installed: 2.35-0ubuntu3.18
+  Candidate: 2.35-0ubuntu3.19
+  Version table:
+     2.35-0ubuntu3.19 500
+        500 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages
+        500 http://security.ubuntu.com/ubuntu jammy-security/main amd64 Packages
+ *** 2.35-0ubuntu3.18 100
+        100 /var/lib/dpkg/status
+     2.35-0ubuntu3 500
+        500 http://archive.ubuntu.com/ubuntu jammy/main amd64 Packages
+libc6:
+  Installed: 2.35-0ubuntu3.18
+  Candidate: 2.35-0ubuntu3.19
+  Version table:
+     2.35-0ubuntu3.19 500
+        500 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages
+        500 http://security.ubuntu.com/ubuntu jammy-security/main amd64 Packages
+ *** 2.35-0ubuntu3.18 100
+        100 /var/lib/dpkg/status
+     2.35-0ubuntu3 500
+        500 http://archive.ubuntu.com/ubuntu jammy/main amd64 Packages
+locales:
+  Installed: 2.35-0ubuntu3.18
+  Candidate: 2.35-0ubuntu3.19
+  Version table:
+     2.35-0ubuntu3.19 500
+        500 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages
+        500 http://security.ubuntu.com/ubuntu jammy-security/main amd64 Packages
+ *** 2.35-0ubuntu3.18 100
+        100 /var/lib/dpkg/status
+     2.35-0ubuntu3 500
+        500 http://archive.ubuntu.com/ubuntu jammy/main amd64 Packages
+--- Simulated security upgrade ---
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Suggested packages:
+  manpages glibc-doc
+Recommended packages:
+  libnss-nis libnss-nisplus
+The following packages will be upgraded:
+  libc-bin libc6 locales
+3 upgraded, 0 newly installed, 0 to remove and 20 not upgraded.
+Inst libc6 [2.35-0ubuntu3.18] (2.35-0ubuntu3.19 Ubuntu:22.04/jammy-updates, Ubuntu:22.04/jammy-security [amd64])
+Conf libc6 (2.35-0ubuntu3.19 Ubuntu:22.04/jammy-updates, Ubuntu:22.04/jammy-security [amd64])
+Inst libc-bin [2.35-0ubuntu3.18] (2.35-0ubuntu3.19 Ubuntu:22.04/jammy-updates, Ubuntu:22.04/jammy-security [amd64])
+Conf libc-bin (2.35-0ubuntu3.19 Ubuntu:22.04/jammy-updates, Ubuntu:22.04/jammy-security [amd64])
+Inst locales [2.35-0ubuntu3.18] (2.35-0ubuntu3.19 Ubuntu:22.04/jammy-updates, Ubuntu:22.04/jammy-security [all])
+Conf locales (2.35-0ubuntu3.19 Ubuntu:22.04/jammy-updates, Ubuntu:22.04/jammy-security [all])
+========== EXISTING V1 AND V2 CONTAINERS ==========
+CONTAINER ID   IMAGE                       COMMAND                  CREATED          STATUS          PORTS                      NAMES
+d55ff6bc69da   vf-orders-api:1.0.0-v2      "java -jar /app/app.…"   10 minutes ago   Up 10 minutes   127.0.0.1:8081->8080/tcp   vf-orders-api-v2-test
+17259a6db275   vf-orders-api:1.0.0-local   "java -jar /app/app.…"   23 hours ago     Up 29 minutes   127.0.0.1:8080->8080/tcp   vf-orders-api-test
+========== V2 APPLICATION HEALTH ==========
+{
+  "groups": [
+    "liveness",
+    "readiness"
+  ],
+  "status": "UP"
+}
+========== REMEDIATION PRECHECK COMPLETED ==========

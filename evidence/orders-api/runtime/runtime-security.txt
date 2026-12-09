@@ -1,0 +1,43 @@
+========== CONTAINER STATE ==========
+Running: true
+OOMKilled: false
+RestartCount: 0
+========== SECURITY CONFIGURATION ==========
+User: 1000750000:0
+Privileged: false
+ReadOnlyRootfs: true
+CapDrop: ["ALL"]
+SecurityOpt: ["no-new-privileges:true"]
+CPU Limit: 250000000
+Memory Limit: 536870912
+Tmpfs: {"/app/cache":"rw,nosuid,nodev,noexec,size=32m,uid=1000750000,gid=0,mode=0770","/tmp":"rw,nosuid,nodev,size=64m,mode=1777"}
+========== ACTUAL RUNTIME USER ==========
+uid=1000750000 gid=0(root) groups=0(root)
+[PASS] Arbitrary UID/GID verified
+========== PROCESS SECURITY ==========
+Uid:	1000750000	1000750000	1000750000	1000750000
+Gid:	0	0	0	0
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	0000000000000000
+NoNewPrivs:	1
+Seccomp:	2
+========== READ-ONLY ROOT TEST ==========
+touch: cannot touch '/app/readonly-test': Read-only file system
+[PASS] Root filesystem write rejected
+========== WRITABLE TMP TEST ==========
+[PASS] /tmp is writable
+========== WRITABLE CACHE TEST ==========
+[PASS] Cache directory is writable
+========== CACHE FILE CHECK ==========
+-rw-r--r-- 1 1000750000 root 41 Dec  8 18:41 /app/cache/orders-cache.txt
+========== RUNTIME BUILD TOOLS CHECK ==========
+[PASS] javac not installed
+[PASS] mvn not installed
+[PASS] npm not installed
+[PASS] node not installed
+========== JAVA RUNTIME ==========
+openjdk version "21.0.13.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)
+========== SECURITY TEST COMPLETED ==========

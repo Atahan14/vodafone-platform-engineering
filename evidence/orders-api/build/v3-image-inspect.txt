@@ -1,0 +1,4 @@
+Image ID: sha256:8507fe9ae67c07da804bb8cce8082b2a06a184cb9ec0da6af12632c8d4c0c2a6
+User: 1000750000:0
+Size: 503178801
+Architecture: amd64

@@ -1,0 +1,12 @@
+Validation date: 2026-12-09
+Original evidence files verified: 57
+Repository evidence files verified: 57
+Redacted files verified: 9
+Unchanged files verified: 48
+Remaining configured sensitive pattern matches: 0
+Trivy secret scan exit code: 0
+Trivy secret findings: 0
+Initial checksum verification: 58/58 PASS
+
+This is a summary of the observed validation
+results, not the raw scanner output.

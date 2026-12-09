@@ -1,0 +1,106 @@
+========== HOST CHECK ==========
+vf-platform-lab
+2026-12-09T19:40:37+03:00
+ 19:40:37 up 1 min,  1 user,  load average: 0.65, 0.32, 0.12
+========== SYSTEM RESOURCES ==========
+               total        used        free      shared  buff/cache   available
+Mem:           7.7Gi       546Mi       7.1Gi       1.5Mi       360Mi       7.2Gi
+Swap:          4.0Gi          0B       4.0Gi
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv  116G   13G   99G  11% /
+========== HOST NETWORK ==========
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             [REDACTED_PRIVATE_IP]/24 metric 100 fe80::20c:29ff:febd:1adc/64 
+docker0          DOWN           [REDACTED_PRIVATE_IP]/16 
+default via [REDACTED_PRIVATE_IP] dev ens33 proto dhcp src [REDACTED_PRIVATE_IP] metric 100 
+[REDACTED_PRIVATE_IP]/16 dev docker0 proto kernel scope link src [REDACTED_PRIVATE_IP] linkdown 
+[REDACTED_PRIVATE_IP]/24 dev ens33 proto kernel scope link src [REDACTED_PRIVATE_IP] metric 100 
+[REDACTED_PRIVATE_IP] dev ens33 proto dhcp scope link src [REDACTED_PRIVATE_IP] metric 100 
+========== HOST DNS ==========
+Global
+         Protocols: -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+  resolv.conf mode: stub
+
+Link 2 (ens33)
+    Current Scopes: DNS
+         Protocols: +DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+Current DNS Server: [REDACTED_PRIVATE_IP]
+       DNS Servers: [REDACTED_PRIVATE_IP]
+        DNS Domain: localdomain
+
+Link 3 (docker0)
+    Current Scopes: none
+         Protocols: -DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+104.18.19.12    STREAM repo.apache.maven.org.cdn.cloudflare.net
+104.18.19.12    DGRAM  
+104.18.19.12    RAW    
+104.18.18.12    STREAM 
+104.18.18.12    DGRAM  
+104.18.18.12    RAW    
+========== DOCKER SERVICE ==========
+active
+========== DOCKER BRIDGE IPv4 ==========
+3: docker0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc noqueue state DOWN group default 
+    inet [REDACTED_PRIVATE_IP]/16 brd [REDACTED_PRIVATE_IP] scope global docker0
+       valid_lft forever preferred_lft forever
+========== DOCKER EXPECTED GATEWAY ==========
+[
+  {
+    "Subnet": "[REDACTED_PRIVATE_IP]/16",
+    "Gateway": "[REDACTED_PRIVATE_IP]"
+  }
+]
+========== DOCKER BRIDGE ROUTE ==========
+[REDACTED_PRIVATE_IP]/16 proto kernel scope link src [REDACTED_PRIVATE_IP] linkdown 
+========== IP FORWARDING ==========
+net.ipv4.ip_forward = 1
+========== DOCKER NAT ==========
+-P POSTROUTING ACCEPT
+-A POSTROUTING -s [REDACTED_PRIVATE_IP]/16 ! -o docker0 -j MASQUERADE
+========== HOST MAVEN DOWNLOAD ==========
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0  0 9060k    0     0    0     0      0      0 --:--:--  0:00:03 --:--:--     0  2 9060k    2  260k    0     0  65690      0  0:02:21  0:00:04  0:02:17 65679  6 9060k    6  587k    0     0   113k      0  0:01:19  0:00:05  0:01:14  115k  7 9060k    7  667k    0     0   103k      0  0:01:27  0:00:06  0:01:21  128k 11 9060k   11 1034k    0     0   142k      0  0:01:03  0:00:07  0:00:56  207k 13 9060k   13 1243k    0     0   153k      0  0:00:59  0:00:08  0:00:51  247k 16 9060k   16 1467k    0     0   158k      0  0:00:57  0:00:09  0:00:48  233k 19 9060k   19 1723k    0     0   168k      0  0:00:53  0:00:10  0:00:43  224k 21 9060k   21 1914k    0     0   171k      0  0:00:52  0:00:11  0:00:41  265k 23 9060k   23 2091k    0     0   173k      0  0:00:52  0:00:12  0:00:40  220k 25 9060k   25 2283k    0     0   174k      0  0:00:51  0:00:13  0:00:38  210k 25 9060k   25 2347k    0     0   165k      0  0:00:54  0:00:14  0:00:40  178k 27 9060k   27 2459k    0     0   163k      0  0:00:55  0:00:15  0:00:40  152k 30 9060k   30 2779k    0     0   173k      0  0:00:52  0:00:16  0:00:36  176k 33 9060k   33 3035k    0     0   176k      0  0:00:51  0:00:17  0:00:34  184k 35 9060k   35 3243k    0     0   178k      0  0:00:50  0:00:18  0:00:32  187k 39 9060k   39 3611k    0     0   188k      0  0:00:48  0:00:19  0:00:29  251k 42 9060k   42 3867k    0     0   190k      0  0:00:47  0:00:20  0:00:27  266k 46 9060k   46 4187k    0     0   198k      0  0:00:45  0:00:21  0:00:24  281k 50 9060k   50 4587k    0     0   206k      0  0:00:43  0:00:22  0:00:21  304k 53 9060k   53 4843k    0     0   210k      0  0:00:43  0:00:23  0:00:20  328k 56 9060k   56 5135k    0     0   213k      0  0:00:42  0:00:24  0:00:18  312k 59 9060k   59 5407k    0     0   214k      0  0:00:42  0:00:25  0:00:17  318k 61 9060k   61 5599k    0     0   213k      0  0:00:42  0:00:26  0:00:16  273k 64 9060k   64 5855k    0     0   216k      0  0:00:41  0:00:27  0:00:14  262k 65 9060k   65 5935k    0     0   211k      0  0:00:42  0:00:28  0:00:14  217k 66 9060k   66 6047k    0     0   204k      0  0:00:44  0:00:29  0:00:15  165k 66 9060k   66 6047k    0     0   201k      0  0:00:44  0:00:30  0:00:14  132k
+curl: (28) Operation timed out after 30001 milliseconds with 6193017 out of 9278065 bytes received
+
+HTTP: 200
+Bytes: 6193017
+Duration: 30.001107s
+Host download exit code: 28
+========== DOCKER BRIDGE DNS ==========
+# Generated by Docker Engine.
+# This file can be edited; Docker Engine will not make further changes once it
+# has been modified.
+
+nameserver [REDACTED_PRIVATE_IP]
+search localdomain
+
+# Based on host file: '/run/systemd/resolve/resolv.conf' (legacy)
+# Overrides: []
+104.18.19.12    STREAM repo.apache.maven.org.cdn.cloudflare.net
+104.18.19.12    DGRAM  
+104.18.19.12    RAW    
+104.18.18.12    STREAM 
+104.18.18.12    DGRAM  
+104.18.18.12    RAW    
+Bridge DNS exit code: 0
+========== DOCKER BRIDGE DOWNLOAD ==========
+2026-12-09 16:41:46 URL:https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.16/apache-maven-3.9.16-bin.tar.gz [9278065/9278065] -> "/tmp/maven-test.tar.gz" [1]
+-rw-r--r-- 1 root root 8.9M May 13  2026 /tmp/maven-test.tar.gz
+Bridge download exit code: 0
+========== ORIGINAL CONTAINER STATUS ==========
+CONTAINER ID   IMAGE                       COMMAND                  CREATED        STATUS                     PORTS     NAMES
+17259a6db275   vf-orders-api:1.0.0-local   "java -jar /app/app.…"   22 hours ago   Exited (143) 5 hours ago             vf-orders-api-test
+========== HOST APPLICATION HEALTH ==========
+curl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Couldn't connect to server
+
+Host health exit code: 0
+========== DIRECT CONTAINER HEALTH ==========
+[INFO] Original container is not running
+========== BUILDKIT CACHE ==========
+4udeo3kr0zerakynzfdtfrd1f    true          369MB      22 hours ago
+Shared:		325.7MB
+Private:	440.9MB
+Reclaimable:	766.6MB
+Total:		766.6MB
+========== HOME NETWORK CHECK COMPLETED ==========

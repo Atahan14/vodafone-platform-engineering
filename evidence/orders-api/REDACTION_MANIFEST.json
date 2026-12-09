@@ -1,0 +1,515 @@
+[
+  {
+    "source_file": "initial-build.log",
+    "repository_file": "build/initial-build.log",
+    "original_sha256": "deeabd6f3bfaef6efc1681d341fb11ca04f0b1f6f8342471eb6b18ec5c9dbbe4",
+    "repository_sha256": "deeabd6f3bfaef6efc1681d341fb11ca04f0b1f6f8342471eb6b18ec5c9dbbe4",
+    "redacted": false,
+    "original_bytes": 64023,
+    "repository_bytes": 64023
+  },
+  {
+    "source_file": "initial-build-duration.txt",
+    "repository_file": "build/initial-build-duration.txt",
+    "original_sha256": "cb924df7d2aea2d8b8d18ec762cae6f553b9cd2fbdbe5b948e7bf9d258f81e08",
+    "repository_sha256": "cb924df7d2aea2d8b8d18ec762cae6f553b9cd2fbdbe5b948e7bf9d258f81e08",
+    "redacted": false,
+    "original_bytes": 36,
+    "repository_bytes": 36
+  },
+  {
+    "source_file": "cached-rebuild-attempt-1.log",
+    "repository_file": "build/cached-rebuild-attempt-1.log",
+    "original_sha256": "e6396641d7643305e0f211808e9e31ee4319a12bd516df06fdd9087533e7c615",
+    "repository_sha256": "e6396641d7643305e0f211808e9e31ee4319a12bd516df06fdd9087533e7c615",
+    "redacted": false,
+    "original_bytes": 3405,
+    "repository_bytes": 3405
+  },
+  {
+    "source_file": "cached-rebuild-attempt-1-status.txt",
+    "repository_file": "build/cached-rebuild-attempt-1-status.txt",
+    "original_sha256": "9494b89aed74dfa1725ab8f076ed12d81f42f57a860058d1e16cd8bd568dae51",
+    "repository_sha256": "9494b89aed74dfa1725ab8f076ed12d81f42f57a860058d1e16cd8bd568dae51",
+    "redacted": false,
+    "original_bytes": 70,
+    "repository_bytes": 70
+  },
+  {
+    "source_file": "v2-build-attempt-1.log",
+    "repository_file": "build/v2-build-attempt-1.log",
+    "original_sha256": "9660caa6b0006877ea6ce58411638bc4233a25d4a67e070cb9845e58bfe4c623",
+    "repository_sha256": "9660caa6b0006877ea6ce58411638bc4233a25d4a67e070cb9845e58bfe4c623",
+    "redacted": false,
+    "original_bytes": 3398,
+    "repository_bytes": 3398
+  },
+  {
+    "source_file": "v2-build-attempt-1-status.txt",
+    "repository_file": "build/v2-build-attempt-1-status.txt",
+    "original_sha256": "7a7170e7f3bd5f8a1897e3338caaa650d0c34643ede4600167d0814652f59232",
+    "repository_sha256": "7a7170e7f3bd5f8a1897e3338caaa650d0c34643ede4600167d0814652f59232",
+    "redacted": false,
+    "original_bytes": 19,
+    "repository_bytes": 19
+  },
+  {
+    "source_file": "v2-initial-build.log",
+    "repository_file": "build/v2-initial-build.log",
+    "original_sha256": "860e7631fdbc62a9b688d8a86abc594d2571f5c6075835321bcca6b424f1d60e",
+    "repository_sha256": "860e7631fdbc62a9b688d8a86abc594d2571f5c6075835321bcca6b424f1d60e",
+    "redacted": false,
+    "original_bytes": 616046,
+    "repository_bytes": 616046
+  },
+  {
+    "source_file": "v2-initial-build-duration.txt",
+    "repository_file": "build/v2-initial-build-duration.txt",
+    "original_sha256": "6026e5df09632311c90e3d6915e5699be3bc83964fbbeaf46411036cfc974797",
+    "repository_sha256": "6026e5df09632311c90e3d6915e5699be3bc83964fbbeaf46411036cfc974797",
+    "redacted": false,
+    "original_bytes": 4,
+    "repository_bytes": 4
+  },
+  {
+    "source_file": "v2-cached-rebuild.log",
+    "repository_file": "build/v2-cached-rebuild.log",
+    "original_sha256": "080bd2c5597b6af298643ce370bbd044a137ee57137851297035fa3837775e6e",
+    "repository_sha256": "080bd2c5597b6af298643ce370bbd044a137ee57137851297035fa3837775e6e",
+    "redacted": false,
+    "original_bytes": 9460,
+    "repository_bytes": 9460
+  },
+  {
+    "source_file": "v2-cached-rebuild-validation.txt",
+    "repository_file": "build/v2-cached-rebuild-validation.txt",
+    "original_sha256": "3f8d7f54083975e59f3353a27adda006342e2c260baefa03b74e332cec38b3b2",
+    "repository_sha256": "3f8d7f54083975e59f3353a27adda006342e2c260baefa03b74e332cec38b3b2",
+    "redacted": false,
+    "original_bytes": 13398,
+    "repository_bytes": 13398
+  },
+  {
+    "source_file": "v2-build-comparison.txt",
+    "repository_file": "build/v2-build-comparison.txt",
+    "original_sha256": "1707b8645f5dff57f7447275d94c522dc2dd36e885a5e98e122538ddd1475a4e",
+    "repository_sha256": "1707b8645f5dff57f7447275d94c522dc2dd36e885a5e98e122538ddd1475a4e",
+    "redacted": false,
+    "original_bytes": 123,
+    "repository_bytes": 123
+  },
+  {
+    "source_file": "v3-initial-build.log",
+    "repository_file": "build/v3-initial-build.log",
+    "original_sha256": "c3caa7d457cbd352ab4bb772ba31508e7cd52c5582f1ab1b652eabe379564f3b",
+    "repository_sha256": "c3caa7d457cbd352ab4bb772ba31508e7cd52c5582f1ab1b652eabe379564f3b",
+    "redacted": false,
+    "original_bytes": 9176,
+    "repository_bytes": 9176
+  },
+  {
+    "source_file": "v3-build-status.txt",
+    "repository_file": "build/v3-build-status.txt",
+    "original_sha256": "3ad1ac50d91dc0949f16a56f9d913bea3cce45f92b27e3fc5d84e27e133da9b2",
+    "repository_sha256": "3ad1ac50d91dc0949f16a56f9d913bea3cce45f92b27e3fc5d84e27e133da9b2",
+    "redacted": false,
+    "original_bytes": 86,
+    "repository_bytes": 86
+  },
+  {
+    "source_file": "v3-build-validation.txt",
+    "repository_file": "build/v3-build-validation.txt",
+    "original_sha256": "39e52402e87daf46e2fe0a1b53667321f9dc73038d73c9e8f2e8922cc050311a",
+    "repository_sha256": "da8f54b8b4e1ef0a222c0341a66781266ed4bda3a8c82f885c7e0918d1c3b1f3",
+    "redacted": true,
+    "original_bytes": 13878,
+    "repository_bytes": 13896
+  },
+  {
+    "source_file": "v3-cached-rebuild.log",
+    "repository_file": "build/v3-cached-rebuild.log",
+    "original_sha256": "46bffd89cc8d20aae516c6b5ff0efc7680b3de4efd8af7085e20b639257129b5",
+    "repository_sha256": "46bffd89cc8d20aae516c6b5ff0efc7680b3de4efd8af7085e20b639257129b5",
+    "redacted": false,
+    "original_bytes": 10095,
+    "repository_bytes": 10095
+  },
+  {
+    "source_file": "v3-cached-rebuild-validation.txt",
+    "repository_file": "build/v3-cached-rebuild-validation.txt",
+    "original_sha256": "661f79000d53ee9584cf6068abe811714e7dda1d28d931f03606fd64baf98794",
+    "repository_sha256": "661f79000d53ee9584cf6068abe811714e7dda1d28d931f03606fd64baf98794",
+    "redacted": false,
+    "original_bytes": 14368,
+    "repository_bytes": 14368
+  },
+  {
+    "source_file": "v3-cached-rebuild-status.txt",
+    "repository_file": "build/v3-cached-rebuild-status.txt",
+    "original_sha256": "f3dfa401e1fdd63f563914ffc25dd6d0c668101d5cd7d221cfec90f429deafcf",
+    "repository_sha256": "f3dfa401e1fdd63f563914ffc25dd6d0c668101d5cd7d221cfec90f429deafcf",
+    "redacted": false,
+    "original_bytes": 85,
+    "repository_bytes": 85
+  },
+  {
+    "source_file": "final-java-build-comparison.txt",
+    "repository_file": "build/final-java-build-comparison.txt",
+    "original_sha256": "fb650dbcd0ab49321e854cccc80031e3d455b5d96086aa055c94e23bf1c2168e",
+    "repository_sha256": "fb650dbcd0ab49321e854cccc80031e3d455b5d96086aa055c94e23bf1c2168e",
+    "redacted": false,
+    "original_bytes": 133,
+    "repository_bytes": 133
+  },
+  {
+    "source_file": "v3-image-size-comparison.txt",
+    "repository_file": "build/v3-image-size-comparison.txt",
+    "original_sha256": "ed5b888d248d89582f932748d34ae09d1e3d4e190fd0d53c87ff1579876e1079",
+    "repository_sha256": "ed5b888d248d89582f932748d34ae09d1e3d4e190fd0d53c87ff1579876e1079",
+    "redacted": false,
+    "original_bytes": 126,
+    "repository_bytes": 126
+  },
+  {
+    "source_file": "v3-image-inspect.txt",
+    "repository_file": "build/v3-image-inspect.txt",
+    "original_sha256": "8713a03390946d708821b05c336aa4bcea037d87c7a4068e5c9c903f64430475",
+    "repository_sha256": "8713a03390946d708821b05c336aa4bcea037d87c7a4068e5c9c903f64430475",
+    "redacted": false,
+    "original_bytes": 137,
+    "repository_bytes": 137
+  },
+  {
+    "source_file": "trivy-summary.json",
+    "repository_file": "security/trivy-summary.json",
+    "original_sha256": "19cb094156e6a434052e7c2b9841576b0a78e3c4b19af0040a75e6d996a6e203",
+    "repository_sha256": "19cb094156e6a434052e7c2b9841576b0a78e3c4b19af0040a75e6d996a6e203",
+    "redacted": false,
+    "original_bytes": 91,
+    "repository_bytes": 91
+  },
+  {
+    "source_file": "trivy-gate.log",
+    "repository_file": "security/trivy-gate.log",
+    "original_sha256": "63a345ef292bb51134a54cd80a30ea28097e663d689eccd8b7e70d5171a1feb7",
+    "repository_sha256": "63a345ef292bb51134a54cd80a30ea28097e663d689eccd8b7e70d5171a1feb7",
+    "redacted": false,
+    "original_bytes": 1570,
+    "repository_bytes": 1570
+  },
+  {
+    "source_file": "trivy-gate-status.txt",
+    "repository_file": "security/trivy-gate-status.txt",
+    "original_sha256": "c26de83abdc9496cd1301470918ec39ecca1cf389ef0ae1c6504da1800d1c431",
+    "repository_sha256": "c26de83abdc9496cd1301470918ec39ecca1cf389ef0ae1c6504da1800d1c431",
+    "redacted": false,
+    "original_bytes": 5,
+    "repository_bytes": 5
+  },
+  {
+    "source_file": "v2-trivy-report.json",
+    "repository_file": "security/v2-trivy-report.json",
+    "original_sha256": "7b2e1893f36976cb4fe5707e250a928e0a3fa04d319e74106f7fc155f7f5b1bf",
+    "repository_sha256": "35af428bcdaebb042af06a12e9216e556422ebe846877f5642900bc3dc512ee1",
+    "redacted": true,
+    "original_bytes": 559534,
+    "repository_bytes": 554228
+  },
+  {
+    "source_file": "v2-trivy-summary.json",
+    "repository_file": "security/v2-trivy-summary.json",
+    "original_sha256": "2003cee47b5c4650b6adb95a08a197a94e46d9556840789dd8f453e866b369e7",
+    "repository_sha256": "2003cee47b5c4650b6adb95a08a197a94e46d9556840789dd8f453e866b369e7",
+    "redacted": false,
+    "original_bytes": 63,
+    "repository_bytes": 63
+  },
+  {
+    "source_file": "v2-trivy-gate.log",
+    "repository_file": "security/v2-trivy-gate.log",
+    "original_sha256": "c7e865f0b9953aced86bb24d9fe5dcb9eb5ae0237e98f06c27bbeb14a557fc50",
+    "repository_sha256": "c7e865f0b9953aced86bb24d9fe5dcb9eb5ae0237e98f06c27bbeb14a557fc50",
+    "redacted": false,
+    "original_bytes": 5074,
+    "repository_bytes": 5074
+  },
+  {
+    "source_file": "v2-trivy-gate-status.txt",
+    "repository_file": "security/v2-trivy-gate-status.txt",
+    "original_sha256": "4f8e9e45f8a9e1843b81eaf3bdf52a6b778d415d23bf985774a9d34a43f69bd5",
+    "repository_sha256": "4f8e9e45f8a9e1843b81eaf3bdf52a6b778d415d23bf985774a9d34a43f69bd5",
+    "redacted": false,
+    "original_bytes": 5,
+    "repository_bytes": 5
+  },
+  {
+    "source_file": "v2-trivy-database.txt",
+    "repository_file": "security/v2-trivy-database.txt",
+    "original_sha256": "dffd6574a3e0af9a3e73462098fb2284b089464f01197aeba896f8b278e63c60",
+    "repository_sha256": "dffd6574a3e0af9a3e73462098fb2284b089464f01197aeba896f8b278e63c60",
+    "redacted": false,
+    "original_bytes": 394,
+    "repository_bytes": 394
+  },
+  {
+    "source_file": "v2-trivy-image-identity.txt",
+    "repository_file": "security/v2-trivy-image-identity.txt",
+    "original_sha256": "2c2ad647518f2b21446920232a3ce46cb25d8c47c4fe44901b7bc08eace1c30c",
+    "repository_sha256": "2c2ad647518f2b21446920232a3ce46cb25d8c47c4fe44901b7bc08eace1c30c",
+    "redacted": false,
+    "original_bytes": 137,
+    "repository_bytes": 137
+  },
+  {
+    "source_file": "v3-remediation-precheck.txt",
+    "repository_file": "security/v3-remediation-precheck.txt",
+    "original_sha256": "8c93d365a7d575108a159d1b6d3f805fa07950437f505d97b37ae598102e21e2",
+    "repository_sha256": "8c93d365a7d575108a159d1b6d3f805fa07950437f505d97b37ae598102e21e2",
+    "redacted": false,
+    "original_bytes": 5685,
+    "repository_bytes": 5685
+  },
+  {
+    "source_file": "v3-package-versions.txt",
+    "repository_file": "security/v3-package-versions.txt",
+    "original_sha256": "4bb414f9cd6d1deff04f8e7ad9ed8d725d50f73bee2015a77cdeac28b3e2638c",
+    "repository_sha256": "4bb414f9cd6d1deff04f8e7ad9ed8d725d50f73bee2015a77cdeac28b3e2638c",
+    "redacted": false,
+    "original_bytes": 134,
+    "repository_bytes": 134
+  },
+  {
+    "source_file": "v3-trivy-report.json",
+    "repository_file": "security/v3-trivy-report.json",
+    "original_sha256": "793fbffcf2199fe79e578736c897b0e0f723e749add839f36e8693de9ece7dfe",
+    "repository_sha256": "6a9b8baabf983dc8dfeeb6dd2112bf8431ee1bd91e01c52eba745dcdaf3a8799",
+    "redacted": true,
+    "original_bytes": 553385,
+    "repository_bytes": 548157
+  },
+  {
+    "source_file": "v3-trivy-summary.json",
+    "repository_file": "security/v3-trivy-summary.json",
+    "original_sha256": "88b8cef02a8542c30d28d96524ca90b268260f01806a4373fec13dd5101c6b34",
+    "repository_sha256": "88b8cef02a8542c30d28d96524ca90b268260f01806a4373fec13dd5101c6b34",
+    "redacted": false,
+    "original_bytes": 63,
+    "repository_bytes": 63
+  },
+  {
+    "source_file": "v3-trivy-gate.log",
+    "repository_file": "security/v3-trivy-gate.log",
+    "original_sha256": "91aae604663dac8770112177e2f165d4fe869f36ec549d16af4a17eb78178ac1",
+    "repository_sha256": "91aae604663dac8770112177e2f165d4fe869f36ec549d16af4a17eb78178ac1",
+    "redacted": false,
+    "original_bytes": 1525,
+    "repository_bytes": 1525
+  },
+  {
+    "source_file": "v3-trivy-gate-status.txt",
+    "repository_file": "security/v3-trivy-gate-status.txt",
+    "original_sha256": "c26de83abdc9496cd1301470918ec39ecca1cf389ef0ae1c6504da1800d1c431",
+    "repository_sha256": "c26de83abdc9496cd1301470918ec39ecca1cf389ef0ae1c6504da1800d1c431",
+    "redacted": false,
+    "original_bytes": 5,
+    "repository_bytes": 5
+  },
+  {
+    "source_file": "v3-trivy-database.txt",
+    "repository_file": "security/v3-trivy-database.txt",
+    "original_sha256": "dffd6574a3e0af9a3e73462098fb2284b089464f01197aeba896f8b278e63c60",
+    "repository_sha256": "dffd6574a3e0af9a3e73462098fb2284b089464f01197aeba896f8b278e63c60",
+    "redacted": false,
+    "original_bytes": 394,
+    "repository_bytes": 394
+  },
+  {
+    "source_file": "v3-trivy-target-summary.txt",
+    "repository_file": "security/v3-trivy-target-summary.txt",
+    "original_sha256": "558cedab58d02d84995b0dbda6887dfc4f756d5020cbac8fa3fbd1e7f35f7dcd",
+    "repository_sha256": "558cedab58d02d84995b0dbda6887dfc4f756d5020cbac8fa3fbd1e7f35f7dcd",
+    "redacted": false,
+    "original_bytes": 62,
+    "repository_bytes": 62
+  },
+  {
+    "source_file": "v3-security-comparison.json",
+    "repository_file": "security/v3-security-comparison.json",
+    "original_sha256": "155cd4e8cff1cd8bd691e5cc6a54088ffa80299a91aa348b8a7db54930e27a9e",
+    "repository_sha256": "155cd4e8cff1cd8bd691e5cc6a54088ffa80299a91aa348b8a7db54930e27a9e",
+    "redacted": false,
+    "original_bytes": 199,
+    "repository_bytes": 199
+  },
+  {
+    "source_file": "v3-security-validation.txt",
+    "repository_file": "security/v3-security-validation.txt",
+    "original_sha256": "1b0ae45845929db5223d7f6fcdbe3b3ff2954a97f7b3ddab7cf361778c6de3b3",
+    "repository_sha256": "a0f9eceab98c7716f41b2bed1b2a75ebae58a010de016b5dccfd6d4b4a352dc8",
+    "redacted": true,
+    "original_bytes": 4546,
+    "repository_bytes": 4609
+  },
+  {
+    "source_file": "runtime-security.txt",
+    "repository_file": "runtime/runtime-security.txt",
+    "original_sha256": "c96f267b814434f6908475bc723800c086752869b6d1f8da545aa8388d62ea52",
+    "repository_sha256": "c96f267b814434f6908475bc723800c086752869b6d1f8da545aa8388d62ea52",
+    "redacted": false,
+    "original_bytes": 1574,
+    "repository_bytes": 1574
+  },
+  {
+    "source_file": "api-functional-test.txt",
+    "repository_file": "runtime/api-functional-test.txt",
+    "original_sha256": "eeeda2efdf70c8022f7ce8a8bc33f8f0f75e85e9b862cfa2dddf348c66e06849",
+    "repository_sha256": "eeeda2efdf70c8022f7ce8a8bc33f8f0f75e85e9b862cfa2dddf348c66e06849",
+    "redacted": false,
+    "original_bytes": 2962,
+    "repository_bytes": 2962
+  },
+  {
+    "source_file": "v2-runtime-validation.txt",
+    "repository_file": "runtime/v2-runtime-validation.txt",
+    "original_sha256": "acc5256fe914f46daded4463fe3df4a0c08f8ea4f71ed0cbb300bce281d5727b",
+    "repository_sha256": "acc5256fe914f46daded4463fe3df4a0c08f8ea4f71ed0cbb300bce281d5727b",
+    "redacted": false,
+    "original_bytes": 6301,
+    "repository_bytes": 6301
+  },
+  {
+    "source_file": "v3-runtime-validation.txt",
+    "repository_file": "runtime/v3-runtime-validation.txt",
+    "original_sha256": "d902a052f487f5c73d2f2d98383463a3e938797886735dab667d79df8310f49b",
+    "repository_sha256": "d902a052f487f5c73d2f2d98383463a3e938797886735dab667d79df8310f49b",
+    "redacted": false,
+    "original_bytes": 6686,
+    "repository_bytes": 6686
+  },
+  {
+    "source_file": "v3-orders-response.json",
+    "repository_file": "runtime/v3-orders-response.json",
+    "original_sha256": "df755c2c95bcba95354c97547c6be3950112857b016a429e14ff2b10b52e5e2d",
+    "repository_sha256": "df755c2c95bcba95354c97547c6be3950112857b016a429e14ff2b10b52e5e2d",
+    "redacted": false,
+    "original_bytes": 4030,
+    "repository_bytes": 4030
+  },
+  {
+    "source_file": "v3-orders-summary.json",
+    "repository_file": "runtime/v3-orders-summary.json",
+    "original_sha256": "db699f31228a52d01a0d14e7ca54a912310fac80eb8f792df2c7c66972126dbe",
+    "repository_sha256": "db699f31228a52d01a0d14e7ca54a912310fac80eb8f792df2c7c66972126dbe",
+    "redacted": false,
+    "original_bytes": 114,
+    "repository_bytes": 114
+  },
+  {
+    "source_file": "v3-prometheus-metrics.txt",
+    "repository_file": "runtime/v3-prometheus-metrics.txt",
+    "original_sha256": "42688da379180ef0adfe39a1d87725192761648524042cdb173a511d92ed0694",
+    "repository_sha256": "42688da379180ef0adfe39a1d87725192761648524042cdb173a511d92ed0694",
+    "redacted": false,
+    "original_bytes": 14734,
+    "repository_bytes": 14734
+  },
+  {
+    "source_file": "maven-thread-dump.txt",
+    "repository_file": "troubleshooting/maven-thread-dump.txt",
+    "original_sha256": "88923d033085b3c0d4ac26cf78a0621634a8f0b9ea68f0924d66c4f0f550e173",
+    "repository_sha256": "88923d033085b3c0d4ac26cf78a0621634a8f0b9ea68f0924d66c4f0f550e173",
+    "redacted": false,
+    "original_bytes": 20423,
+    "repository_bytes": 20423
+  },
+  {
+    "source_file": "maven-wrapper-diagnostic.txt",
+    "repository_file": "troubleshooting/maven-wrapper-diagnostic.txt",
+    "original_sha256": "30060c6a88c70fb6dee8af33b8af2a52b4d9fa233ba7a1a1c1ff10ae142d5277",
+    "repository_sha256": "57e0e3c85c2aaf7ce13c7f954a689c730f2f81aa928a74189e9b5df7e70d3f2d",
+    "redacted": true,
+    "original_bytes": 2996,
+    "repository_bytes": 3004
+  },
+  {
+    "source_file": "docker-network-diagnostic.txt",
+    "repository_file": "troubleshooting/docker-network-diagnostic.txt",
+    "original_sha256": "11250d5ca754eab1117849cd84cab34c5cc22fcd7b301d2e9fe54638e0ea0183",
+    "repository_sha256": "24d2581b35a6ba52f11daff6aae0c8f4d995e6e2a264219074b29d3a33bc1541",
+    "redacted": true,
+    "original_bytes": 22282,
+    "repository_bytes": 22497
+  },
+  {
+    "source_file": "docker-network-home-diagnostic.txt",
+    "repository_file": "troubleshooting/docker-network-home-diagnostic.txt",
+    "original_sha256": "c6aeddaa8fbcd32d193bb2cc2e1380d5c8744d3ade27e5c5acaf323871e95725",
+    "repository_sha256": "74306c61fdc2632192af4f48b8774d0efdd049b06a499dd0110dd3c19406b1cc",
+    "redacted": true,
+    "original_bytes": 6913,
+    "repository_bytes": 7091
+  },
+  {
+    "source_file": "network-recovery-validation.txt",
+    "repository_file": "troubleshooting/network-recovery-validation.txt",
+    "original_sha256": "a79ba8d67fce77ff6dc7ec559fd7cea0c171869f10f0707a9d15eaa5ead9cf5a",
+    "repository_sha256": "13507e85b6417cff2c1b7cfe427265cd5ddafecd23b2958ef8acbf348c009d85",
+    "redacted": true,
+    "original_bytes": 4278,
+    "repository_bytes": 4311
+  },
+  {
+    "source_file": "Dockerfile-v1",
+    "repository_file": "history/Dockerfile-v1",
+    "original_sha256": "5eb90d30f861f134c13650ae8d9a78a85dbc73ee98b57a8c300e9d428ba44a38",
+    "repository_sha256": "5eb90d30f861f134c13650ae8d9a78a85dbc73ee98b57a8c300e9d428ba44a38",
+    "redacted": false,
+    "original_bytes": 1008,
+    "repository_bytes": 1008
+  },
+  {
+    "source_file": "Dockerfile-v2",
+    "repository_file": "history/Dockerfile-v2",
+    "original_sha256": "05e44707b6e26e70165d86bc5c893d272ad00a576c07b8e9f4484aee2497efd8",
+    "repository_sha256": "05e44707b6e26e70165d86bc5c893d272ad00a576c07b8e9f4484aee2497efd8",
+    "redacted": false,
+    "original_bytes": 1400,
+    "repository_bytes": 1400
+  },
+  {
+    "source_file": "Dockerfile-v3",
+    "repository_file": "history/Dockerfile-v3",
+    "original_sha256": "af94327b715f192b9c90e2e538c8bd31cac88a6481b432e070a1782b2302f0bc",
+    "repository_sha256": "af94327b715f192b9c90e2e538c8bd31cac88a6481b432e070a1782b2302f0bc",
+    "redacted": false,
+    "original_bytes": 2083,
+    "repository_bytes": 2083
+  },
+  {
+    "source_file": "v2-dockerfile-sha256.txt",
+    "repository_file": "history/v2-dockerfile-sha256.txt",
+    "original_sha256": "c2bb8412239f96f1105449c105f7201d2e0723a73a9a583f60a411848dffe269",
+    "repository_sha256": "c2bb8412239f96f1105449c105f7201d2e0723a73a9a583f60a411848dffe269",
+    "redacted": false,
+    "original_bytes": 77,
+    "repository_bytes": 77
+  },
+  {
+    "source_file": "v3-dockerfile-sha256.txt",
+    "repository_file": "history/v3-dockerfile-sha256.txt",
+    "original_sha256": "3b77ecc96a70eb266cdaf9ad8e8f3f9de465c8a68b0b12ed40e34b1410e923f8",
+    "repository_sha256": "3b77ecc96a70eb266cdaf9ad8e8f3f9de465c8a68b0b12ed40e34b1410e923f8",
+    "redacted": false,
+    "original_bytes": 77,
+    "repository_bytes": 77
+  },
+  {
+    "source_file": "v3-dockerfile-validation.txt",
+    "repository_file": "history/v3-dockerfile-validation.txt",
+    "original_sha256": "a728fe5af8fb165fc2b013a354d64bce7ec707d3b19cfe1aebfce6b687c6d3ae",
+    "repository_sha256": "1c62436f0fb367665dc14761da4c9ebf28dfa856b5def94d56b9e245c1f62af3",
+    "redacted": true,
+    "original_bytes": 3947,
+    "repository_bytes": 3956
+  }
+]

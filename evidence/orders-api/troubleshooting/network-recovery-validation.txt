@@ -1,0 +1,79 @@
+========== ORIGINAL IMAGE CHECK ==========
+sha256:594967a0fae0f912a2bb2ce2b3302f920a11fdfa47272e7aabbc6b0063447790
+========== START ORIGINAL CONTAINER ==========
+vf-orders-api-test
+========== APPLICATION READINESS ==========
+{
+  "groups": [
+    "liveness",
+    "readiness"
+  ],
+  "status": "UP"
+}
+[PASS] Application health UP
+========== DOCKER BRIDGE ==========
+docker0          UP             [REDACTED_PRIVATE_IP]/16 fe80::64ba:1aff:fed9:91a5/64 
+[REDACTED_PRIVATE_IP]/16 proto kernel scope link src [REDACTED_PRIVATE_IP] 
+========== CONTAINER DNS CHECK ==========
+104.18.19.12    STREAM repo.apache.maven.org.cdn.cloudflare.net
+104.18.19.12    DGRAM  
+104.18.19.12    RAW    
+104.18.18.12    STREAM 
+104.18.18.12    DGRAM  
+104.18.18.12    RAW    
+[PASS] Container DNS
+========== LIVENESS ==========
+{
+  "status": "UP"
+}
+========== READINESS ==========
+{
+  "status": "UP"
+}
+========== APPLICATION INFO ==========
+{
+  "app": "orders-api",
+  "version": "1.0.0",
+  "environment": "dev",
+  "hostname": "17259a6db275",
+  "dbPasswordConfigured": true,
+  "cacheDir": "/app/cache",
+  "cacheWritable": true
+}
+========== CONTAINER RESOURCES ==========
+CONTAINER ID   NAME                 CPU %     MEM USAGE / LIMIT   MEM %     NET I/O           BLOCK I/O    PIDS
+17259a6db275   vf-orders-api-test   0.28%     179.6MiB / 512MiB   35.08%    5.36kB / 3.98kB   136MB / 0B   29
+========== CONTAINER SECURITY ==========
+Running=true
+ReadOnly=true
+User=1000750000:0
+CapDrop=["ALL"]
+OOMKilled=false
+========== APPLICATION LOGS ==========
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-09T16:43:35.842Z  INFO 1 --- [orders-api] [           main] com.example.orders.OrdersApplication     : Starting OrdersApplication v1.0.0 using Java 21.0.13.1 with PID 1 (/app/app.jar started by ? in /app)
+2026-12-09T16:43:35.939Z  INFO 1 --- [orders-api] [           main] com.example.orders.OrdersApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-12-09T16:43:59.750Z  INFO 1 --- [orders-api] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-12-09T16:44:00.241Z  INFO 1 --- [orders-api] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-09T16:44:00.241Z  INFO 1 --- [orders-api] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-09T16:44:01.845Z  INFO 1 --- [orders-api] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 24802 ms
+2026-12-09T16:44:16.341Z  INFO 1 --- [orders-api] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'
+2026-12-09T16:44:17.653Z  INFO 1 --- [orders-api] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-12-09T16:44:18.046Z  INFO 1 --- [orders-api] [           main] com.example.orders.OrdersApplication     : Started OrdersApplication in 47.408 seconds (process running for 54.205)
+2026-12-09T16:44:20.539Z  INFO 1 --- [orders-api] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-09T16:44:20.539Z  INFO 1 --- [orders-api] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-09T16:44:20.542Z  INFO 1 --- [orders-api] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-09T16:44:22.538Z  INFO 1 --- [orders-api] [           main] com.example.orders.CacheWarmer           : Cache written to /app/cache/orders-cache.txt
+========== SYSTEM RESOURCES ==========
+               total        used        free      shared  buff/cache   available
+Mem:           7.7Gi       730Mi       6.7Gi       1.6Mi       537Mi       7.0Gi
+Swap:          4.0Gi          0B       4.0Gi
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv  116G   13G   99G  11% /
+========== NETWORK RECOVERY VALIDATED ==========

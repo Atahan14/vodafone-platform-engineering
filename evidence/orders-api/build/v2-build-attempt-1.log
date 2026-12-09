@@ -1,0 +1,65 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.44kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 1.2s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/eclipse-temurin:21-jdk-jammy
+#4 ...
+
+#5 [internal] load metadata for docker.io/library/eclipse-temurin:21-jre-jammy
+#5 DONE 1.0s
+
+#4 [internal] load metadata for docker.io/library/eclipse-temurin:21-jdk-jammy
+#4 DONE 1.0s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 146B done
+#6 DONE 0.0s
+
+#7 [build 1/8] FROM docker.io/library/eclipse-temurin:21-jdk-jammy@sha256:d8f38a1b0dd10ea48bfdd161614157d29ef6154ca86371446dcd54cadcda8faf
+#7 resolve docker.io/library/eclipse-temurin:21-jdk-jammy@sha256:d8f38a1b0dd10ea48bfdd161614157d29ef6154ca86371446dcd54cadcda8faf 0.0s done
+#7 DONE 0.0s
+
+#8 [runtime 1/4] FROM docker.io/library/eclipse-temurin:21-jre-jammy@sha256:a1f290685211bdddc1bae17d9de360807e6e2c21db84111d9420416786905e9c
+#8 resolve docker.io/library/eclipse-temurin:21-jre-jammy@sha256:a1f290685211bdddc1bae17d9de360807e6e2c21db84111d9420416786905e9c 0.0s done
+#8 DONE 0.0s
+
+#9 [internal] load build context
+#9 transferring context: 1.33kB done
+#9 DONE 0.0s
+
+#10 [build 2/8] WORKDIR /workspace
+#10 CACHED
+
+#11 [build 3/8] COPY .mvn/ .mvn/
+#11 CACHED
+
+#12 [build 4/8] COPY --chmod=755 mvnw ./
+#12 CACHED
+
+#13 [build 5/8] COPY pom.xml ./
+#13 CACHED
+
+#14 [build 6/8] RUN --mount=type=cache,id=vf-orders-maven,target=/root/.m2,sharing=locked     ./mvnw -B -Daether.connector.connectTimeout=10000 -Daether.connector.requestTimeout=60000 -Daether.connector.http.retryHandler.count=2 dependency:go-offline
+#14 12.81 wget: Failed to fetch https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.16/apache-maven-3.9.16-bin.tar.gz
+#14 ERROR: process "/bin/sh -c ./mvnw -B -Daether.connector.connectTimeout=10000 -Daether.connector.requestTimeout=60000 -Daether.connector.http.retryHandler.count=2 dependency:go-offline" did not complete successfully: exit code: 1
+------
+ > [build 6/8] RUN --mount=type=cache,id=vf-orders-maven,target=/root/.m2,sharing=locked     ./mvnw -B -Daether.connector.connectTimeout=10000 -Daether.connector.requestTimeout=60000 -Daether.connector.http.retryHandler.count=2 dependency:go-offline:
+12.81 wget: Failed to fetch https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.16/apache-maven-3.9.16-bin.tar.gz
+------
+Dockerfile:15
+--------------------
+  14 |     # Cache dependencies independently of application source.
+  15 | >>> RUN --mount=type=cache,id=vf-orders-maven,target=/root/.m2,sharing=locked \
+  16 | >>>     ./mvnw -B -Daether.connector.connectTimeout=10000 -Daether.connector.requestTimeout=60000 -Daether.connector.http.retryHandler.count=2 dependency:go-offline
+  17 |     
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c ./mvnw -B -Daether.connector.connectTimeout=10000 -Daether.connector.requestTimeout=60000 -Daether.connector.http.retryHandler.count=2 dependency:go-offline" did not complete successfully: exit code: 1

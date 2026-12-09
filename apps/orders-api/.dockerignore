@@ -1,0 +1,13 @@
+.git
+.gitignore
+target/
+cache/
+*.log
+*.iml
+.idea/
+.vscode/
+.env
+.env.*
+Dockerfile*
+.dockerignore
+mvnw.cmd

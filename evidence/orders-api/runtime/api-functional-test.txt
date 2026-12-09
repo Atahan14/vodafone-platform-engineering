@@ -1,0 +1,84 @@
+========== HEALTH CHECK ==========
+{
+  "groups": [
+    "liveness",
+    "readiness"
+  ],
+  "status": "UP"
+}
+========== APPLICATION INFO ==========
+{
+  "app": "orders-api",
+  "version": "1.0.0",
+  "environment": "dev",
+  "hostname": "17259a6db275",
+  "dbPasswordConfigured": true,
+  "cacheDir": "/app/cache",
+  "cacheWritable": true
+}
+========== ORDERS LIST ==========
+[
+  {
+    "id": "ORD-1001",
+    "customer": "Mehmet Kaya",
+    "amount": 89.19,
+    "status": "SHIPPED"
+  },
+  {
+    "id": "ORD-1002",
+    "customer": "Zeynep Demir",
+    "amount": 168.38,
+    "status": "PREPARING"
+  },
+  {
+    "id": "ORD-1003",
+    "customer": "Ali Çelik",
+    "amount": 247.57,
+    "status": "DELIVERED"
+  }
+]
+========== ORDER COUNT ==========
+50
+true
+[PASS] 50 orders returned
+========== SINGLE ORDER ==========
+{
+  "id": "ORD-1001",
+  "customer": "Mehmet Kaya",
+  "amount": 89.19,
+  "status": "SHIPPED"
+}
+========== ORDER SUMMARY ==========
+{
+  "orderCount": 50,
+  "totalAmount": 53967.25,
+  "byStatus": {
+    "DELIVERED": 16,
+    "PREPARING": 17,
+    "SHIPPED": 17
+  },
+  "highRiskCount": 8
+}
+========== PROMETHEUS METRICS ==========
+http_server_requests_seconds_count{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health"} 2
+http_server_requests_seconds_count{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health/**"} 3
+http_server_requests_seconds_count{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/api/info"} 2
+http_server_requests_seconds_count{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/api/orders"} 1
+http_server_requests_seconds_count{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/api/orders/summary"} 1
+http_server_requests_seconds_count{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/api/orders/{id}"} 1
+jvm_memory_used_bytes{area="heap",id="Eden Space"} 501120.0
+jvm_memory_used_bytes{area="heap",id="Survivor Space"} 330440.0
+jvm_memory_used_bytes{area="heap",id="Tenured Gen"} 1.8732664E7
+jvm_memory_used_bytes{area="nonheap",id="CodeHeap 'non-nmethods'"} 1375744.0
+jvm_memory_used_bytes{area="nonheap",id="CodeHeap 'non-profiled nmethods'"} 2128512.0
+jvm_memory_used_bytes{area="nonheap",id="CodeHeap 'profiled nmethods'"} 8549248.0
+jvm_memory_used_bytes{area="nonheap",id="Compressed Class Space"} 5358656.0
+jvm_memory_used_bytes{area="nonheap",id="Metaspace"} 4.039536E7
+process_cpu_usage 0.686060606060606
+system_cpu_usage 0.721134909090909
+========== RESOURCE USAGE ==========
+CONTAINER ID   NAME                 CPU %     MEM USAGE / LIMIT   MEM %     NET I/O           BLOCK I/O   PIDS
+17259a6db275   vf-orders-api-test   0.75%     141.4MiB / 512MiB   27.62%    8.33kB / 25.7kB   0B / 0B     29
+========== SOURCE CODE INTEGRITY ==========
+[PASS] Java business logic unchanged
+========== API FUNCTIONAL TEST COMPLETED ==========

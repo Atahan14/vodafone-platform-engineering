@@ -1,0 +1,4 @@
+V2 initial build: 847 seconds
+V2 cached rebuild: 15 seconds
+V3 security remediation build: 133 seconds
+V3 cached rebuild: 16 seconds

@@ -1,0 +1,4 @@
+libc-bin: 2.35-0ubuntu3.19
+libc6: 2.35-0ubuntu3.19
+locales: 2.35-0ubuntu3.19
+[PASS] All affected packages meet minimum secure version

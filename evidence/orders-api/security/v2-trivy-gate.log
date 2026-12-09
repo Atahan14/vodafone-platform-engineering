@@ -1,0 +1,39 @@
+2026-12-09T20:06:34+03:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-09T20:06:35+03:00	INFO	Detected OS	family="ubuntu" version="22.04"
+2026-12-09T20:06:35+03:00	INFO	[ubuntu] Detecting vulnerabilities...	os_version="22.04" pkg_num=143
+2026-12-09T20:06:35+03:00	INFO	Number of language-specific files	num=1
+2026-12-09T20:06:35+03:00	INFO	[jar] Detecting vulnerabilities...
+
+Report Summary
+
+┌───────────────────────────────────────┬────────┬─────────────────┐
+│                Target                 │  Type  │ Vulnerabilities │
+├───────────────────────────────────────┼────────┼─────────────────┤
+│ vf-orders-api:1.0.0-v2 (ubuntu 22.04) │ ubuntu │        3        │
+├───────────────────────────────────────┼────────┼─────────────────┤
+│ app/app.jar                           │  jar   │        0        │
+└───────────────────────────────────────┴────────┴─────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+vf-orders-api:1.0.0-v2 (ubuntu 22.04)
+=====================================
+Total: 3 (HIGH: 3, CRITICAL: 0)
+
+┌──────────┬─────────────────┬──────────┬────────┬───────────────────┬──────────────────┬──────────────────────────────────────────────────────────────┐
+│ Library  │  Vulnerability  │ Severity │ Status │ Installed Version │  Fixed Version   │                            Title                             │
+├──────────┼─────────────────┼──────────┼────────┼───────────────────┼──────────────────┼──────────────────────────────────────────────────────────────┤
+│ libc-bin │ CVE-2026-136270 │ HIGH     │ fixed  │ 2.35-0ubuntu3.18  │ 2.35-0ubuntu3.19 │ The OUTPUT_CHARSET environment variable is not sanitized and │
+│          │                 │          │        │                   │                  │ is passed ...                                                │
+│          │                 │          │        │                   │                  │ https://avd.aquasec.com/nvd/cve-2026-136270                  │
+├──────────┤                 │          │        │                   │                  │                                                              │
+│ libc6    │                 │          │        │                   │                  │                                                              │
+│          │                 │          │        │                   │                  │                                                              │
+│          │                 │          │        │                   │                  │                                                              │
+├──────────┤                 │          │        │                   │                  │                                                              │
+│ locales  │                 │          │        │                   │                  │                                                              │
+│          │                 │          │        │                   │                  │                                                              │
+│          │                 │          │        │                   │                  │                                                              │
+└──────────┴─────────────────┴──────────┴────────┴───────────────────┴──────────────────┴──────────────────────────────────────────────────────────────┘

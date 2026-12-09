@@ -1,0 +1,102 @@
+========== V3 IMAGE IDENTITY ==========
+Image ID: sha256:8507fe9ae67c07da804bb8cce8082b2a06a184cb9ec0da6af12632c8d4c0c2a6
+User: 1000750000:0
+Size: 503178801
+Architecture: amd64
+========== TRIVY DATABASE ==========
+Version: 0.77.0
+Vulnerability DB:
+  Version: 2
+  UpdatedAt: 2026-12-09 13:20:02.076774632 +0000 UTC
+  NextUpdate: 2026-12-10 13:20:02.076774263 +0000 UTC
+  DownloadedAt: 2026-12-09 17:06:30.46374473 +0000 UTC
+Java DB:
+  Version: 1
+  UpdatedAt: 2026-12-08 00:58:21.392359393 +0000 UTC
+  NextUpdate: 2026-12-11 00:58:21.392358852 +0000 UTC
+  DownloadedAt: 2026-12-08 18:57:02.518391971 +0000 UTC
+========== DATABASE CONSISTENCY CHECK ==========
+[PASS] Same Trivy database metadata as V2
+========== PREVIOUS V2 SECURITY FINDINGS ==========
+{
+  "HIGH": 3,
+  "CRITICAL": 0,
+  "total": 3,
+  "fixable": 3
+}
+========== V3 VULNERABILITY SCAN ==========
+2026-12-09T20:17:49+03:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-09T20:17:53+03:00	INFO	Detected OS	family="ubuntu" version="22.04"
+2026-12-09T20:17:53+03:00	INFO	[ubuntu] Detecting vulnerabilities...	os_version="22.04" pkg_num=143
+2026-12-09T20:17:53+03:00	INFO	Number of language-specific files	num=1
+2026-12-09T20:17:53+03:00	INFO	[jar] Detecting vulnerabilities...
+Scan exit code: 0
+Scan duration: 4 seconds
+========== VALIDATE SCAN COVERAGE ==========
+true
+[PASS] Ubuntu and Java JAR scanned
+========== V3 VULNERABILITY SUMMARY ==========
+{
+  "HIGH": 0,
+  "CRITICAL": 0,
+  "total": 0,
+  "fixable": 0
+}
+========== CVE REMEDIATION CHECK ==========
+true
+[PASS] Target CVE absent from HIGH/CRITICAL report
+========== TARGET SUMMARY ==========
+vf-orders-api:1.0.0-v3 (ubuntu 22.04)	ubuntu	0	0
+Java	jar	0	0
+========== V3 SECURITY GATE ==========
+2026-12-09T20:17:54+03:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-09T20:17:54+03:00	INFO	Detected OS	family="ubuntu" version="22.04"
+2026-12-09T20:17:54+03:00	INFO	[ubuntu] Detecting vulnerabilities...	os_version="22.04" pkg_num=143
+2026-12-09T20:17:54+03:00	INFO	Number of language-specific files	num=1
+2026-12-09T20:17:54+03:00	INFO	[jar] Detecting vulnerabilities...
+
+Report Summary
+
+┌───────────────────────────────────────┬────────┬─────────────────┐
+│                Target                 │  Type  │ Vulnerabilities │
+├───────────────────────────────────────┼────────┼─────────────────┤
+│ vf-orders-api:1.0.0-v3 (ubuntu 22.04) │ ubuntu │        0        │
+├───────────────────────────────────────┼────────┼─────────────────┤
+│ app/app.jar                           │  jar   │        0        │
+└───────────────────────────────────────┴────────┴─────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+Gate exit code: 0
+PASS
+========== BEFORE AND AFTER COMPARISON ==========
+{
+  "before": {
+    "HIGH": 3,
+    "CRITICAL": 0,
+    "total": 3,
+    "fixable": 3
+  },
+  "after": {
+    "HIGH": 0,
+    "CRITICAL": 0,
+    "total": 0,
+    "fixable": 0
+  },
+  "removed_findings": 3
+}
+========== PACKAGE VERSION EVIDENCE ==========
+libc-bin: 2.35-0ubuntu3.19
+libc6: 2.35-0ubuntu3.19
+locales: 2.35-0ubuntu3.19
+[PASS] All affected packages meet minimum secure version
+========== SECURITY EVIDENCE FILES ==========
+-rw-rw-r-- 1 devops devops  394 Dec  9 20:17 /home/[REDACTED_USER]/vf-lab-evidence/orders-api/v3-trivy-database.txt
+-rw-rw-r-- 1 devops devops 1.5K Dec  9 20:17 /home/[REDACTED_USER]/vf-lab-evidence/orders-api/v3-trivy-gate.log
+-rw-rw-r-- 1 devops devops    5 Dec  9 20:17 /home/[REDACTED_USER]/vf-lab-evidence/orders-api/v3-trivy-gate-status.txt
+-rw-rw-r-- 1 devops devops 541K Dec  9 20:17 /home/[REDACTED_USER]/vf-lab-evidence/orders-api/v3-trivy-report.json
+-rw-rw-r-- 1 devops devops  384 Dec  9 20:17 /home/[REDACTED_USER]/vf-lab-evidence/orders-api/v3-trivy-scan.log
+-rw-rw-r-- 1 devops devops   63 Dec  9 20:17 /home/[REDACTED_USER]/vf-lab-evidence/orders-api/v3-trivy-summary.json
+-rw-rw-r-- 1 devops devops   62 Dec  9 20:17 /home/[REDACTED_USER]/vf-lab-evidence/orders-api/v3-trivy-target-summary.txt
+========== V3 SECURITY VALIDATION COMPLETED ==========
