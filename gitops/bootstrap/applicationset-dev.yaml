@@ -1,0 +1,36 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: platform-dev
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - git:
+        repoURL: git@github.com:Atahan14/vodafone-platform-engineering.git
+        revision: main
+        files:
+          - path: gitops/applications/*/platform.yaml
+  template:
+    metadata:
+      name: '{{ .name }}-dev'
+    spec:
+      project: default
+      source:
+        repoURL: git@github.com:Atahan14/vodafone-platform-engineering.git
+        targetRevision: main
+        path: charts/platform-app
+        helm:
+          releaseName: '{{ .name }}'
+          valueFiles:
+            - '../../gitops/applications/{{ .name }}/dev-values.yaml'
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: dev
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true

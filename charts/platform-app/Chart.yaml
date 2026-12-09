@@ -1,0 +1,6 @@
+apiVersion: v2
+name: platform-app
+description: Shared secure application chart for the Vodafone platform case
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

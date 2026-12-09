@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: platform-security
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: git@github.com:Atahan14/vodafone-platform-engineering.git
+      targetRevision: main
+      path: gitops/environments
+    - repoURL: git@github.com:Atahan14/vodafone-platform-engineering.git
+      targetRevision: main
+      path: gitops/secrets
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

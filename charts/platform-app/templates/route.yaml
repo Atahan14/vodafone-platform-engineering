@@ -1,0 +1,19 @@
+{{- if and .Values.exposure.enabled (eq .Values.exposure.type "route") }}
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  host: {{ required "exposure.host is required" .Values.exposure.host | quote }}
+  to:
+    kind: Service
+    name: {{ .Release.Name }}
+    weight: 100
+  port:
+    targetPort: http
+  {{- if .Values.exposure.tls }}
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect
+  {{- end }}
+{{- end }}

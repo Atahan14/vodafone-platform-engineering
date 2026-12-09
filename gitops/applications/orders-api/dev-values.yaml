@@ -1,0 +1,35 @@
+image:
+  repository: docker.io/library/vf-orders-api
+  tag: "1.0.0-v3"
+
+app:
+  type: java
+  environment: dev
+
+env:
+  - name: CACHE_DIR
+    value: /app/cache
+
+secretEnv:
+  - name: ORDERS_DB_PASSWORD
+    secretName: orders-db
+    secretKey: password
+
+writablePaths:
+  - name: tmp
+    mountPath: /tmp
+    sizeLimit: 64Mi
+  - name: cache
+    mountPath: /app/cache
+    sizeLimit: 32Mi
+
+networkPolicy:
+  enabled: true
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: web-portal
+      ports:
+        - protocol: TCP
+          port: 8080
