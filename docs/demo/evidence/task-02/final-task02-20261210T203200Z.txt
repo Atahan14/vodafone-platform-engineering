@@ -1,0 +1,79 @@
+========== TASK 02 FINALIZATION ==========
+Thu Dec 10 08:32:00 PM UTC 2026
+========== PRECHECK ==========
+?? docs/demo/evidence/task-02/final-rollout-rollback-20261210T201913Z.txt
+?? docs/demo/evidence/task-02/final-task02-20261210T203200Z.txt
+?? docs/demo/evidence/task-02/rollout-cache-test-20261210T201426Z.txt
+Current DEV tag: 1.0.0-v3-cache-test
+========== GIT ROLLBACK ==========
+level=WARN msg="missing required values" message="image.repository is required"
+level=WARN msg="missing required values" message="image.tag is required"
+==> Linting charts/platform-app
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+          image: "docker.io/library/vf-orders-api:1.0.0-v3"
+[main 9138f26] rollback(orders-api): restore stable v3 image
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+To github.com:Atahan14/vodafone-platform-engineering.git
+   a896543..9138f26  main -> main
+========== ARGOCD REFRESH ==========
+application.argoproj.io/orders-api-dev annotated
+========== WAIT FOR ROLLBACK ==========
+Attempt 1: Synced / Healthy / docker.io/library/vf-orders-api:1.0.0-v3-cache-test / Ready=1
+Attempt 2: Synced / Healthy / docker.io/library/vf-orders-api:1.0.0-v3-cache-test / Ready=1
+Attempt 3: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3 / Ready=1
+Attempt 4: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3 / Ready=1
+Attempt 5: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3 / Ready=1
+Attempt 6: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3 / Ready=1
+Attempt 7: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3 / Ready=1
+Attempt 8: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3 / Ready=1
+Attempt 9: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3 / Ready=1
+Attempt 10: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3 / Ready=1
+Attempt 11: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3 / Ready=1
+Attempt 12: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3 / Ready=1
+Attempt 13: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3 / Ready=1
+Attempt 14: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3 / Ready=1
+Attempt 15: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3 / Ready=1
+Attempt 16: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3 / Ready=1
+Attempt 17: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3 / Ready=1
+Attempt 18: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3 / Ready=1
+Attempt 19: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3 / Ready=1
+Attempt 20: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3 / Ready=1
+Attempt 21: Synced / Healthy / docker.io/library/vf-orders-api:1.0.0-v3 / Ready=1
+deployment "orders-api" successfully rolled out
+========== DEV HEALTH ==========
+{"groups":["liveness","readiness"],"status":"UP"}
+========== DEV PODS ==========
+NAME                          READY   STATUS    RESTARTS   AGE   IP            NODE                        NOMINATED NODE   READINESS GATES
+orders-api-576ddd7c9c-2vgv6   1/1     Running   0          63s   10.244.0.25   vf-platform-control-plane   <none>           <none>
+========== PROD VALIDATION ==========
+PROD IMAGE: docker.io/library/vf-orders-api:1.0.0-v3
+deployment "orders-api" successfully rolled out
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-7f65d8d585-t6q4l   1/1     Running   0          25h
+========== ALL APPLICATIONS ==========
+NAME                SYNC STATUS   HEALTH STATUS
+orders-api-dev      Synced        Healthy
+orders-api-prod     Synced        Healthy
+platform-security   Synced        Healthy
+web-portal-dev      Synced        Healthy
+web-portal-prod     Synced        Healthy
+========== TASK 02 EVIDENCE INVENTORY ==========
+argocd-prune-create-20261210T195712Z.txt
+argocd-prune-final-20261210T200821Z.txt
+argocd-prune-precheck-20261210T195417Z.txt
+argocd-selfheal-20261210T195319Z.txt
+attempts/argocd-prune-delete-20261210T200251Z.txt
+attempts/argocd-prune-delete-20261210T200313Z.txt
+attempts/argocd-prune-final-20261210T200638Z.txt
+cluster-validation-20261210T194719Z.txt
+final-rollout-rollback-20261210T201913Z.txt
+final-task02-20261210T203200Z.txt
+helm-validation-20261210T195223Z.txt
+rollout-cache-test-20261210T201426Z.txt
+rollout-precheck-20261210T201005Z.txt
+========== ROLLBACK VALIDATION ==========
+DEV ROLLBACK: PASS
+DEV HEALTH: PASS
+PROD ISOLATION: PASS

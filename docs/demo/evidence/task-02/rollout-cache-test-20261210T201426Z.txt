@@ -1,0 +1,32 @@
+========== DEV CACHE TEST ROLLOUT ==========
+Thu Dec 10 08:14:26 PM UTC 2026
+========== PRECHECK ==========
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           25h
+1:image:
+2-  repository: docker.io/library/vf-orders-api
+3-  tag: "1.0.0-v3"
+4-
+========== LOAD IMAGE INTO KIND ==========
+Image: "vf-orders-api:1.0.0-v3-cache-test" with ID "sha256:1a2e4be53a09c4c0295536dc4024a558f774a746ea30f5e007ec0891b93b5973" not yet present on node "vf-platform-control-plane", loading...
+========== VERIFY KIND IMAGE ==========
+docker.io/library/vf-orders-api                 1.0.0-v3              ddf35762f6096       134MB
+docker.io/library/vf-orders-api                 1.0.0-v3-cache-test   e3dd66db50d9f       134MB
+========== UPDATE DEV IMAGE TAG ==========
+========== HELM VALIDATION ==========
+level=WARN msg="missing required values" message="image.repository is required"
+level=WARN msg="missing required values" message="image.tag is required"
+==> Linting charts/platform-app
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+77:          image: "docker.io/library/vf-orders-api:1.0.0-v3-cache-test"
+========== COMMIT AND PUSH ==========
+docs/demo/evidence/task-02/rollout-precheck-20261210T201005Z.txt:90: trailing whitespace.
++deployment.apps/orders-api
+docs/demo/evidence/task-02/rollout-precheck-20261210T201005Z.txt:182: trailing whitespace.
++deployment.apps/web-portal
+docs/demo/evidence/task-02/rollout-precheck-20261210T201005Z.txt:274: trailing whitespace.
++deployment.apps/orders-api
+docs/demo/evidence/task-02/rollout-precheck-20261210T201005Z.txt:366: trailing whitespace.
++deployment.apps/web-portal

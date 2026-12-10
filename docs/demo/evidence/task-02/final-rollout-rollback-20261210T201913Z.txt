@@ -1,0 +1,46 @@
+========== TASK 02 FINAL EXECUTION ==========
+Thu Dec 10 08:19:13 PM UTC 2026
+========== PRECHECK ==========
+docker.io/library/vf-orders-api                 1.0.0-v3-cache-test   e3dd66db50d9f       134MB
+PROD BEFORE: docker.io/library/vf-orders-api:1.0.0-v3
+========== FIX EVIDENCE WHITESPACE ==========
+========== COMMIT CACHE TEST IMAGE ==========
+[main a896543] test(orders-api): validate cache optimized image
+ 2 files changed, 395 insertions(+), 1 deletion(-)
+ create mode 100644 docs/demo/evidence/task-02/rollout-precheck-20261210T201005Z.txt
+To github.com:Atahan14/vodafone-platform-engineering.git
+   10fb7ce..a896543  main -> main
+========== ARGOCD CACHE TEST SYNC ==========
+application.argoproj.io/orders-api-dev annotated
+Attempt 1: Synced / Healthy / docker.io/library/vf-orders-api:1.0.0-v3
+Attempt 2: Synced / Healthy / docker.io/library/vf-orders-api:1.0.0-v3
+Attempt 3: Synced / Healthy / docker.io/library/vf-orders-api:1.0.0-v3
+Attempt 4: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3-cache-test
+Attempt 5: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3-cache-test
+Attempt 6: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3-cache-test
+Attempt 7: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3-cache-test
+Attempt 8: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3-cache-test
+Attempt 9: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3-cache-test
+Attempt 10: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3-cache-test
+Attempt 11: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3-cache-test
+Attempt 12: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3-cache-test
+Attempt 13: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3-cache-test
+Attempt 14: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3-cache-test
+Attempt 15: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3-cache-test
+Attempt 16: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3-cache-test
+Attempt 17: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3-cache-test
+Attempt 18: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3-cache-test
+Attempt 19: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3-cache-test
+Attempt 20: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3-cache-test
+Attempt 21: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3-cache-test
+Attempt 22: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3-cache-test
+Attempt 23: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3-cache-test
+Attempt 24: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3-cache-test
+Attempt 25: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3-cache-test
+Attempt 26: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3-cache-test
+Attempt 27: Synced / Progressing / docker.io/library/vf-orders-api:1.0.0-v3-cache-test
+Attempt 28: Synced / Healthy / docker.io/library/vf-orders-api:1.0.0-v3-cache-test
+========== CACHE TEST ROLLOUT ==========
+deployment "orders-api" successfully rolled out
+timed out waiting for the condition on pods/orders-api-576ddd7c9c-4jndf
+timed out waiting for the condition on pods/orders-api-6cb45fdc9c-mvhn7
