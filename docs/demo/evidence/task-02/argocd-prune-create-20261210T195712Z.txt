@@ -6,3 +6,72 @@ level=WARN msg="missing required values" message="image.tag is required"
 [INFO] Chart.yaml: icon is recommended
 
 1 chart(s) linted, 0 chart(s) failed
+[main 2365305] test(gitops): validate ArgoCD automated prune
+ 8 files changed, 280 insertions(+)
+ create mode 100644 charts/platform-app/templates/prune-test.yaml
+ create mode 100644 docs/demo/evidence/task-02/argocd-prune-create-20261210T195712Z.txt
+ create mode 100644 docs/demo/evidence/task-02/argocd-prune-precheck-20261210T195417Z.txt
+ create mode 100644 docs/demo/evidence/task-02/argocd-selfheal-20261210T195319Z.txt
+ create mode 100644 docs/demo/evidence/task-02/cluster-validation-20261210T194719Z.txt
+ create mode 100644 docs/demo/evidence/task-02/helm-validation-20261210T195223Z.txt
+To github.com:Atahan14/vodafone-platform-engineering.git
+   f0d36a3..2365305  main -> main
+========== WAIT FOR ARGOCD SYNC ==========
+Attempt 1: Synced / Healthy
+Attempt 2: Synced / Healthy
+Attempt 3: Synced / Healthy
+Attempt 4: Synced / Healthy
+Attempt 5: Synced / Healthy
+Attempt 6: Synced / Healthy
+Attempt 7: Synced / Healthy
+Attempt 8: Synced / Healthy
+Attempt 9: Synced / Healthy
+Attempt 10: Synced / Healthy
+Attempt 11: Synced / Healthy
+Attempt 12: Synced / Healthy
+Attempt 13: Synced / Healthy
+Attempt 14: Synced / Healthy
+Attempt 15: Synced / Healthy
+Attempt 16: Synced / Healthy
+Attempt 17: Synced / Healthy
+Attempt 18: Synced / Healthy
+Attempt 19: Synced / Healthy
+Attempt 20: Synced / Healthy
+Attempt 21: Synced / Healthy
+Attempt 22: Synced / Healthy
+Attempt 23: Synced / Healthy
+Attempt 24: Synced / Healthy
+Attempt 25: Synced / Healthy
+Attempt 26: Synced / Healthy
+Attempt 27: Synced / Healthy
+Attempt 28: Synced / Healthy
+Attempt 29: Synced / Healthy
+Attempt 30: Synced / Healthy
+Attempt 31: Synced / Healthy
+Attempt 32: Synced / Healthy
+Attempt 33: Synced / Healthy
+Attempt 34: Synced / Healthy
+Attempt 35: Synced / Healthy
+Attempt 36: Synced / Healthy
+========== CONFIGMAP VERIFICATION ==========
+apiVersion: v1
+data:
+  purpose: ArgoCD automated prune validation
+kind: ConfigMap
+metadata:
+  annotations:
+    argocd.argoproj.io/tracking-id: orders-api-dev:/ConfigMap:dev/argocd-prune-test
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","data":{"purpose":"ArgoCD automated prune validation"},"kind":"ConfigMap","metadata":{"annotations":{"argocd.argoproj.io/tracking-id":"orders-api-dev:/ConfigMap:dev/argocd-prune-test"},"labels":{"app.kubernetes.io/managed-by":"Helm","demo.vf-platform.test/task":"task-02"},"name":"argocd-prune-test","namespace":"dev"}}
+  creationTimestamp: "2026-12-10T20:00:19Z"
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    demo.vf-platform.test/task: task-02
+  name: argocd-prune-test
+  namespace: dev
+  resourceVersion: "7151"
+  uid: 0f150262-6458-4f09-89d3-7d1e39d71ffb
+========== APPLICATION STATUS ==========
+NAME             SYNC STATUS   HEALTH STATUS
+orders-api-dev   Synced        Healthy
+========== CREATE TEST COMPLETE ==========

@@ -33,6 +33,3 @@ networkPolicy:
       ports:
         - protocol: TCP
           port: 8080
-
-pruneTest:
-  enabled: true
