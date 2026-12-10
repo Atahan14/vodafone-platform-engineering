@@ -1,0 +1,2 @@
+========== COMMIT PRUNE CHANGE ==========
+fatal: pathspec 'charts/platform-app/templates/prune-test.yaml' did not match any files

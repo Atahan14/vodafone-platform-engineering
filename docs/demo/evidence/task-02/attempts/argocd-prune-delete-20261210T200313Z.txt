@@ -1,0 +1,4 @@
+========== PRUNE PRECHECK ==========
+ConfigMap UID before: 0f150262-6458-4f09-89d3-7d1e39d71ffb
+========== REMOVE TEST RESOURCE FROM GIT ==========
+rm: cannot remove 'charts/platform-app/templates/prune-test.yaml': No such file or directory
