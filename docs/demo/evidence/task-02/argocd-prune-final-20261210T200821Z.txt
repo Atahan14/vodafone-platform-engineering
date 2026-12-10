@@ -1,0 +1,34 @@
+========== PRECHECK ==========
+NAME                DATA   AGE
+argocd-prune-test   1      8m3s
+========== STAGE DELETIONS ==========
+ charts/platform-app/templates/prune-test.yaml      | 11 ----
+ charts/platform-app/values.yaml                    |  3 -
+ .../argocd-prune-create-20261210T195712Z.txt       | 69 ++++++++++++++++++++++
+ gitops/applications/orders-api/dev-values.yaml     |  3 -
+ 4 files changed, 69 insertions(+), 17 deletions(-)
+========== COMMIT AND PUSH ==========
+[main 3e9ab15] test(gitops): verify ArgoCD automated prune
+ 4 files changed, 69 insertions(+), 17 deletions(-)
+ delete mode 100644 charts/platform-app/templates/prune-test.yaml
+To github.com:Atahan14/vodafone-platform-engineering.git
+   2365305..3e9ab15  main -> main
+========== ARGOCD REFRESH ==========
+application.argoproj.io/orders-api-dev annotated
+========== WAIT FOR AUTOMATED PRUNE ==========
+Attempt 1: Sync=Synced ConfigMap=configmap/argocd-prune-test
+Attempt 2: Sync=OutOfSync ConfigMap=
+Attempt 3: Sync=Synced ConfigMap=
+========== PRUNE RESULT ==========
+AUTOMATED PRUNE: PASS
+NAME                SYNC STATUS   HEALTH STATUS
+orders-api-dev      Synced        Healthy
+orders-api-prod     Synced        Healthy
+platform-security   Synced        Healthy
+web-portal-dev      Synced        Healthy
+web-portal-prod     Synced        Healthy
+========== GIT STATUS ==========
+?? docs/demo/evidence/task-02/argocd-prune-delete-20261210T200251Z.txt
+?? docs/demo/evidence/task-02/argocd-prune-delete-20261210T200313Z.txt
+?? docs/demo/evidence/task-02/argocd-prune-final-20261210T200638Z.txt
+?? docs/demo/evidence/task-02/argocd-prune-final-20261210T200821Z.txt
