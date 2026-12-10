@@ -1,0 +1,166 @@
+TASK 03 - K6 SMOKE TEST
+Thu Dec 10 08:51:37 PM UTC 2026
+
+========== JOB ==========
+apiVersion: batch/v1
+kind: Job
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"batch/v1","kind":"Job","metadata":{"annotations":{},"name":"task03-k6-smoke","namespace":"loadtest"},"spec":{"activeDeadlineSeconds":180,"backoffLimit":0,"template":{"metadata":{"labels":{"app":"task03-k6-smoke"}},"spec":{"containers":[{"args":["run","/scripts/smoke.js"],"image":"grafana/k6:latest","imagePullPolicy":"IfNotPresent","name":"k6","volumeMounts":[{"mountPath":"/scripts","name":"scripts","readOnly":true}]}],"restartPolicy":"Never","volumes":[{"configMap":{"name":"task03-k6-scripts"},"name":"scripts"}]}}}}
+  creationTimestamp: "2026-12-10T20:50:48Z"
+  generation: 1
+  labels:
+    app: task03-k6-smoke
+    batch.kubernetes.io/controller-uid: 325e3e2e-09d6-49d8-8c0a-a9dd3e24cb2a
+    batch.kubernetes.io/job-name: task03-k6-smoke
+    controller-uid: 325e3e2e-09d6-49d8-8c0a-a9dd3e24cb2a
+    job-name: task03-k6-smoke
+  name: task03-k6-smoke
+  namespace: loadtest
+  resourceVersion: "11784"
+  uid: 325e3e2e-09d6-49d8-8c0a-a9dd3e24cb2a
+spec:
+  activeDeadlineSeconds: 180
+  backoffLimit: 0
+  completionMode: NonIndexed
+  completions: 1
+  manualSelector: false
+  parallelism: 1
+  podReplacementPolicy: TerminatingOrFailed
+  selector:
+    matchLabels:
+      batch.kubernetes.io/controller-uid: 325e3e2e-09d6-49d8-8c0a-a9dd3e24cb2a
+  suspend: false
+  template:
+    metadata:
+      labels:
+        app: task03-k6-smoke
+        batch.kubernetes.io/controller-uid: 325e3e2e-09d6-49d8-8c0a-a9dd3e24cb2a
+        batch.kubernetes.io/job-name: task03-k6-smoke
+        controller-uid: 325e3e2e-09d6-49d8-8c0a-a9dd3e24cb2a
+        job-name: task03-k6-smoke
+    spec:
+      containers:
+      - args:
+        - run
+        - /scripts/smoke.js
+        image: grafana/k6:latest
+        imagePullPolicy: IfNotPresent
+        name: k6
+        resources: {}
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /scripts
+          name: scripts
+          readOnly: true
+      dnsPolicy: ClusterFirst
+      restartPolicy: Never
+      schedulerName: default-scheduler
+      securityContext: {}
+      terminationGracePeriodSeconds: 30
+      volumes:
+      - configMap:
+          defaultMode: 420
+          name: task03-k6-scripts
+        name: scripts
+status:
+  completionTime: "2026-12-10T20:50:59Z"
+  conditions:
+  - lastProbeTime: "2026-12-10T20:50:59Z"
+    lastTransitionTime: "2026-12-10T20:50:59Z"
+    message: Reached expected number of succeeded pods
+    reason: CompletionsReached
+    status: "True"
+    type: SuccessCriteriaMet
+  - lastProbeTime: "2026-12-10T20:50:59Z"
+    lastTransitionTime: "2026-12-10T20:50:59Z"
+    message: Reached expected number of succeeded pods
+    reason: CompletionsReached
+    status: "True"
+    type: Complete
+  ready: 0
+  startTime: "2026-12-10T20:50:48Z"
+  succeeded: 1
+  terminating: 0
+  uncountedTerminatedPods: {}
+
+========== TEST OUTPUT ==========
+
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
+
+
+     execution: local
+        script: /scripts/smoke.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 10m30s max duration (incl. graceful stop):
+              * default: 5 iterations shared among 1 VUs (maxDuration: 10m0s, gracefulStop: 30s)
+
+
+running (00m01.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m01.0s/10m0s  0/5 shared iters
+
+running (00m02.0s), 1/1 VUs, 1 complete and 0 interrupted iterations
+default   [  20% ] 1 VUs  00m02.0s/10m0s  1/5 shared iters
+
+running (00m03.0s), 1/1 VUs, 2 complete and 0 interrupted iterations
+default   [  40% ] 1 VUs  00m03.0s/10m0s  2/5 shared iters
+
+running (00m04.0s), 1/1 VUs, 3 complete and 0 interrupted iterations
+default   [  60% ] 1 VUs  00m04.0s/10m0s  3/5 shared iters
+
+running (00m05.0s), 1/1 VUs, 4 complete and 0 interrupted iterations
+default   [  80% ] 1 VUs  00m05.0s/10m0s  4/5 shared iters
+
+
+  █ THRESHOLDS
+
+    checks
+    ✓ 'rate>=0.99' rate=100.00%
+
+    http_req_duration
+    ✓ 'p(95)<500' p(95)=137.94ms
+
+
+  █ TOTAL RESULTS
+
+    checks_total.......: 15      2.644942/s
+    checks_succeeded...: 100.00% 15 out of 15
+    checks_failed......: 0.00%   0 out of 15
+
+    ✓ HTTP 200
+    ✓ orders list rendered
+    ✓ order summary rendered
+
+    HTTP
+    http_req_duration..............: avg=116.63ms min=97.17ms med=112.98ms max=140.09ms p(90)=135.78ms p(95)=137.94ms
+      { expected_response:true }...: avg=116.63ms min=97.17ms med=112.98ms max=140.09ms p(90)=135.78ms p(95)=137.94ms
+    http_req_failed................: 0.00% 0 out of 5
+    http_reqs......................: 5     0.881647/s
+
+    EXECUTION
+    iteration_duration.............: avg=1.13s    min=1.09s   med=1.11s    max=1.22s    p(90)=1.18s    p(95)=1.2s
+    iterations.....................: 5     0.881647/s
+    vus............................: 1     min=1      max=1
+    vus_max........................: 1     min=1      max=1
+
+    NETWORK
+    data_received..................: 47 kB 8.4 kB/s
+    data_sent......................: 470 B 83 B/s
+
+
+
+
+running (00m05.7s), 0/1 VUs, 5 complete and 0 interrupted iterations
+default ✓ [ 100% ] 1 VUs  00m05.7s/10m0s  5/5 shared iters
+
+========== RESOURCE USAGE ==========
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-7f65d8d585-t6q4l   3m           155Mi
+web-portal-7857cb78c5-5shz5   3m           48Mi

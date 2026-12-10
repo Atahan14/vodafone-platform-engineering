@@ -1,0 +1,281 @@
+========== TASK 03 INITIAL INVENTORY ==========
+Thu Dec 10 08:36:20 PM UTC 2026
+========== GIT ==========
+main
+b8e5e99 docs(evidence): finalize Task 02 validation
+9138f26 rollback(orders-api): restore stable v3 image
+a896543 test(orders-api): validate cache optimized image
+?? docs/demo/evidence/task-03/
+========== KUBERNETES CONTEXT ==========
+kind-vf-platform
+NAME                        STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION              CONTAINER-RUNTIME
+vf-platform-control-plane   Ready    control-plane   26h   v1.37.0   172.19.0.2    <none>        Debian GNU/Linux 13 (trixie)   6.8.0-155-generic (amd64)   containerd://2.3.4
+========== NAMESPACES ==========
+NAME                 STATUS   AGE
+argocd               Active   26h
+default              Active   26h
+dev                  Active   25h
+ingress-system       Active   25h
+kube-node-lease      Active   26h
+kube-public          Active   26h
+kube-system          Active   26h
+loadtest             Active   25h
+local-path-storage   Active   26h
+prod                 Active   25h
+========== PROD DEPLOYMENTS ==========
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                     SELECTOR
+orders-api   1/1     1            1           25h   orders-api   docker.io/library/vf-orders-api:1.0.0-v3   app.kubernetes.io/name=orders-api
+web-portal   1/1     1            1           25h   web-portal   docker.io/library/vf-web-portal:1.0.0-v2   app.kubernetes.io/name=web-portal
+========== DEV DEPLOYMENTS ==========
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                     SELECTOR
+orders-api   1/1     1            1           25h   orders-api   docker.io/library/vf-orders-api:1.0.0-v3   app.kubernetes.io/name=orders-api
+web-portal   1/1     1            1           25h   web-portal   docker.io/library/vf-web-portal:1.0.0-v2   app.kubernetes.io/name=web-portal
+========== PROD RESOURCE CONFIGURATION ==========
+orders-api	orders-api	docker.io/library/vf-orders-api:1.0.0-v3	250m	256Mi	250m	512Mi
+web-portal	web-portal	docker.io/library/vf-web-portal:1.0.0-v2	250m	256Mi	250m	512Mi
+========== PROD RESOURCE QUOTA ==========
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: ResourceQuota
+  metadata:
+    annotations:
+      argocd.argoproj.io/tracking-id: platform-security:/ResourceQuota:prod/production-budget
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"ResourceQuota","metadata":{"annotations":{"argocd.argoproj.io/tracking-id":"platform-security:/ResourceQuota:prod/production-budget"},"name":"production-budget","namespace":"prod"},"spec":{"hard":{"limits.cpu":"2","limits.memory":"4Gi"}}}
+    creationTimestamp: "2026-12-09T18:44:53Z"
+    name: production-budget
+    namespace: prod
+    resourceVersion: "3054"
+    uid: d28787e3-1ad0-4c34-b1c8-d4d6a977dbc6
+  spec:
+    hard:
+      limits.cpu: "2"
+      limits.memory: 4Gi
+  status:
+    hard:
+      limits.cpu: "2"
+      limits.memory: 4Gi
+    used:
+      limits.cpu: 500m
+      limits.memory: 1Gi
+kind: List
+metadata:
+  resourceVersion: ""
+========== PROD HPA ==========
+No resources found in prod namespace.
+========== POD RESOURCE USAGE ==========
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-7f65d8d585-t6q4l   4m           153Mi
+web-portal-7857cb78c5-5shz5   2m           47Mi
+========== NODE RESOURCE USAGE ==========
+NAME                        CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+vf-platform-control-plane   369m         9%       2352Mi          29%
+========== METRICS API ==========
+NAME                     SERVICE                      AVAILABLE   AGE
+v1beta1.metrics.k8s.io   kube-system/metrics-server   True        26h
+========== PROMETHEUS ==========
+========== SERVICES ==========
+NAME         TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+orders-api   ClusterIP   10.96.206.55   <none>        8080/TCP   25h   app.kubernetes.io/name=orders-api
+web-portal   ClusterIP   10.96.17.216   <none>        8080/TCP   25h   app.kubernetes.io/name=web-portal
+========== ENDPOINTS ==========
+Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice
+NAME         ENDPOINTS          AGE
+orders-api   10.244.0.19:8080   25h
+web-portal   10.244.0.18:8080   25h
+========== ENDPOINT SLICES ==========
+NAME               ADDRESSTYPE   PORTS   ENDPOINTS     AGE
+orders-api-tx5lz   IPv4          8080    10.244.0.19   25h
+web-portal-4zt4b   IPv4          8080    10.244.0.18   25h
+========== INGRESS ==========
+apiVersion: v1
+items:
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    annotations:
+      argocd.argoproj.io/tracking-id: web-portal-prod:networking.k8s.io/Ingress:prod/web-portal
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"Ingress","metadata":{"annotations":{"argocd.argoproj.io/tracking-id":"web-portal-prod:networking.k8s.io/Ingress:prod/web-portal"},"name":"web-portal","namespace":"prod"},"spec":{"ingressClassName":"traefik","rules":[{"host":"prod.vf-platform.test","http":{"paths":[{"backend":{"service":{"name":"web-portal","port":{"name":"http"}}},"path":"/","pathType":"Prefix"}]}}]}}
+    creationTimestamp: "2026-12-09T18:45:46Z"
+    generation: 1
+    name: web-portal
+    namespace: prod
+    resourceVersion: "3773"
+    uid: b07c9572-513d-4da3-95b0-ff6e1ef153ae
+  spec:
+    ingressClassName: traefik
+    rules:
+    - host: prod.vf-platform.test
+      http:
+        paths:
+        - backend:
+            service:
+              name: web-portal
+              port:
+                name: http
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer:
+      ingress:
+      - ip: 10.96.42.59
+kind: List
+metadata:
+  resourceVersion: ""
+========== NETWORK POLICIES ==========
+NAME                   POD-SELECTOR                        AGE
+default-deny-ingress   <none>                              25h
+orders-api-ingress     app.kubernetes.io/name=orders-api   25h
+web-portal-ingress     app.kubernetes.io/name=web-portal   25h
+========== PRODUCTION VALUES ==========
+----- orders-api -----
+image:
+  repository: docker.io/library/vf-orders-api
+  tag: "1.0.0-v3"
+
+app:
+  type: java
+  environment: prod
+
+env:
+  - name: CACHE_DIR
+    value: /app/cache
+
+secretEnv:
+  - name: ORDERS_DB_PASSWORD
+    secretName: orders-db
+    secretKey: password
+
+writablePaths:
+  - name: tmp
+    mountPath: /tmp
+    sizeLimit: 64Mi
+  - name: cache
+    mountPath: /app/cache
+    sizeLimit: 32Mi
+
+networkPolicy:
+  enabled: true
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: web-portal
+      ports:
+        - protocol: TCP
+          port: 8080
+----- web-portal -----
+image:
+  repository: docker.io/library/vf-web-portal
+  tag: "1.0.0-v2"
+
+app:
+  type: nextjs
+  environment: prod
+
+env:
+  - name: ORDERS_API_URL
+    value: http://orders-api:8080
+
+writablePaths:
+  - name: tmp
+    mountPath: /tmp
+    sizeLimit: 64Mi
+  - name: next-cache
+    mountPath: /app/.next/cache
+    sizeLimit: 64Mi
+
+probes:
+  startup:
+    path: /api/health
+    periodSeconds: 2
+    failureThreshold: 30
+  readiness:
+    path: /api/health
+  liveness:
+    path: /api/health
+
+exposure:
+  enabled: true
+  type: ingress
+  className: traefik
+  host: prod.vf-platform.test
+
+networkPolicy:
+  enabled: true
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: ingress-system
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: traefik
+      ports:
+        - protocol: TCP
+          port: 8080
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: loadtest
+      ports:
+        - protocol: TCP
+          port: 8080
+========== HELM RESOURCE DEFAULTS ==========
+1:replicaCount: 1
+2-
+3:image:
+4-  repository: ""
+5-  tag: ""
+6-  digest: ""
+7-  pullPolicy: IfNotPresent
+8-
+9-imagePullSecrets: []
+10-
+11-app:
+12-  type: java
+13-  environment: dev
+14-
+15-containerPort: 8080
+16-
+17-service:
+18-  type: ClusterIP
+19-  port: 8080
+20-
+21:resources:
+22-  requests:
+23-    cpu: 250m
+24-    memory: 256Mi
+25-  limits:
+26-    cpu: 250m
+27-    memory: 512Mi
+28-
+29-podSecurityContext:
+30-  runAsNonRoot: true
+31-  runAsUser: 1000750000
+32-  runAsGroup: 0
+33-  fsGroup: 0
+34-  seccompProfile:
+35-    type: RuntimeDefault
+36-
+--
+89-  enabled: true
+90-  ingress: []
+91-
+92:autoscaling:
+93-  enabled: false
+94-  minReplicas: 1
+95-  maxReplicas: 3
+96-  targetCPUUtilizationPercentage: 70
+========== LOADTEST NAMESPACE ==========
+NAME       STATUS   AGE
+loadtest   Active   25h
+========== K6 AVAILABILITY ==========
+/usr/bin/k6
+k6 v2.4.0 (commit/dd9395906d, go1.26.11, linux/amd64)
+========== EXISTING PERFORMANCE FILES ==========
+docs/AI_KULLANIMI.md
+docs/IMAGES.md
+========== INVENTORY COMPLETED ==========
