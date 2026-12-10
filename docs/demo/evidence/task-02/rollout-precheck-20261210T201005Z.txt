@@ -1,0 +1,394 @@
+========== DEPLOYMENT STRATEGY ==========
+----- dev/orders-api -----
+{
+  "replicas": 1,
+  "strategy": {
+    "rollingUpdate": {
+      "maxSurge": 1,
+      "maxUnavailable": 0
+    },
+    "type": "RollingUpdate"
+  },
+  "revision": "1",
+  "containers": [
+    {
+      "name": "orders-api",
+      "image": "docker.io/library/vf-orders-api:1.0.0-v3",
+      "resources": {
+        "limits": {
+          "cpu": "250m",
+          "memory": "512Mi"
+        },
+        "requests": {
+          "cpu": "250m",
+          "memory": "256Mi"
+        }
+      },
+      "readinessProbe": {
+        "failureThreshold": 3,
+        "httpGet": {
+          "path": "/actuator/health/readiness",
+          "port": "http",
+          "scheme": "HTTP"
+        },
+        "periodSeconds": 5,
+        "successThreshold": 1,
+        "timeoutSeconds": 2
+      },
+      "livenessProbe": {
+        "failureThreshold": 3,
+        "httpGet": {
+          "path": "/actuator/health/liveness",
+          "port": "http",
+          "scheme": "HTTP"
+        },
+        "periodSeconds": 10,
+        "successThreshold": 1,
+        "timeoutSeconds": 2
+      },
+      "startupProbe": {
+        "failureThreshold": 60,
+        "httpGet": {
+          "path": "/actuator/health/liveness",
+          "port": "http",
+          "scheme": "HTTP"
+        },
+        "periodSeconds": 5,
+        "successThreshold": 1,
+        "timeoutSeconds": 2
+      }
+    }
+  ],
+  "status": {
+    "availableReplicas": 1,
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-12-09T18:45:46Z",
+        "lastUpdateTime": "2026-12-09T18:46:33Z",
+        "message": "ReplicaSet \"orders-api-576ddd7c9c\" has successfully progressed.",
+        "reason": "NewReplicaSetAvailable",
+        "status": "True",
+        "type": "Progressing"
+      },
+      {
+        "lastTransitionTime": "2026-12-10T19:53:20Z",
+        "lastUpdateTime": "2026-12-10T19:53:20Z",
+        "message": "Deployment has minimum availability.",
+        "reason": "MinimumReplicasAvailable",
+        "status": "True",
+        "type": "Available"
+      }
+    ],
+    "observedGeneration": 3,
+    "readyReplicas": 1,
+    "replicas": 1,
+    "terminatingReplicas": 0,
+    "updatedReplicas": 1
+  }
+}
+----- ROLLOUT HISTORY -----
+deployment.apps/orders-api
+REVISION  CHANGE-CAUSE
+1         <none>
+
+----- dev/web-portal -----
+{
+  "replicas": 1,
+  "strategy": {
+    "rollingUpdate": {
+      "maxSurge": 1,
+      "maxUnavailable": 0
+    },
+    "type": "RollingUpdate"
+  },
+  "revision": "1",
+  "containers": [
+    {
+      "name": "web-portal",
+      "image": "docker.io/library/vf-web-portal:1.0.0-v2",
+      "resources": {
+        "limits": {
+          "cpu": "250m",
+          "memory": "512Mi"
+        },
+        "requests": {
+          "cpu": "250m",
+          "memory": "256Mi"
+        }
+      },
+      "readinessProbe": {
+        "failureThreshold": 3,
+        "httpGet": {
+          "path": "/api/health",
+          "port": "http",
+          "scheme": "HTTP"
+        },
+        "periodSeconds": 5,
+        "successThreshold": 1,
+        "timeoutSeconds": 2
+      },
+      "livenessProbe": {
+        "failureThreshold": 3,
+        "httpGet": {
+          "path": "/api/health",
+          "port": "http",
+          "scheme": "HTTP"
+        },
+        "periodSeconds": 10,
+        "successThreshold": 1,
+        "timeoutSeconds": 2
+      },
+      "startupProbe": {
+        "failureThreshold": 30,
+        "httpGet": {
+          "path": "/api/health",
+          "port": "http",
+          "scheme": "HTTP"
+        },
+        "periodSeconds": 2,
+        "successThreshold": 1,
+        "timeoutSeconds": 2
+      }
+    }
+  ],
+  "status": {
+    "availableReplicas": 1,
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-12-09T18:45:51Z",
+        "lastUpdateTime": "2026-12-09T18:45:51Z",
+        "message": "Deployment has minimum availability.",
+        "reason": "MinimumReplicasAvailable",
+        "status": "True",
+        "type": "Available"
+      },
+      {
+        "lastTransitionTime": "2026-12-09T18:45:46Z",
+        "lastUpdateTime": "2026-12-09T18:45:51Z",
+        "message": "ReplicaSet \"web-portal-8679ff978f\" has successfully progressed.",
+        "reason": "NewReplicaSetAvailable",
+        "status": "True",
+        "type": "Progressing"
+      }
+    ],
+    "observedGeneration": 1,
+    "readyReplicas": 1,
+    "replicas": 1,
+    "terminatingReplicas": 0,
+    "updatedReplicas": 1
+  }
+}
+----- ROLLOUT HISTORY -----
+deployment.apps/web-portal
+REVISION  CHANGE-CAUSE
+1         <none>
+
+----- prod/orders-api -----
+{
+  "replicas": 1,
+  "strategy": {
+    "rollingUpdate": {
+      "maxSurge": 1,
+      "maxUnavailable": 0
+    },
+    "type": "RollingUpdate"
+  },
+  "revision": "1",
+  "containers": [
+    {
+      "name": "orders-api",
+      "image": "docker.io/library/vf-orders-api:1.0.0-v3",
+      "resources": {
+        "limits": {
+          "cpu": "250m",
+          "memory": "512Mi"
+        },
+        "requests": {
+          "cpu": "250m",
+          "memory": "256Mi"
+        }
+      },
+      "readinessProbe": {
+        "failureThreshold": 3,
+        "httpGet": {
+          "path": "/actuator/health/readiness",
+          "port": "http",
+          "scheme": "HTTP"
+        },
+        "periodSeconds": 5,
+        "successThreshold": 1,
+        "timeoutSeconds": 2
+      },
+      "livenessProbe": {
+        "failureThreshold": 3,
+        "httpGet": {
+          "path": "/actuator/health/liveness",
+          "port": "http",
+          "scheme": "HTTP"
+        },
+        "periodSeconds": 10,
+        "successThreshold": 1,
+        "timeoutSeconds": 2
+      },
+      "startupProbe": {
+        "failureThreshold": 60,
+        "httpGet": {
+          "path": "/actuator/health/liveness",
+          "port": "http",
+          "scheme": "HTTP"
+        },
+        "periodSeconds": 5,
+        "successThreshold": 1,
+        "timeoutSeconds": 2
+      }
+    }
+  ],
+  "status": {
+    "availableReplicas": 1,
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-12-09T18:46:31Z",
+        "lastUpdateTime": "2026-12-09T18:46:31Z",
+        "message": "Deployment has minimum availability.",
+        "reason": "MinimumReplicasAvailable",
+        "status": "True",
+        "type": "Available"
+      },
+      {
+        "lastTransitionTime": "2026-12-09T18:45:46Z",
+        "lastUpdateTime": "2026-12-09T18:46:31Z",
+        "message": "ReplicaSet \"orders-api-7f65d8d585\" has successfully progressed.",
+        "reason": "NewReplicaSetAvailable",
+        "status": "True",
+        "type": "Progressing"
+      }
+    ],
+    "observedGeneration": 1,
+    "readyReplicas": 1,
+    "replicas": 1,
+    "terminatingReplicas": 0,
+    "updatedReplicas": 1
+  }
+}
+----- ROLLOUT HISTORY -----
+deployment.apps/orders-api
+REVISION  CHANGE-CAUSE
+1         <none>
+
+----- prod/web-portal -----
+{
+  "replicas": 1,
+  "strategy": {
+    "rollingUpdate": {
+      "maxSurge": 1,
+      "maxUnavailable": 0
+    },
+    "type": "RollingUpdate"
+  },
+  "revision": "1",
+  "containers": [
+    {
+      "name": "web-portal",
+      "image": "docker.io/library/vf-web-portal:1.0.0-v2",
+      "resources": {
+        "limits": {
+          "cpu": "250m",
+          "memory": "512Mi"
+        },
+        "requests": {
+          "cpu": "250m",
+          "memory": "256Mi"
+        }
+      },
+      "readinessProbe": {
+        "failureThreshold": 3,
+        "httpGet": {
+          "path": "/api/health",
+          "port": "http",
+          "scheme": "HTTP"
+        },
+        "periodSeconds": 5,
+        "successThreshold": 1,
+        "timeoutSeconds": 2
+      },
+      "livenessProbe": {
+        "failureThreshold": 3,
+        "httpGet": {
+          "path": "/api/health",
+          "port": "http",
+          "scheme": "HTTP"
+        },
+        "periodSeconds": 10,
+        "successThreshold": 1,
+        "timeoutSeconds": 2
+      },
+      "startupProbe": {
+        "failureThreshold": 30,
+        "httpGet": {
+          "path": "/api/health",
+          "port": "http",
+          "scheme": "HTTP"
+        },
+        "periodSeconds": 2,
+        "successThreshold": 1,
+        "timeoutSeconds": 2
+      }
+    }
+  ],
+  "status": {
+    "availableReplicas": 1,
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-12-09T18:45:50Z",
+        "lastUpdateTime": "2026-12-09T18:45:50Z",
+        "message": "Deployment has minimum availability.",
+        "reason": "MinimumReplicasAvailable",
+        "status": "True",
+        "type": "Available"
+      },
+      {
+        "lastTransitionTime": "2026-12-09T18:45:46Z",
+        "lastUpdateTime": "2026-12-09T18:45:50Z",
+        "message": "ReplicaSet \"web-portal-7857cb78c5\" has successfully progressed.",
+        "reason": "NewReplicaSetAvailable",
+        "status": "True",
+        "type": "Progressing"
+      }
+    ],
+    "observedGeneration": 1,
+    "readyReplicas": 1,
+    "replicas": 1,
+    "terminatingReplicas": 0,
+    "updatedReplicas": 1
+  }
+}
+----- ROLLOUT HISTORY -----
+deployment.apps/web-portal
+REVISION  CHANGE-CAUSE
+1         <none>
+
+========== HPA ==========
+No resources found
+========== PDB ==========
+No resources found
+========== RESOURCE QUOTAS ==========
+NAMESPACE   NAME                REQUEST   LIMIT                                        AGE
+prod        production-budget             limits.cpu: 500m/2, limits.memory: 1Gi/4Gi   25h
+========== DEPLOYMENT STATUS ==========
+NAMESPACE            NAME                               READY   UP-TO-DATE   AVAILABLE   AGE
+argocd               argocd-applicationset-controller   1/1     1            1           25h
+argocd               argocd-dex-server                  1/1     1            1           25h
+argocd               argocd-notifications-controller    1/1     1            1           25h
+argocd               argocd-redis                       1/1     1            1           25h
+argocd               argocd-repo-server                 1/1     1            1           25h
+argocd               argocd-server                      1/1     1            1           25h
+dev                  orders-api                         1/1     1            1           25h
+dev                  web-portal                         1/1     1            1           25h
+ingress-system       traefik                            1/1     1            1           25h
+kube-system          coredns                            2/2     2            2           25h
+kube-system          metrics-server                     1/1     1            1           25h
+kube-system          sealed-secrets-controller          1/1     1            1           25h
+local-path-storage   local-path-provisioner             1/1     1            1           25h
+prod                 orders-api                         1/1     1            1           25h
+prod                 web-portal                         1/1     1            1           25h
+========== COMPLETED ==========
