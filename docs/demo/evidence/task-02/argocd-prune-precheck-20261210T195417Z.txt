@@ -1,0 +1,35 @@
+========== GIT REMOTE ==========
+origin	git@github.com:Atahan14/vodafone-platform-engineering.git (fetch)
+origin	git@github.com:Atahan14/vodafone-platform-engineering.git (push)
+========== GIT STATUS ==========
+?? docs/demo/
+========== REMOTE ACCESS ==========
+f0d36a3e3d67388857e962dd0b7480a84917f67b	refs/heads/main
+========== ARGOCD PRUNE POLICY ==========
+orders-api-dev	true	Synced	Healthy
+orders-api-prod	true	Synced	Healthy
+platform-security	true	Synced	Healthy
+web-portal-dev	true	Synced	Healthy
+web-portal-prod	true	Synced	Healthy
+========== ORDERS API SOURCE ==========
+{
+  "helm": {
+    "releaseName": "orders-api",
+    "valueFiles": [
+      "../../gitops/applications/orders-api/dev-values.yaml"
+    ]
+  },
+  "path": "charts/platform-app",
+  "repoURL": "git@github.com:Atahan14/vodafone-platform-engineering.git",
+  "targetRevision": "main"
+}
+{
+  "automated": {
+    "prune": true,
+    "selfHeal": true
+  },
+  "syncOptions": [
+    "CreateNamespace=true"
+  ]
+}
+========== COMPLETED ==========

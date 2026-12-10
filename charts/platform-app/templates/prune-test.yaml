@@ -1,0 +1,11 @@
+{{- if .Values.pruneTest.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-prune-test
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    demo.vf-platform.test/task: task-02
+data:
+  purpose: "ArgoCD automated prune validation"
+{{- end }}

@@ -1,0 +1,55 @@
+========== HELM LINT ==========
+level=WARN msg="missing required values" message="image.repository is required"
+level=WARN msg="missing required values" message="image.tag is required"
+==> Linting charts/platform-app
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+========== DEV/PROD TEMPLATE VALIDATION ==========
+----- orders-api / dev -----
+kind: NetworkPolicy
+  name: orders-api-ingress
+kind: Service
+  name: orders-api
+kind: Deployment
+  name: orders-api
+----- orders-api / prod -----
+kind: NetworkPolicy
+  name: orders-api-ingress
+kind: Service
+  name: orders-api
+kind: Deployment
+  name: orders-api
+----- web-portal / dev -----
+kind: NetworkPolicy
+  name: web-portal-ingress
+kind: Service
+  name: web-portal
+kind: Deployment
+  name: web-portal
+kind: Ingress
+  name: web-portal
+----- web-portal / prod -----
+kind: NetworkPolicy
+  name: web-portal-ingress
+kind: Service
+  name: web-portal
+kind: Deployment
+  name: web-portal
+kind: Ingress
+  name: web-portal
+========== OPENSHIFT ROUTE RENDER ==========
+kind: Route
+metadata:
+  name: web-portal
+spec:
+  host: "prod.vf-platform.test"
+  to:
+    kind: Service
+    name: web-portal
+    weight: 100
+  port:
+    targetPort: http
+========== ROUTE VALIDATION ==========
+OPENSHIFT ROUTE: PASS
+========== COMPLETED ==========

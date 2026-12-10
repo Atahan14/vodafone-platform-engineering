@@ -1,0 +1,152 @@
+VODAFONE PLATFORM ENGINEERING
+TASK 02 - CLUSTER VALIDATION
+DATE: Thu Dec 10 07:47:19 PM UTC 2026
+CONTEXT: kind-vf-platform
+
+========== KUBERNETES NODES ==========
+NAME                        STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION              CONTAINER-RUNTIME
+vf-platform-control-plane   Ready    control-plane   25h   v1.37.0   172.19.0.2    <none>        Debian GNU/Linux 13 (trixie)   6.8.0-155-generic (amd64)   containerd://2.3.4
+
+========== APPLICATIONS ==========
+NAME                SYNC STATUS   HEALTH STATUS
+orders-api-dev      Synced        Healthy
+orders-api-prod     Synced        Healthy
+platform-security   Synced        Healthy
+web-portal-dev      Synced        Healthy
+web-portal-prod     Synced        Healthy
+
+========== APPLICATION OWNERSHIP ==========
+orders-api-dev	ApplicationSet/platform-dev	dev	Synced	Healthy
+orders-api-prod	ApplicationSet/platform-prod	prod	Synced	Healthy
+platform-security		default	Synced	Healthy
+web-portal-dev	ApplicationSet/platform-dev	dev	Synced	Healthy
+web-portal-prod	ApplicationSet/platform-prod	prod	Synced	Healthy
+
+========== APPLICATIONSET CONDITIONS ==========
+{
+  "name": "platform-dev",
+  "conditions": [
+    {
+      "lastTransitionTime": "2026-12-10T19:33:12Z",
+      "message": "All applications have been generated successfully",
+      "reason": "ApplicationSetUpToDate",
+      "status": "False",
+      "type": "ErrorOccurred"
+    },
+    {
+      "lastTransitionTime": "2026-12-10T19:33:12Z",
+      "message": "All parameters have been generated successfully",
+      "reason": "ParametersGenerated",
+      "status": "True",
+      "type": "ParametersGenerated"
+    },
+    {
+      "lastTransitionTime": "2026-12-10T19:33:12Z",
+      "message": "All applications have been generated successfully",
+      "reason": "ApplicationSetUpToDate",
+      "status": "True",
+      "type": "ResourcesUpToDate"
+    }
+  ]
+}
+{
+  "name": "platform-prod",
+  "conditions": [
+    {
+      "lastTransitionTime": "2026-12-10T19:33:09Z",
+      "message": "All applications have been generated successfully",
+      "reason": "ApplicationSetUpToDate",
+      "status": "False",
+      "type": "ErrorOccurred"
+    },
+    {
+      "lastTransitionTime": "2026-12-10T19:33:09Z",
+      "message": "All parameters have been generated successfully",
+      "reason": "ParametersGenerated",
+      "status": "True",
+      "type": "ParametersGenerated"
+    },
+    {
+      "lastTransitionTime": "2026-12-10T19:33:09Z",
+      "message": "All applications have been generated successfully",
+      "reason": "ApplicationSetUpToDate",
+      "status": "True",
+      "type": "ResourcesUpToDate"
+    }
+  ]
+}
+
+========== SEALED SECRETS ==========
+NAMESPACE   NAME        STATUS   SYNCED   AGE
+dev         orders-db            True     25h
+prod        orders-db            True     25h
+
+========== GENERATED SECRET OWNERSHIP ==========
+{
+  "namespace": "dev",
+  "name": "orders-db",
+  "type": "Opaque",
+  "ownerReferences": [
+    {
+      "apiVersion": "bitnami.com/v1alpha1",
+      "controller": true,
+      "kind": "SealedSecret",
+      "name": "orders-db",
+      "uid": "9e50aa05-b3b1-4010-958f-64fe4c58d8de"
+    }
+  ],
+  "dataKeys": [
+    "password"
+  ]
+}
+{
+  "namespace": "prod",
+  "name": "orders-db",
+  "type": "Opaque",
+  "ownerReferences": [
+    {
+      "apiVersion": "bitnami.com/v1alpha1",
+      "controller": true,
+      "kind": "SealedSecret",
+      "name": "orders-db",
+      "uid": "504af42e-9c8b-41c0-92d5-696325167f8a"
+    }
+  ],
+  "dataKeys": [
+    "password"
+  ]
+}
+
+========== RUNNING IMAGE REFERENCES ==========
+----- dev -----
+orders-api-576ddd7c9c-4jndf	orders-api	docker.io/library/vf-orders-api:1.0.0-v3	docker.io/library/import-2026-12-09@sha256:f5ee5ce997b2cbd5495b3821909b80803d3cca76a3bbfd97df85c896edde0e06
+web-portal-8679ff978f-92zkh	web-portal	docker.io/library/vf-web-portal:1.0.0-v2	sha256:0a9b89b2d962d93ec15be93c9277cd666bf3a0832efdfd52917a9f9178d6532b
+----- prod -----
+orders-api-7f65d8d585-t6q4l	orders-api	docker.io/library/vf-orders-api:1.0.0-v3	docker.io/library/import-2026-12-09@sha256:f5ee5ce997b2cbd5495b3821909b80803d3cca76a3bbfd97df85c896edde0e06
+web-portal-7857cb78c5-5shz5	web-portal	docker.io/library/vf-web-portal:1.0.0-v2	sha256:0a9b89b2d962d93ec15be93c9277cd666bf3a0832efdfd52917a9f9178d6532b
+
+========== INGRESS ==========
+NAMESPACE   NAME         CLASS     HOSTS                   ADDRESS       PORTS   AGE
+dev         web-portal   traefik   dev.vf-platform.test    10.96.42.59   80      25h
+prod        web-portal   traefik   prod.vf-platform.test   10.96.42.59   80      25h
+
+========== NETWORK POLICIES ==========
+NAMESPACE   NAME                              POD-SELECTOR                                                                               AGE
+argocd      argocd-application-controller     app.kubernetes.io/instance=argocd,app.kubernetes.io/name=argocd-application-controller     25h
+argocd      argocd-dex-server                 app.kubernetes.io/instance=argocd,app.kubernetes.io/name=argocd-dex-server                 25h
+argocd      argocd-notifications-controller   app.kubernetes.io/instance=argocd,app.kubernetes.io/name=argocd-notifications-controller   25h
+argocd      argocd-redis                      app.kubernetes.io/instance=argocd,app.kubernetes.io/name=argocd-redis                      25h
+argocd      argocd-repo-server                app.kubernetes.io/instance=argocd,app.kubernetes.io/name=argocd-repo-server                25h
+argocd      argocd-server                     app.kubernetes.io/instance=argocd,app.kubernetes.io/name=argocd-server                     25h
+dev         default-deny-ingress              <none>                                                                                     25h
+dev         orders-api-ingress                app.kubernetes.io/name=orders-api                                                          25h
+dev         web-portal-ingress                app.kubernetes.io/name=web-portal                                                          25h
+prod        default-deny-ingress              <none>                                                                                     25h
+prod        orders-api-ingress                app.kubernetes.io/name=orders-api                                                          25h
+prod        web-portal-ingress                app.kubernetes.io/name=web-portal                                                          25h
+
+========== PROD RESOURCE QUOTA ==========
+NAME                REQUEST   LIMIT                                        AGE
+production-budget             limits.cpu: 500m/2, limits.memory: 1Gi/4Gi   25h
+
+========== COMPLETED ==========

@@ -1,0 +1,13 @@
+========== SELF-HEAL TEST ==========
+Baseline replicas: 1
+deployment.apps/orders-api scaled
+application.argoproj.io/orders-api-dev annotated
+========== WAIT FOR SELF-HEAL ==========
+Attempt 1: replicas=2
+Attempt 2: replicas=1
+deployment "orders-api" successfully rolled out
+========== APPLICATION STATUS ==========
+NAME             SYNC STATUS   HEALTH STATUS
+orders-api-dev   Synced        Healthy
+SELF-HEAL: PASS
+========== COMPLETED ==========

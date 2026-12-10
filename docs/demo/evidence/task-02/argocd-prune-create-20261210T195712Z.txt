@@ -1,0 +1,8 @@
+========== TASK 02 PRUNE CREATE TEST ==========
+Thu Dec 10 07:57:12 PM UTC 2026
+level=WARN msg="missing required values" message="image.repository is required"
+level=WARN msg="missing required values" message="image.tag is required"
+==> Linting charts/platform-app
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
