@@ -1,0 +1,66 @@
+[
+  {
+    "name": "platform-applications",
+    "file": "/etc/prometheus/rules/prometheus-monitoring-kube-prometheus-prometheus-rulefiles-0/monitoring-platform-application-alerts-a05e886e-52f6-4e80-b70c-403b99f8307c.yaml",
+    "rules": [
+      {
+        "state": "inactive",
+        "name": "OrdersApiDown",
+        "query": "up{service=\"orders-api\"} == 0",
+        "duration": 60,
+        "keepFiringFor": 0,
+        "labels": {
+          "severity": "critical"
+        },
+        "annotations": {
+          "summary": "Orders API scrape target unavailable"
+        },
+        "alerts": [],
+        "health": "ok",
+        "evaluationTime": 0.000180619,
+        "lastEvaluation": "2026-12-11T18:36:11.61600262Z",
+        "type": "alerting"
+      },
+      {
+        "state": "inactive",
+        "name": "OrdersApiHighLatency",
+        "query": "histogram_quantile(0.95, sum by (namespace, le) (rate(http_server_requests_seconds_bucket{service=\"orders-api\",uri=~\"/api/.*\"}[2m]))) > 0.5",
+        "duration": 120,
+        "keepFiringFor": 0,
+        "labels": {
+          "severity": "warning"
+        },
+        "annotations": {
+          "summary": "Orders API p95 exceeds 500ms"
+        },
+        "alerts": [],
+        "health": "ok",
+        "evaluationTime": 0.000519946,
+        "lastEvaluation": "2026-12-11T18:36:11.61618775Z",
+        "type": "alerting"
+      },
+      {
+        "state": "inactive",
+        "name": "OrdersApiCPUThrottling",
+        "query": "sum by (namespace, pod) (rate(container_cpu_cfs_throttled_periods_total{container=\"orders-api\"}[2m])) / sum by (namespace, pod) (rate(container_cpu_cfs_periods_total{container=\"orders-api\"}[2m])) > 0.2",
+        "duration": 120,
+        "keepFiringFor": 0,
+        "labels": {
+          "severity": "warning"
+        },
+        "annotations": {
+          "summary": "Orders API CPU throttling exceeds 20%"
+        },
+        "alerts": [],
+        "health": "ok",
+        "evaluationTime": 0.000118164,
+        "lastEvaluation": "2026-12-11T18:36:11.616715683Z",
+        "type": "alerting"
+      }
+    ],
+    "interval": 15,
+    "limit": 0,
+    "evaluationTime": 0.00086789,
+    "lastEvaluation": "2026-12-11T18:36:11.615968396Z"
+  }
+]

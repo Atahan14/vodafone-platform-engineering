@@ -1,0 +1,57 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  annotations:
+    argocd.argoproj.io/tracking-id: platform-monitoring:monitoring.coreos.com/PrometheusRule:monitoring/platform-application-alerts
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"monitoring.coreos.com/v1","kind":"PrometheusRule","metadata":{"annotations":{"argocd.argoproj.io/tracking-id":"platform-monitoring:monitoring.coreos.com/PrometheusRule:monitoring/platform-application-alerts"},"name":"platform-application-alerts","namespace":"monitoring"},"spec":{"groups":[{"name":"platform-applications","rules":[{"alert":"OrdersApiDown","annotations":{"summary":"Orders API scrape target unavailable"},"expr":"up{service=\"orders-api\"} == 0","for":"1m","labels":{"severity":"critical"}},{"alert":"OrdersApiHighLatency","annotations":{"summary":"Orders API p95 exceeds 500ms"},"expr":"histogram_quantile(0.95,\n  sum by(namespace,le)(\n    rate(http_server_requests_seconds_bucket{\n      service=\"orders-api\",uri=~\"/api/.*\"\n    }[2m])\n  )\n) \u003e 0.5\n","for":"2m","labels":{"severity":"warning"}},{"alert":"OrdersApiCPUThrottling","annotations":{"summary":"Orders API CPU throttling exceeds 20%"},"expr":"sum by(namespace,pod)(\n  rate(container_cpu_cfs_throttled_periods_total{\n    container=\"orders-api\"\n  }[2m])\n)\n/\nsum by(namespace,pod)(\n  rate(container_cpu_cfs_periods_total{\n    container=\"orders-api\"\n  }[2m])\n) \u003e 0.20\n","for":"2m","labels":{"severity":"warning"}}]}]}}
+    prometheus-operator-validated: "true"
+  creationTimestamp: "2026-12-11T18:34:05Z"
+  generation: 1
+  name: platform-application-alerts
+  namespace: monitoring
+  resourceVersion: "39162"
+  uid: a05e886e-52f6-4e80-b70c-403b99f8307c
+spec:
+  groups:
+  - name: platform-applications
+    rules:
+    - alert: OrdersApiDown
+      annotations:
+        summary: Orders API scrape target unavailable
+      expr: up{service="orders-api"} == 0
+      for: 1m
+      labels:
+        severity: critical
+    - alert: OrdersApiHighLatency
+      annotations:
+        summary: Orders API p95 exceeds 500ms
+      expr: |
+        histogram_quantile(0.95,
+          sum by(namespace,le)(
+            rate(http_server_requests_seconds_bucket{
+              service="orders-api",uri=~"/api/.*"
+            }[2m])
+          )
+        ) > 0.5
+      for: 2m
+      labels:
+        severity: warning
+    - alert: OrdersApiCPUThrottling
+      annotations:
+        summary: Orders API CPU throttling exceeds 20%
+      expr: |
+        sum by(namespace,pod)(
+          rate(container_cpu_cfs_throttled_periods_total{
+            container="orders-api"
+          }[2m])
+        )
+        /
+        sum by(namespace,pod)(
+          rate(container_cpu_cfs_periods_total{
+            container="orders-api"
+          }[2m])
+        ) > 0.20
+      for: 2m
+      labels:
+        severity: warning
