@@ -1,6 +1,7 @@
 image:
-  repository: docker.io/library/vf-orders-api
-  tag: "1.0.0-v3"
+  repository: ghcr.io/atahan14/orders-api
+  tag: "sha-3090d37a5bb35b694e970aeff9c01071f7140e1b"
+  digest: sha256:de7b8ba43eb6c20b6d0046f76a47190952be72ebddcfa3d561bb2f6c1237e81e
 app:
   type: java
   environment: dev
