@@ -1,0 +1,17 @@
+NAME                                                         READY   STATUS    RESTARTS   AGE
+pod/alertmanager-monitoring-kube-prometheus-alertmanager-0   2/2     Running   0          8m10s
+pod/monitoring-grafana-6c647f7648-tnfjx                      3/3     Running   0          5m
+pod/monitoring-kube-prometheus-operator-6b77dd6c5b-7x8f7     1/1     Running   0          8m24s
+pod/monitoring-kube-state-metrics-ff7ff689b-2lpdj            1/1     Running   0          8m24s
+pod/monitoring-prometheus-node-exporter-4dqdl                1/1     Running   0          8m24s
+pod/prometheus-monitoring-kube-prometheus-prometheus-0       2/2     Running   0          8m10s
+
+NAME                                              TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)                      AGE
+service/alertmanager-operated                     ClusterIP   None            <none>        9093/TCP,9094/TCP,9094/UDP   8m10s
+service/monitoring-grafana                        ClusterIP   10.96.27.151    <none>        80/TCP                       8m24s
+service/monitoring-kube-prometheus-alertmanager   ClusterIP   10.96.11.211    <none>        9093/TCP,8080/TCP            8m24s
+service/monitoring-kube-prometheus-operator       ClusterIP   10.96.227.130   <none>        443/TCP                      8m24s
+service/monitoring-kube-prometheus-prometheus     ClusterIP   10.96.104.55    <none>        9090/TCP,8080/TCP            8m24s
+service/monitoring-kube-state-metrics             ClusterIP   10.96.153.106   <none>        8080/TCP                     8m24s
+service/monitoring-prometheus-node-exporter       ClusterIP   10.96.60.54     <none>        9100/TCP                     8m24s
+service/prometheus-operated                       ClusterIP   None            <none>        9090/TCP                     8m10s

@@ -1,0 +1,7 @@
+NAME                                                     READY   STATUS    RESTARTS   AGE
+alertmanager-monitoring-kube-prometheus-alertmanager-0   2/2     Running   0          8m24s
+monitoring-grafana-6d95b5f48b-k6f26                      3/3     Running   0          8m25s
+monitoring-kube-prometheus-operator-6b77dd6c5b-7x8f7     1/1     Running   0          24m
+monitoring-kube-state-metrics-ff7ff689b-2lpdj            1/1     Running   0          24m
+monitoring-prometheus-node-exporter-4dqdl                1/1     Running   0          24m
+prometheus-monitoring-kube-prometheus-prometheus-0       2/2     Running   0          8m24s

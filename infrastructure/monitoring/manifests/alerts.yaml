@@ -1,0 +1,48 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: platform-application-alerts
+  namespace: monitoring
+spec:
+  groups:
+    - name: platform-applications
+      rules:
+        - alert: OrdersApiDown
+          expr: up{service="orders-api"} == 0
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Orders API scrape target unavailable"
+        - alert: OrdersApiHighLatency
+          expr: |
+            histogram_quantile(0.95,
+              sum by(namespace,le)(
+                rate(http_server_requests_seconds_bucket{
+                  service="orders-api",uri=~"/api/.*"
+                }[2m])
+              )
+            ) > 0.5
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Orders API p95 exceeds 500ms"
+        - alert: OrdersApiCPUThrottling
+          expr: |
+            sum by(namespace,pod)(
+              rate(container_cpu_cfs_throttled_periods_total{
+                container="orders-api"
+              }[2m])
+            )
+            /
+            sum by(namespace,pod)(
+              rate(container_cpu_cfs_periods_total{
+                container="orders-api"
+              }[2m])
+            ) > 0.20
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Orders API CPU throttling exceeds 20%"

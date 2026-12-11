@@ -1,0 +1,2 @@
+NAME      	NAMESPACE 	REVISION	UPDATED                                	STATUS  	CHART                       	APP VERSION
+monitoring	monitoring	2       	2026-12-11 21:09:33.460599748 +0300 +03	deployed	kube-prometheus-stack-96.2.1	v0.95.2

@@ -1,0 +1,30 @@
+[
+  {
+    "labels": {
+      "container": "orders-api",
+      "endpoint": "http",
+      "instance": "10.244.0.71:8080",
+      "job": "orders-api",
+      "namespace": "dev",
+      "pod": "orders-api-5667b4895f-g7wnc",
+      "service": "orders-api"
+    },
+    "health": "up",
+    "scrapeUrl": "http://10.244.0.71:8080/actuator/prometheus",
+    "lastError": ""
+  },
+  {
+    "labels": {
+      "container": "orders-api",
+      "endpoint": "http",
+      "instance": "10.244.0.73:8080",
+      "job": "orders-api",
+      "namespace": "prod",
+      "pod": "orders-api-6bf956765c-gd76j",
+      "service": "orders-api"
+    },
+    "health": "up",
+    "scrapeUrl": "http://10.244.0.73:8080/actuator/prometheus",
+    "lastError": ""
+  }
+]

@@ -1,0 +1,58 @@
+Name:             orders-api-7547c79bb5-qqm5q
+Namespace:        prod
+Priority:         0
+Service Account:  default
+Node:             <none>
+Labels:           app.kubernetes.io/component=java
+                  app.kubernetes.io/environment=prod
+                  app.kubernetes.io/name=orders-api
+                  pod-template-hash=7547c79bb5
+Annotations:      <none>
+Status:           Pending
+SeccompProfile:   RuntimeDefault
+IP:
+IPs:              <none>
+Controlled By:    ReplicaSet/orders-api-7547c79bb5
+Containers:
+  orders-api:
+    Image:      ghcr.io/atahan14/orders-api@sha256:de7b8ba43eb6c20b6d0046f76a47190952be72ebddcfa3d561bb2f6c1237e81e
+    Port:       8080/TCP (http)
+    Host Port:  0/TCP (http)
+    Limits:
+      cpu:     750m
+      memory:  512Mi
+    Requests:
+      cpu:      750m
+      memory:   256Mi
+    Liveness:   http-get http://:http/actuator/health/liveness delay=0s timeout=2s period=10s successThreshold=1 failureThreshold=3
+    Readiness:  http-get http://:http/actuator/health/readiness delay=0s timeout=2s period=5s successThreshold=1 failureThreshold=3
+    Startup:    http-get http://:http/actuator/health/liveness delay=0s timeout=2s period=5s successThreshold=1 failureThreshold=60
+    Environment:
+      APP_ENV:                                                                    prod
+      ROLLOUT_REVISION:                                                           task03-v2
+      CACHE_DIR:                                                                  /app/cache
+      MANAGEMENT_METRICS_DISTRIBUTION_PERCENTILESHISTOGRAM_HTTP_SERVER_REQUESTS:  true
+      ORDERS_DB_PASSWORD:                                                         <set to the key 'password' in secret 'orders-db'>  Optional: false
+    Mounts:
+      /app/cache from cache (rw)
+      /tmp from tmp (rw)
+Conditions:
+  Type           Status
+  PodScheduled   False
+Volumes:
+  tmp:
+    Type:       EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:
+    SizeLimit:  64Mi
+  cache:
+    Type:        EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:
+    SizeLimit:   32Mi
+QoS Class:       Burstable
+Node-Selectors:  <none>
+Tolerations:     node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                 node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason            Age                   From               Message
+  ----     ------            ----                  ----               -------
+  Warning  FailedScheduling  100s (x2 over 2m17s)  default-scheduler  0/1 nodes are available: 1 Insufficient cpu. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.

@@ -1,0 +1,25 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"monitoring.coreos.com/v1","kind":"ServiceMonitor","metadata":{"annotations":{},"name":"orders-api","namespace":"monitoring"},"spec":{"endpoints":[{"interval":"15s","path":"/actuator/prometheus","port":"http","scrapeTimeout":"10s"}],"namespaceSelector":{"matchNames":["dev","prod"]},"selector":{"matchLabels":{"app.kubernetes.io/name":"orders-api"}}}}
+  creationTimestamp: "2026-12-11T18:11:17Z"
+  generation: 1
+  name: orders-api
+  namespace: monitoring
+  resourceVersion: "36732"
+  uid: f1b811fa-c932-4e09-b7d6-60ad915e6307
+spec:
+  endpoints:
+  - interval: 15s
+    path: /actuator/prometheus
+    port: http
+    scrapeTimeout: 10s
+  namespaceSelector:
+    matchNames:
+    - dev
+    - prod
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: orders-api

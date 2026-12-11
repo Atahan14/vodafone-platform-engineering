@@ -1,0 +1,97 @@
+Name:               vf-platform-control-plane
+Roles:              control-plane
+Labels:             beta.kubernetes.io/arch=amd64
+                    beta.kubernetes.io/os=linux
+                    kubernetes.io/arch=amd64
+                    kubernetes.io/hostname=vf-platform-control-plane
+                    kubernetes.io/os=linux
+                    node-role.kubernetes.io/control-plane=
+Annotations:        node.alpha.kubernetes.io/ttl: 0
+                    volumes.kubernetes.io/controller-managed-attach-detach: true
+CreationTimestamp:  Wed, 09 Dec 2026 21:22:55 +0300
+Taints:             <none>
+Unschedulable:      false
+Lease:
+  HolderIdentity:  vf-platform-control-plane
+  AcquireTime:     <unset>
+  RenewTime:       Fri, 11 Dec 2026 21:31:02 +0300
+Conditions:
+  Type             Status  LastHeartbeatTime                 LastTransitionTime                Reason                       Message
+  ----             ------  -----------------                 ------------------                ------                       -------
+  MemoryPressure   False   Fri, 11 Dec 2026 21:30:03 +0300   Wed, 09 Dec 2026 21:22:54 +0300   KubeletHasSufficientMemory   kubelet has sufficient memory available
+  DiskPressure     False   Fri, 11 Dec 2026 21:30:03 +0300   Wed, 09 Dec 2026 21:22:54 +0300   KubeletHasNoDiskPressure     kubelet has no disk pressure
+  PIDPressure      False   Fri, 11 Dec 2026 21:30:03 +0300   Wed, 09 Dec 2026 21:22:54 +0300   KubeletHasSufficientPID      kubelet has sufficient PID available
+  Ready            True    Fri, 11 Dec 2026 21:30:03 +0300   Wed, 09 Dec 2026 21:23:17 +0300   KubeletReady                 kubelet is posting ready status
+Addresses:
+  InternalIP:  172.19.0.2
+  Hostname:    vf-platform-control-plane
+Capacity:
+  cpu:                4
+  ephemeral-storage:  124377993216
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             8083432Ki
+  pods:               110
+Allocatable:
+  cpu:                4
+  ephemeral-storage:  124377993216
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             8083432Ki
+  pods:               110
+System Info:
+  Machine ID:                 416aa0114c9049ce984e5218cabd2a06
+  System UUID:                500a150d-a6a8-4bb5-9271-78d15d399889
+  Boot ID:                    449d13e2-c430-4e53-a4d4-ea89164bdcd1
+  Kernel Version:             6.8.0-155-generic
+  OS Image:                   Debian GNU/Linux 13 (trixie)
+  Operating System:           linux
+  Architecture:               amd64
+  Container Runtime Version:  containerd://2.3.4
+  Kubelet Version:            v1.37.0
+PodCIDR:                      10.244.0.0/24
+PodCIDRs:                     10.244.0.0/24
+ProviderID:                   kind://docker/vf-platform/vf-platform-control-plane
+Non-terminated Pods:          (30 in total)
+  Namespace                   Name                                                      CPU Requests  CPU Limits  Memory Requests  Memory Limits  Age
+  ---------                   ----                                                      ------------  ----------  ---------------  -------------  ---
+  argocd                      argocd-application-controller-0                           0 (0%)        0 (0%)      0 (0%)           0 (0%)         47h
+  argocd                      argocd-applicationset-controller-5f5cb78cf6-jl8bl         0 (0%)        0 (0%)      0 (0%)           0 (0%)         47h
+  argocd                      argocd-dex-server-75d66d484d-ttr5b                        0 (0%)        0 (0%)      0 (0%)           0 (0%)         47h
+  argocd                      argocd-notifications-controller-7b7c7fb786-n8lss          0 (0%)        0 (0%)      0 (0%)           0 (0%)         47h
+  argocd                      argocd-redis-78585bd56d-h7hn7                             0 (0%)        0 (0%)      0 (0%)           0 (0%)         47h
+  argocd                      argocd-repo-server-595d965b4f-xnhjw                       0 (0%)        0 (0%)      0 (0%)           0 (0%)         47h
+  argocd                      argocd-server-c5d49c-s27tw                                0 (0%)        0 (0%)      0 (0%)           0 (0%)         47h
+  dev                         demo-app-6f647d7b96-wwzq6                                 250m (6%)     250m (6%)   256Mi (3%)       512Mi (6%)     27m
+  dev                         orders-api-79dccc855f-ztqdg                               250m (6%)     250m (6%)   256Mi (3%)       512Mi (6%)     11m
+  dev                         web-portal-668bb6769f-f9hnk                               250m (6%)     250m (6%)   256Mi (3%)       512Mi (6%)     4h24m
+  ingress-system              traefik-84cc744dbf-8jxbb                                  0 (0%)        0 (0%)      0 (0%)           0 (0%)         47h
+  kube-system                 coredns-559f6c778d-2vljg                                  100m (2%)     0 (0%)      70Mi (0%)        170Mi (2%)     2d
+  kube-system                 coredns-559f6c778d-spgpn                                  100m (2%)     0 (0%)      70Mi (0%)        170Mi (2%)     2d
+  kube-system                 etcd-vf-platform-control-plane                            100m (2%)     0 (0%)      100Mi (1%)       0 (0%)         2d
+  kube-system                 kindnet-9q8lp                                             100m (2%)     0 (0%)      50Mi (0%)        0 (0%)         2d
+  kube-system                 kube-apiserver-vf-platform-control-plane                  250m (6%)     0 (0%)      0 (0%)           0 (0%)         2d
+  kube-system                 kube-controller-manager-vf-platform-control-plane         200m (5%)     0 (0%)      0 (0%)           0 (0%)         2d
+  kube-system                 kube-proxy-g5fl5                                          0 (0%)        0 (0%)      0 (0%)           0 (0%)         2d
+  kube-system                 kube-scheduler-vf-platform-control-plane                  100m (2%)     0 (0%)      0 (0%)           0 (0%)         2d
+  kube-system                 metrics-server-995d47bd7-bx6j4                            100m (2%)     0 (0%)      200Mi (2%)       0 (0%)         47h
+  kube-system                 sealed-secrets-controller-7b58c5948-4z95c                 0 (0%)        0 (0%)      0 (0%)           0 (0%)         47h
+  local-path-storage          local-path-provisioner-75f7fc7dc5-hwvcz                   0 (0%)        0 (0%)      0 (0%)           0 (0%)         2d
+  monitoring                  alertmanager-monitoring-kube-prometheus-alertmanager-0    25m (0%)      200m (5%)   64Mi (0%)        256Mi (3%)     8m24s
+  monitoring                  monitoring-grafana-6d95b5f48b-k6f26                       50m (1%)      500m (12%)  128Mi (1%)       512Mi (6%)     8m25s
+  monitoring                  monitoring-kube-prometheus-operator-6b77dd6c5b-7x8f7      0 (0%)        0 (0%)      0 (0%)           0 (0%)         24m
+  monitoring                  monitoring-kube-state-metrics-ff7ff689b-2lpdj             0 (0%)        0 (0%)      0 (0%)           0 (0%)         24m
+  monitoring                  monitoring-prometheus-node-exporter-4dqdl                 0 (0%)        0 (0%)      0 (0%)           0 (0%)         24m
+  monitoring                  prometheus-monitoring-kube-prometheus-prometheus-0        50m (1%)      1 (25%)     512Mi (6%)       1536Mi (19%)   8m24s
+  prod                        orders-api-7547c79bb5-qqm5q                               750m (18%)    750m (18%)  256Mi (3%)       512Mi (6%)     11m
+  prod                        web-portal-64dc6b7459-58qbl                               500m (12%)    500m (12%)  256Mi (3%)       512Mi (6%)     4h12m
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests      Limits
+  --------           --------      ------
+  cpu                3175m (79%)   3700m (92%)
+  memory             2474Mi (31%)  5204Mi (65%)
+  ephemeral-storage  0 (0%)        0 (0%)
+  hugepages-1Gi      0 (0%)        0 (0%)
+  hugepages-2Mi      0 (0%)        0 (0%)
+Events:              <none>
