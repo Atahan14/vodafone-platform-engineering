@@ -1,0 +1,23 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-10T20:59:16.577Z  INFO 1 --- [orders-api] [           main] com.example.orders.OrdersApplication     : Starting OrdersApplication v1.0.0 using Java 21.0.13.1 with PID 1 (/app/app.jar started by ? in /app)
+2026-12-10T20:59:16.678Z  INFO 1 --- [orders-api] [           main] com.example.orders.OrdersApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-12-10T20:59:37.281Z  INFO 1 --- [orders-api] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-12-10T20:59:37.482Z  INFO 1 --- [orders-api] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-10T20:59:37.483Z  INFO 1 --- [orders-api] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-10T20:59:38.584Z  INFO 1 --- [orders-api] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 20997 ms
+2026-12-10T20:59:52.583Z  INFO 1 --- [orders-api] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'
+2026-12-10T20:59:53.778Z  INFO 1 --- [orders-api] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-12-10T20:59:54.081Z  INFO 1 --- [orders-api] [           main] com.example.orders.OrdersApplication     : Started OrdersApplication in 44.29 seconds (process running for 51.653)
+2026-12-10T20:59:55.884Z  INFO 1 --- [orders-api] [           main] com.example.orders.CacheWarmer           : Cache written to /app/cache/orders-cache.txt
+2026-12-10T20:59:57.685Z  INFO 1 --- [orders-api] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-10T20:59:57.685Z  INFO 1 --- [orders-api] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-10T20:59:57.777Z  INFO 1 --- [orders-api] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 91 ms

@@ -1,0 +1,10 @@
+LAST SEEN   TYPE      REASON      OBJECT                            MESSAGE
+14h         Warning   Unhealthy   pod/orders-api-7f65d8d585-t6q4l   Liveness probe failed: Get "http://10.244.0.19:8080/actuator/health/liveness": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+14h         Normal    Killing     pod/orders-api-7f65d8d585-t6q4l   Container orders-api failed liveness probe, will be restarted
+14h         Warning   Unhealthy   pod/orders-api-7f65d8d585-t6q4l   Readiness probe failed: Get "http://10.244.0.19:8080/actuator/health/readiness": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+14h         Warning   Unhealthy   pod/orders-api-7f65d8d585-t6q4l   Readiness probe failed: Get "http://10.244.0.19:8080/actuator/health/readiness": read tcp 10.244.0.1:33064->10.244.0.19:8080: read: connection reset by peer
+14h         Normal    Pulled      pod/orders-api-7f65d8d585-t6q4l   Container image "docker.io/library/vf-orders-api:1.0.0-v3" already present on machine and can be accessed by the pod
+14h         Normal    Created     pod/orders-api-7f65d8d585-t6q4l   Container created
+14h         Normal    Started     pod/orders-api-7f65d8d585-t6q4l   Container started
+14h         Warning   Unhealthy   pod/orders-api-7f65d8d585-t6q4l   Readiness probe failed: Get "http://10.244.0.19:8080/actuator/health/readiness": dial tcp 10.244.0.19:8080: connect: connection refused
+14h         Warning   Unhealthy   pod/orders-api-7f65d8d585-t6q4l   Startup probe failed: Get "http://10.244.0.19:8080/actuator/health/liveness": dial tcp 10.244.0.19:8080: connect: connection refused
