@@ -1,0 +1,30 @@
+name: Web Portal CI
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/web-portal/**'
+      - '.github/workflows/web-portal.yml'
+      - '.github/workflows/reusable-ci.yml'
+  pull_request:
+    paths:
+      - 'apps/web-portal/**'
+      - '.github/workflows/**'
+
+concurrency:
+  group: ci-web-portal-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  ci:
+    uses: ./.github/workflows/reusable-ci.yml
+    with:
+      app: web-portal
+      runtime: node
+      context: apps/web-portal

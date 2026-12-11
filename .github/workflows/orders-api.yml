@@ -1,0 +1,30 @@
+name: Orders API CI
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/orders-api/**'
+      - '.github/workflows/orders-api.yml'
+      - '.github/workflows/reusable-ci.yml'
+  pull_request:
+    paths:
+      - 'apps/orders-api/**'
+      - '.github/workflows/**'
+
+concurrency:
+  group: ci-orders-api-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  ci:
+    uses: ./.github/workflows/reusable-ci.yml
+    with:
+      app: orders-api
+      runtime: java
+      context: apps/orders-api

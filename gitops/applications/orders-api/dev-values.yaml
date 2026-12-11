@@ -1,20 +1,16 @@
 image:
   repository: docker.io/library/vf-orders-api
   tag: "1.0.0-v3"
-
 app:
   type: java
   environment: dev
-
 env:
   - name: CACHE_DIR
     value: /app/cache
-
 secretEnv:
   - name: ORDERS_DB_PASSWORD
     secretName: orders-db
     secretKey: password
-
 writablePaths:
   - name: tmp
     mountPath: /tmp
@@ -22,7 +18,6 @@ writablePaths:
   - name: cache
     mountPath: /app/cache
     sizeLimit: 32Mi
-
 networkPolicy:
   enabled: true
   ingress:
@@ -33,3 +28,5 @@ networkPolicy:
       ports:
         - protocol: TCP
           port: 8080
+imagePullSecrets:
+  - name: ghcr-pull
