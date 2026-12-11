@@ -570,3 +570,40 @@ Build-stage npm findings remain a supply-chain concern.
 
 The operator executed all commands and supplied actual outputs.
 AI did not independently execute or attest to lab measurements.
+
+## Task 03 - Performance Engineering
+
+AI assistance was used for k6 scenario design,
+Kubernetes diagnostics, resource optimization,
+Helm lifecycle configuration and documentation.
+
+Observed AI-assisted implementation mistakes:
+
+1. Initial k6 checks relied on content substrings
+   and aggregate check rates instead of per-request
+   business success.
+
+2. HTML parsing was attempted on null response
+   bodies, excluding four connection failures from
+   the initial rollout business metric.
+
+3. Cloning a complete Kubernetes Job specification
+   retained generated selectors and controller UIDs.
+   The corrected implementation copies only the
+   pod specification and explicit Job settings.
+
+4. Two indentation-sensitive sed commands failed
+   to insert the lifecycle template. Schema validation
+   passed despite the missing feature. Rendered and
+   live deployment inspection exposed the problem.
+
+5. Lowering the HPA CPU target from 60% to 35%
+   was insufficient to satisfy the spike latency SLO.
+
+6. Graceful termination improved HTTP availability
+   but did not achieve business-level zero-downtime.
+
+Failed experiments and rejected hypotheses remain
+in the repository. AI suggestions were evaluated
+against actual measurements rather than assumed
+to be correct.
