@@ -1,0 +1,38 @@
+replicaCount: 1
+image:
+  repository: ghcr.io/atahan14/demo-app
+  tag: 'sha-0fd4c1e99a74817bb01046e39b5a519f004ced0f'
+  digest: sha256:330ee39e69626b3f551b7a36653de29d27f13c7d8fcbfc96c4da4985b1a393cf
+  pullPolicy: IfNotPresent
+imagePullSecrets:
+  - name: ghcr-pull
+app:
+  type: nextjs
+  environment: dev
+containerPort: 8080
+resources:
+  requests:
+    cpu: 250m
+    memory: 256Mi
+  limits:
+    cpu: 250m
+    memory: 512Mi
+probes:
+  startup:
+    path: /api/health
+    periodSeconds: 2
+    failureThreshold: 30
+  readiness:
+    path: /api/health
+  liveness:
+    path: /api/health
+writablePaths:
+  - name: tmp
+    mountPath: /tmp
+    sizeLimit: 64Mi
+  - name: next-cache
+    mountPath: /app/.next/cache
+    sizeLimit: 64Mi
+networkPolicy:
+  enabled: true
+  ingress: []
