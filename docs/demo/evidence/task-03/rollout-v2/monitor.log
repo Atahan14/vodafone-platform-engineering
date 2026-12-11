@@ -1,0 +1,966 @@
+Fri Dec 11 01:20:03 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-85758c68c6-4lrgp   1/1     Running   0          3m44s
+web-portal-56d6f45946-gg65b   1/1     Running   0          89s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:20:08 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-85758c68c6-4lrgp   1/1     Running   0          3m49s
+web-portal-56d6f45946-gg65b   1/1     Running   0          94s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:20:14 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-85758c68c6-4lrgp   1/1     Running   0          3m55s
+web-portal-56d6f45946-gg65b   1/1     Running   0          100s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:20:19 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-85758c68c6-4lrgp   1/1     Running   0          4m
+web-portal-56d6f45946-gg65b   1/1     Running   0          105s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:20:24 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-85758c68c6-4lrgp   1/1     Running   0          4m5s
+web-portal-56d6f45946-gg65b   1/1     Running   0          110s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:20:29 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-85758c68c6-4lrgp   1/1     Running   0          4m11s
+web-portal-56d6f45946-gg65b   1/1     Running   0          116s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:20:35 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-85758c68c6-4lrgp   1/1     Running   0          4m16s
+web-portal-56d6f45946-gg65b   1/1     Running   0          2m1s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:20:40 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-85758c68c6-4lrgp   1/1     Running   0          4m21s
+web-portal-56d6f45946-gg65b   1/1     Running   0          2m6s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:20:45 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-85758c68c6-4lrgp   1/1     Running   0          4m26s
+web-portal-56d6f45946-gg65b   1/1     Running   0          2m11s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:20:51 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   0/1     Running   0          1s
+orders-api-85758c68c6-4lrgp   1/1     Running   0          4m32s
+web-portal-56d6f45946-gg65b   1/1     Running   0          2m17s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                        AGE
+production-budget             limits.cpu: 2/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 01:20:56 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   0/1     Running   0          6s
+orders-api-85758c68c6-4lrgp   1/1     Running   0          4m37s
+web-portal-56d6f45946-gg65b   1/1     Running   0          2m22s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                        AGE
+production-budget             limits.cpu: 2/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 01:21:01 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   0/1     Running   0          11s
+orders-api-85758c68c6-4lrgp   1/1     Running   0          4m42s
+web-portal-56d6f45946-gg65b   1/1     Running   0          2m27s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                        AGE
+production-budget             limits.cpu: 2/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 01:21:06 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          17s
+orders-api-85758c68c6-4lrgp   1/1     Running   0          4m48s
+web-portal-56d6f45946-gg65b   1/1     Running   0          2m33s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   2/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                        AGE
+production-budget             limits.cpu: 2/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 01:21:12 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          22s
+orders-api-85758c68c6-4lrgp   1/1     Running   0          4m53s
+web-portal-56d6f45946-gg65b   1/1     Running   0          2m38s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   2/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                        AGE
+production-budget             limits.cpu: 2/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 01:21:17 PM UTC 2026
+NAME                          READY   STATUS        RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running       0          27s
+orders-api-85758c68c6-4lrgp   1/1     Terminating   0          4m58s
+web-portal-56d6f45946-gg65b   1/1     Running       0          2m43s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                        AGE
+production-budget             limits.cpu: 2/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 01:21:22 PM UTC 2026
+NAME                          READY   STATUS        RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running       0          32s
+orders-api-85758c68c6-4lrgp   1/1     Terminating   0          5m3s
+web-portal-56d6f45946-gg65b   1/1     Running       0          2m48s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                        AGE
+production-budget             limits.cpu: 2/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 01:21:27 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          38s
+web-portal-56d6f45946-gg65b   1/1     Running   0          2m54s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:21:33 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          43s
+web-portal-56d6f45946-gg65b   1/1     Running   0          2m59s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:21:38 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          48s
+web-portal-56d6f45946-gg65b   1/1     Running   0          3m4s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:21:43 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          53s
+web-portal-56d6f45946-gg65b   1/1     Running   0          3m9s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:21:48 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          58s
+web-portal-56d6f45946-gg65b   1/1     Running   0          3m14s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:21:54 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          64s
+web-portal-56d6f45946-gg65b   1/1     Running   0          3m20s
+web-portal-6f5dd6c845-vcgvb   0/1     Running   0          2s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 01:21:59 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          69s
+web-portal-56d6f45946-gg65b   1/1     Running   0          3m25s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          7s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   2/1     1            1           42h
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 01:22:04 PM UTC 2026
+NAME                          READY   STATUS        RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running       0          74s
+web-portal-56d6f45946-gg65b   1/1     Terminating   0          3m30s
+web-portal-6f5dd6c845-vcgvb   1/1     Running       0          12s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 01:22:09 PM UTC 2026
+NAME                          READY   STATUS        RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running       0          79s
+web-portal-56d6f45946-gg65b   1/1     Terminating   0          3m35s
+web-portal-6f5dd6c845-vcgvb   1/1     Running       0          17s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 01:22:14 PM UTC 2026
+NAME                          READY   STATUS        RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running       0          84s
+web-portal-56d6f45946-gg65b   1/1     Terminating   0          3m40s
+web-portal-6f5dd6c845-vcgvb   1/1     Running       0          22s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 01:22:20 PM UTC 2026
+NAME                          READY   STATUS        RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running       0          90s
+web-portal-56d6f45946-gg65b   1/1     Terminating   0          3m46s
+web-portal-6f5dd6c845-vcgvb   1/1     Running       0          28s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 01:22:25 PM UTC 2026
+NAME                          READY   STATUS        RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running       0          95s
+web-portal-56d6f45946-gg65b   1/1     Terminating   0          3m51s
+web-portal-6f5dd6c845-vcgvb   1/1     Running       0          33s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 01:22:30 PM UTC 2026
+NAME                          READY   STATUS        RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running       0          100s
+web-portal-56d6f45946-gg65b   0/1     Terminating   0          3m56s
+web-portal-6f5dd6c845-vcgvb   1/1     Running       0          38s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 01:22:35 PM UTC 2026
+NAME                          READY   STATUS        RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running       0          105s
+web-portal-56d6f45946-gg65b   0/1     Terminating   0          4m1s
+web-portal-6f5dd6c845-vcgvb   1/1     Running       0          43s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 01:22:40 PM UTC 2026
+NAME                          READY   STATUS        RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running       0          110s
+web-portal-56d6f45946-gg65b   0/1     Terminating   0          4m6s
+web-portal-6f5dd6c845-vcgvb   1/1     Running       0          48s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 01:22:46 PM UTC 2026
+NAME                          READY   STATUS        RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running       0          116s
+web-portal-56d6f45946-gg65b   0/1     Terminating   0          4m12s
+web-portal-6f5dd6c845-vcgvb   1/1     Running       0          54s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 01:22:51 PM UTC 2026
+NAME                          READY   STATUS        RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running       0          2m1s
+web-portal-56d6f45946-gg65b   0/1     Terminating   0          4m17s
+web-portal-6f5dd6c845-vcgvb   1/1     Running       0          59s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 01:22:56 PM UTC 2026
+NAME                          READY   STATUS        RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running       0          2m6s
+web-portal-56d6f45946-gg65b   0/1     Terminating   0          4m22s
+web-portal-6f5dd6c845-vcgvb   1/1     Running       0          64s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 01:23:01 PM UTC 2026
+NAME                          READY   STATUS        RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running       0          2m11s
+web-portal-56d6f45946-gg65b   0/1     Terminating   0          4m27s
+web-portal-6f5dd6c845-vcgvb   1/1     Running       0          69s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 01:23:06 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          2m16s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          74s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:23:12 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          2m22s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          80s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:23:17 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          2m27s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          85s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:23:22 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          2m32s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          90s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:23:27 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          2m37s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          95s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:23:32 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          2m42s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          100s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:23:37 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          2m48s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          106s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:23:43 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          2m53s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          111s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:23:48 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          2m58s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          116s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:23:53 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          3m3s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          2m1s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:23:58 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          3m8s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          2m6s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:24:03 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          3m13s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          2m11s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:24:09 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          3m19s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          2m17s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:24:14 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          3m24s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          2m22s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:24:19 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          3m29s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          2m27s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:24:24 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          3m34s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          2m32s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:24:29 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          3m39s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          2m37s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:24:35 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          3m45s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          2m43s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:24:40 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          3m50s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          2m48s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:24:45 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          3m55s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          2m53s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:24:50 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          4m
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          2m58s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:24:55 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          4m5s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          3m3s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:25:01 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          4m11s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          3m9s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:25:06 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          4m16s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          3m14s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:25:11 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          4m21s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          3m19s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:25:16 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          4m26s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          3m24s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:25:21 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          4m31s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          3m29s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:25:27 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          4m37s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          3m35s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:25:32 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          4m42s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          3m40s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:25:37 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          4m47s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          3m45s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:25:42 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          4m52s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          3m50s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:25:47 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          4m57s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          3m55s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:25:52 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          5m3s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          4m1s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:25:58 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          5m8s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          4m6s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:26:03 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          5m13s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          4m11s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:26:08 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          5m18s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          4m16s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:26:13 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          5m23s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          4m21s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:26:19 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          5m29s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          4m27s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:26:24 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          5m34s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          4m32s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:26:29 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          5m39s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          4m37s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:26:34 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          5m44s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          4m42s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:26:39 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          5m49s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          4m47s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:26:44 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          5m55s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          4m53s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:26:50 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          6m
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          4m58s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:26:55 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          6m5s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          5m3s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:27:00 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          6m10s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          5m8s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:27:05 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          6m15s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          5m13s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:27:10 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          6m21s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          5m19s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:27:16 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          6m26s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          5m24s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:27:21 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          6m31s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          5m29s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:27:26 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          6m36s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          5m34s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:27:31 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          6m41s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          5m39s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:27:36 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          6m46s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          5m44s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:27:42 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          6m52s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          5m50s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:27:47 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          6m57s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          5m55s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:27:52 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          7m2s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          6m
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:27:57 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          7m7s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          6m5s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:28:02 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          7m12s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          6m10s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:28:08 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          7m18s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          6m16s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:28:13 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          7m23s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          6m21s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:28:18 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          7m28s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          6m26s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:28:23 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          7m33s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          6m31s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:28:28 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          7m38s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          6m36s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:28:33 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          7m44s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          6m42s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:28:39 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          7m49s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          6m47s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:28:44 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          7m54s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          6m52s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:28:49 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          7m59s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          6m57s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:28:54 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          8m4s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          7m2s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:28:59 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          8m9s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          7m7s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 01:29:05 PM UTC 2026
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-5d7788d8f9-247mg   1/1     Running   0          8m15s
+web-portal-6f5dd6c845-vcgvb   1/1     Running   0          7m13s
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+orders-api   1/1     1            1           42h
+web-portal   1/1     1            1           42h
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h

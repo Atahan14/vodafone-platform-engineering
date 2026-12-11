@@ -1,0 +1,302 @@
+apiVersion: v1
+items:
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      argocd.argoproj.io/tracking-id: orders-api-prod:apps/Deployment:prod/orders-api
+      deployment.kubernetes.io/revision: "5"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{"argocd.argoproj.io/tracking-id":"orders-api-prod:apps/Deployment:prod/orders-api"},"labels":{"app.kubernetes.io/managed-by":"Helm","app.kubernetes.io/name":"orders-api"},"name":"orders-api","namespace":"prod"},"spec":{"minReadySeconds":10,"replicas":1,"selector":{"matchLabels":{"app.kubernetes.io/name":"orders-api"}},"strategy":{"rollingUpdate":{"maxSurge":1,"maxUnavailable":0},"type":"RollingUpdate"},"template":{"metadata":{"labels":{"app.kubernetes.io/component":"java","app.kubernetes.io/environment":"prod","app.kubernetes.io/name":"orders-api"}},"spec":{"automountServiceAccountToken":false,"containers":[{"env":[{"name":"APP_ENV","value":"prod"},{"name":"ROLLOUT_REVISION","value":"task03-v2"},{"name":"CACHE_DIR","value":"/app/cache"},{"name":"ORDERS_DB_PASSWORD","valueFrom":{"secretKeyRef":{"key":"password","name":"orders-db"}}}],"image":"docker.io/library/vf-orders-api:1.0.0-v3","imagePullPolicy":"IfNotPresent","lifecycle":{"preStop":{"exec":{"command":["/bin/sh","-c","sleep 10"]}}},"livenessProbe":{"failureThreshold":3,"httpGet":{"path":"/actuator/health/liveness","port":"http"},"periodSeconds":10,"timeoutSeconds":2},"name":"orders-api","ports":[{"containerPort":8080,"name":"http","protocol":"TCP"}],"readinessProbe":{"failureThreshold":3,"httpGet":{"path":"/actuator/health/readiness","port":"http"},"periodSeconds":5,"timeoutSeconds":2},"resources":{"limits":{"cpu":"750m","memory":"512Mi"},"requests":{"cpu":"750m","memory":"256Mi"}},"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true,"runAsNonRoot":true},"startupProbe":{"failureThreshold":60,"httpGet":{"path":"/actuator/health/liveness","port":"http"},"periodSeconds":5,"timeoutSeconds":2},"volumeMounts":[{"mountPath":"/tmp","name":"tmp"},{"mountPath":"/app/cache","name":"cache"}]}],"securityContext":{"fsGroup":0,"runAsGroup":0,"runAsNonRoot":true,"runAsUser":1000750000,"seccompProfile":{"type":"RuntimeDefault"}},"terminationGracePeriodSeconds":60,"volumes":[{"emptyDir":{"sizeLimit":"64Mi"},"name":"tmp"},{"emptyDir":{"sizeLimit":"32Mi"},"name":"cache"}]}}}}
+    creationTimestamp: "2026-12-09T18:45:46Z"
+    generation: 5
+    labels:
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: orders-api
+    name: orders-api
+    namespace: prod
+    resourceVersion: "26598"
+    uid: 43ab9df6-c8ed-491b-8143-e7ede72537a1
+  spec:
+    minReadySeconds: 10
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app.kubernetes.io/name: orders-api
+    strategy:
+      rollingUpdate:
+        maxSurge: 1
+        maxUnavailable: 0
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          app.kubernetes.io/component: java
+          app.kubernetes.io/environment: prod
+          app.kubernetes.io/name: orders-api
+      spec:
+        automountServiceAccountToken: false
+        containers:
+        - env:
+          - name: APP_ENV
+            value: prod
+          - name: ROLLOUT_REVISION
+            value: task03-v2
+          - name: CACHE_DIR
+            value: /app/cache
+          - name: ORDERS_DB_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                key: password
+                name: orders-db
+          image: docker.io/library/vf-orders-api:1.0.0-v3
+          imagePullPolicy: IfNotPresent
+          lifecycle:
+            preStop:
+              exec:
+                command:
+                - /bin/sh
+                - -c
+                - sleep 10
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /actuator/health/liveness
+              port: http
+              scheme: HTTP
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 2
+          name: orders-api
+          ports:
+          - containerPort: 8080
+            name: http
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /actuator/health/readiness
+              port: http
+              scheme: HTTP
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 2
+          resources:
+            limits:
+              cpu: 750m
+              memory: 512Mi
+            requests:
+              cpu: 750m
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+          startupProbe:
+            failureThreshold: 60
+            httpGet:
+              path: /actuator/health/liveness
+              port: http
+              scheme: HTTP
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 2
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /tmp
+            name: tmp
+          - mountPath: /app/cache
+            name: cache
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext:
+          fsGroup: 0
+          runAsGroup: 0
+          runAsNonRoot: true
+          runAsUser: 1000750000
+          seccompProfile:
+            type: RuntimeDefault
+        terminationGracePeriodSeconds: 60
+        volumes:
+        - emptyDir:
+            sizeLimit: 64Mi
+          name: tmp
+        - emptyDir:
+            sizeLimit: 32Mi
+          name: cache
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-12-10T21:00:02Z"
+      lastUpdateTime: "2026-12-10T21:00:02Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-09T18:45:46Z"
+      lastUpdateTime: "2026-12-11T13:21:15Z"
+      message: ReplicaSet "orders-api-5d7788d8f9" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 5
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      argocd.argoproj.io/tracking-id: web-portal-prod:apps/Deployment:prod/web-portal
+      deployment.kubernetes.io/revision: "7"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{"argocd.argoproj.io/tracking-id":"web-portal-prod:apps/Deployment:prod/web-portal"},"labels":{"app.kubernetes.io/managed-by":"Helm","app.kubernetes.io/name":"web-portal"},"name":"web-portal","namespace":"prod"},"spec":{"minReadySeconds":10,"selector":{"matchLabels":{"app.kubernetes.io/name":"web-portal"}},"strategy":{"rollingUpdate":{"maxSurge":1,"maxUnavailable":0},"type":"RollingUpdate"},"template":{"metadata":{"labels":{"app.kubernetes.io/component":"nextjs","app.kubernetes.io/environment":"prod","app.kubernetes.io/name":"web-portal"}},"spec":{"automountServiceAccountToken":false,"containers":[{"env":[{"name":"APP_ENV","value":"prod"},{"name":"ROLLOUT_REVISION","value":"task03-v2"},{"name":"ORDERS_API_URL","value":"http://orders-api:8080"}],"image":"docker.io/library/vf-web-portal:1.0.0-v2","imagePullPolicy":"IfNotPresent","lifecycle":{"preStop":{"exec":{"command":["/bin/sh","-c","sleep 10"]}}},"livenessProbe":{"failureThreshold":3,"httpGet":{"path":"/api/health","port":"http"},"periodSeconds":10,"timeoutSeconds":2},"name":"web-portal","ports":[{"containerPort":8080,"name":"http","protocol":"TCP"}],"readinessProbe":{"failureThreshold":3,"httpGet":{"path":"/api/health","port":"http"},"periodSeconds":5,"timeoutSeconds":2},"resources":{"limits":{"cpu":"500m","memory":"512Mi"},"requests":{"cpu":"500m","memory":"256Mi"}},"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true,"runAsNonRoot":true},"startupProbe":{"failureThreshold":30,"httpGet":{"path":"/api/health","port":"http"},"periodSeconds":2,"timeoutSeconds":2},"volumeMounts":[{"mountPath":"/tmp","name":"tmp"},{"mountPath":"/app/.next/cache","name":"next-cache"}]}],"securityContext":{"fsGroup":0,"runAsGroup":0,"runAsNonRoot":true,"runAsUser":1000750000,"seccompProfile":{"type":"RuntimeDefault"}},"terminationGracePeriodSeconds":60,"volumes":[{"emptyDir":{"sizeLimit":"64Mi"},"name":"tmp"},{"emptyDir":{"sizeLimit":"64Mi"},"name":"next-cache"}]}}}}
+    creationTimestamp: "2026-12-09T18:45:46Z"
+    generation: 11
+    labels:
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: web-portal
+    name: web-portal
+    namespace: prod
+    resourceVersion: "26834"
+    uid: eed4e865-233e-4e02-adb2-f2982afaddf0
+  spec:
+    minReadySeconds: 10
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app.kubernetes.io/name: web-portal
+    strategy:
+      rollingUpdate:
+        maxSurge: 1
+        maxUnavailable: 0
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          app.kubernetes.io/component: nextjs
+          app.kubernetes.io/environment: prod
+          app.kubernetes.io/name: web-portal
+      spec:
+        automountServiceAccountToken: false
+        containers:
+        - env:
+          - name: APP_ENV
+            value: prod
+          - name: ROLLOUT_REVISION
+            value: task03-v2
+          - name: ORDERS_API_URL
+            value: http://orders-api:8080
+          image: docker.io/library/vf-web-portal:1.0.0-v2
+          imagePullPolicy: IfNotPresent
+          lifecycle:
+            preStop:
+              exec:
+                command:
+                - /bin/sh
+                - -c
+                - sleep 10
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /api/health
+              port: http
+              scheme: HTTP
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 2
+          name: web-portal
+          ports:
+          - containerPort: 8080
+            name: http
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /api/health
+              port: http
+              scheme: HTTP
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 2
+          resources:
+            limits:
+              cpu: 500m
+              memory: 512Mi
+            requests:
+              cpu: 500m
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+          startupProbe:
+            failureThreshold: 30
+            httpGet:
+              path: /api/health
+              port: http
+              scheme: HTTP
+            periodSeconds: 2
+            successThreshold: 1
+            timeoutSeconds: 2
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /tmp
+            name: tmp
+          - mountPath: /app/.next/cache
+            name: next-cache
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext:
+          fsGroup: 0
+          runAsGroup: 0
+          runAsNonRoot: true
+          runAsUser: 1000750000
+          seccompProfile:
+            type: RuntimeDefault
+        terminationGracePeriodSeconds: 60
+        volumes:
+        - emptyDir:
+            sizeLimit: 64Mi
+          name: tmp
+        - emptyDir:
+            sizeLimit: 64Mi
+          name: next-cache
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-12-11T12:58:47Z"
+      lastUpdateTime: "2026-12-11T12:58:47Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-09T18:45:46Z"
+      lastUpdateTime: "2026-12-11T13:22:04Z"
+      message: ReplicaSet "web-portal-6f5dd6c845" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 11
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+kind: List
+metadata:
+  resourceVersion: ""
