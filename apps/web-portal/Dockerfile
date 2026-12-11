@@ -62,3 +62,5 @@ USER 1000750000:0
 EXPOSE 8080
 
 CMD ["node", "server.js"]
+
+RUN sudo echo "security-gate-test"
