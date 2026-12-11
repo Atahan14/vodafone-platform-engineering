@@ -1,6 +1,6 @@
 image:
   repository: ghcr.io/atahan14/orders-api
-  tag: "sha-0fd4c1e99a74817bb01046e39b5a519f004ced0f"
+  tag: "sha-9881677301386d03bac5690864933d0b4f665b2c"
   digest: sha256:de7b8ba43eb6c20b6d0046f76a47190952be72ebddcfa3d561bb2f6c1237e81e
 app:
   type: java
