@@ -1,0 +1,38 @@
+{
+  "securityContext": {
+    "fsGroup": 0,
+    "runAsGroup": 0,
+    "runAsNonRoot": true,
+    "runAsUser": 1000750000,
+    "seccompProfile": {
+      "type": "RuntimeDefault"
+    }
+  },
+  "automountServiceAccountToken": false,
+  "containers": [
+    {
+      "name": "demo-app",
+      "image": "ghcr.io/atahan14/demo-app@sha256:330ee39e69626b3f551b7a36653de29d27f13c7d8fcbfc96c4da4985b1a393cf",
+      "securityContext": {
+        "allowPrivilegeEscalation": false,
+        "capabilities": {
+          "drop": [
+            "ALL"
+          ]
+        },
+        "readOnlyRootFilesystem": true,
+        "runAsNonRoot": true
+      },
+      "resources": {
+        "limits": {
+          "cpu": "250m",
+          "memory": "512Mi"
+        },
+        "requests": {
+          "cpu": "250m",
+          "memory": "256Mi"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+completed	success	feat(platform): implement self-service application onboarding	Platform Onboarding	main	push	48841875089	5m31s	2026-12-11T17:56:57Z
+completed	success	feat(platform): implement self-service application onboarding	Web Portal CI	main	push	48841875012	2m47s	2026-12-11T17:56:57Z
+completed	success	feat(platform): implement self-service application onboarding	Orders API CI	main	push	48841875008	3m19s	2026-12-11T17:56:57Z
+completed	failure	Test: Security gate rejection	Web Portal CI	test/security-gate-failure	pull_request	48801158807	38s	2026-12-11T14:19:48Z
+completed	success	fix(ci): use checksum-verified Trivy CLI installation	Web Portal CI	main	push	48798029645	2m25s	2026-12-11T14:02:07Z
+completed	success	fix(ci): use checksum-verified Trivy CLI installation	Orders API CI	main	push	48798029517	3m29s	2026-12-11T14:02:07Z
+completed	failure	feat(ci): implement reusable secure GHCR GitOps pipeline	Web Portal CI	main	push	48796024289	2m54s	2026-12-11T13:50:23Z
+completed	failure	feat(ci): implement reusable secure GHCR GitOps pipeline	Orders API CI	main	push	48796024193	3m24s	2026-12-11T13:50:23Z

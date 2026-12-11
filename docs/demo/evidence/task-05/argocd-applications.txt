@@ -1,0 +1,7 @@
+NAME                SYNC STATUS   HEALTH STATUS
+demo-app-dev        Synced        Healthy
+orders-api-dev      Synced        Healthy
+orders-api-prod     Synced        Healthy
+platform-security   Synced        Healthy
+web-portal-dev      Synced        Healthy
+web-portal-prod     Synced        Healthy
