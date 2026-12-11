@@ -1,6 +1,6 @@
 image:
   repository: ghcr.io/atahan14/web-portal
-  tag: "sha-9881677301386d03bac5690864933d0b4f665b2c"
+  tag: "sha-cb2c1bf32368586c13b6d123d6c7546d184e6952"
   digest: sha256:2026784809172d4289f03d52ab032e87014228a8b945639c0cad2cab4b54afc0
 app:
   type: nextjs
