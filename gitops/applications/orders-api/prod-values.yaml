@@ -1,22 +1,19 @@
 image:
-  repository: docker.io/library/vf-orders-api
-  tag: "1.0.0-v3"
-
+  repository: ghcr.io/atahan14/orders-api
+  tag: "sha-3090d37a5bb35b694e970aeff9c01071f7140e1b"
+  digest: sha256:de7b8ba43eb6c20b6d0046f76a47190952be72ebddcfa3d561bb2f6c1237e81e
 app:
   type: java
   environment: prod
-
 env:
   - name: ROLLOUT_REVISION
     value: "task03-v2"
   - name: CACHE_DIR
     value: /app/cache
-
 secretEnv:
   - name: ORDERS_DB_PASSWORD
     secretName: orders-db
     secretKey: password
-
 writablePaths:
   - name: tmp
     mountPath: /tmp
@@ -24,7 +21,6 @@ writablePaths:
   - name: cache
     mountPath: /app/cache
     sizeLimit: 32Mi
-
 networkPolicy:
   enabled: true
   ingress:
@@ -35,7 +31,6 @@ networkPolicy:
       ports:
         - protocol: TCP
           port: 8080
-
 resources:
   requests:
     cpu: 750m
@@ -43,10 +38,11 @@ resources:
   limits:
     cpu: 750m
     memory: 512Mi
-
 minReadySeconds: 10
 terminationGracePeriodSeconds: 60
 lifecycle:
   preStop:
     exec:
       command: ["/bin/sh", "-c", "sleep 10"]
+imagePullSecrets:
+  - name: ghcr-pull
