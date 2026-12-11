@@ -1,0 +1,6 @@
+Name:          production-budget
+Namespace:     prod
+Resource       Used   Hard
+--------       ----   ----
+limits.cpu     1250m  2
+limits.memory  1Gi    4Gi
