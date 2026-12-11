@@ -28,5 +28,3 @@ jobs:
       app: web-portal
       runtime: node
       context: apps/web-portal
-
-# Negative performance gate validation
