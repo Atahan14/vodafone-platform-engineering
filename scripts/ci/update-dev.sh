@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
+test "${GITHUB_ACTIONS:-false}" = "true"
 
 APP="$1"
 REPO="$2"
 TAG="$3"
 DIGEST="$4"
+[[ "$APP" =~ ^[a-z][a-z0-9]*(-[a-z0-9]+)*$ ]]
+[[ "$DIGEST" =~ ^sha256:[a-f0-9]{64}$ ]]
 FILE="gitops/applications/$APP/dev-values.yaml"
 
 git config user.name "github-actions[bot]"
@@ -14,9 +17,14 @@ for ATTEMPT in 1 2 3 4 5; do
     git fetch origin main
     git checkout -B main origin/main
 
-    if ! git diff --quiet "$GITHUB_SHA" origin/main -- "apps/$APP" .github/workflows scripts/ci charts/platform-app; then
+    if ! git diff --quiet "$GITHUB_SHA" origin/main -- "apps/$APP" .github/workflows scripts/ci charts/platform-app platform scripts/platform; then
         echo "Source or build configuration changed; skipping stale deployment"
         exit 0
+    fi
+
+    if [[ ! -f "$FILE" ]]; then
+        python3 scripts/platform/platformctl.py generate \
+          "apps/$APP/platform.yaml" --digest "$DIGEST"
     fi
 
     export REPO TAG DIGEST
@@ -26,7 +34,7 @@ for ATTEMPT in 1 2 3 4 5; do
       .image.digest = strenv(DIGEST)
     ' "$FILE"
 
-    git add "$FILE"
+    git add "gitops/applications/$APP/"
     git diff --cached --quiet && exit 0
 
     git commit -m "deploy(dev): update $APP to $TAG"
@@ -35,6 +43,8 @@ for ATTEMPT in 1 2 3 4 5; do
         exit 0
     fi
 
+    git reset --hard origin/main
+    git clean -fd -- "gitops/applications/$APP/"
     sleep 5
 done
 

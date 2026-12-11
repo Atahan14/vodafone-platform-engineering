@@ -1,0 +1,50 @@
+name: Platform Onboarding
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/**'
+      - 'platform/**'
+      - 'scripts/platform/**'
+      - '.github/workflows/platform-onboarding.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.discover.outputs.matrix }}
+      count: ${{ steps.discover.outputs.count }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Discover applications
+        id: discover
+        run: |
+          python3 -m venv /tmp/platform-venv
+          source /tmp/platform-venv/bin/activate
+          python -m pip install -r platform/requirements.txt
+          MATRIX=$(python3 scripts/platform/discover.py)
+          echo "matrix=$MATRIX" >> "$GITHUB_OUTPUT"
+          echo "count=$(jq '.include | length' <<< "$MATRIX")" >> "$GITHUB_OUTPUT"
+
+  onboard:
+    needs: discover
+    if: needs.discover.outputs.count != '0'
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.discover.outputs.matrix) }}
+    permissions:
+      contents: write
+      packages: write
+    uses: ./.github/workflows/reusable-ci.yml
+    with:
+      app: ${{ matrix.app }}
+      runtime: ${{ matrix.runtime }}
+      context: ${{ matrix.context }}

@@ -115,10 +115,23 @@ jobs:
             | tar -xz -C /tmp kubeconform
           sudo install /tmp/kubeconform /usr/local/bin/
 
+      - name: Prepare platform values
+        env:
+          APP: ${{ inputs.app }}
+        run: |
+          python3 -m venv /tmp/platform-venv
+          source /tmp/platform-venv/bin/activate
+          python -m pip install -r platform/requirements.txt
+          bash scripts/ci/prepare-values.sh "$APP"
+
       - name: Validate Helm manifests
         run: |
           set -euo pipefail
           for ENV in dev prod; do
+            if [[ "$ENV" == "prod" && ! -f "gitops/applications/${{ inputs.app }}/prod-values.yaml" ]]; then
+              echo "DEV-only application"
+              continue
+            fi
             helm template "${{ inputs.app }}" charts/platform-app \
               -n "$ENV" \
               -f "gitops/applications/${{ inputs.app }}/$ENV-values.yaml" \
@@ -198,5 +211,8 @@ jobs:
           DIGEST: ${{ needs.publish.outputs.digest }}
         run: |
           command -v yq
+          python3 -m venv /tmp/platform-venv
+          source /tmp/platform-venv/bin/activate
+          python -m pip install -r platform/requirements.txt
           bash scripts/ci/update-dev.sh \
             "$APP" "$REPO" "$TAG" "$DIGEST"

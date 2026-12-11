@@ -1,0 +1,27 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.3.5, pluggy-1.7.0 -- /home/devops/.venvs/platformctl/bin/python
+cachedir: .pytest_cache
+rootdir: /home/devops/vodafone-case/aday-paketi
+collecting ... collected 19 items
+
+platform/tests/test_platformctl.py::test_valid_descriptor PASSED         [  5%]
+platform/tests/test_platformctl.py::test_small_profile PASSED            [ 10%]
+platform/tests/test_platformctl.py::test_resource_profiles[small-250m] PASSED [ 15%]
+platform/tests/test_platformctl.py::test_resource_profiles[medium-500m] PASSED [ 21%]
+platform/tests/test_platformctl.py::test_resource_profiles[large-750m] PASSED [ 26%]
+platform/tests/test_platformctl.py::test_nextjs_runtime PASSED           [ 31%]
+platform/tests/test_platformctl.py::test_java_runtime PASSED             [ 36%]
+platform/tests/test_platformctl.py::test_invalid_spec[size-unlimited] PASSED [ 42%]
+platform/tests/test_platformctl.py::test_invalid_spec[type-unknown] PASSED [ 47%]
+platform/tests/test_platformctl.py::test_invalid_spec[port-9999] PASSED  [ 52%]
+platform/tests/test_platformctl.py::test_invalid_spec[productionEnabled-yes] PASSED [ 57%]
+platform/tests/test_platformctl.py::test_invalid_name PASSED             [ 63%]
+platform/tests/test_platformctl.py::test_production_rejected PASSED      [ 68%]
+platform/tests/test_platformctl.py::test_existing_app_rejected PASSED    [ 73%]
+platform/tests/test_platformctl.py::test_invalid_digest[None] PASSED     [ 78%]
+platform/tests/test_platformctl.py::test_invalid_digest[] PASSED         [ 84%]
+platform/tests/test_platformctl.py::test_invalid_digest[latest] PASSED   [ 89%]
+platform/tests/test_platformctl.py::test_invalid_digest[sha256:invalid] PASSED [ 94%]
+platform/tests/test_platformctl.py::test_generate_success PASSED         [100%]
+
+============================== 19 passed in 0.23s ==============================

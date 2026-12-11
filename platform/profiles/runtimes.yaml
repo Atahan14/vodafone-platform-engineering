@@ -1,0 +1,39 @@
+java:
+  ciRuntime: java
+  containerPort: 8080
+  probes:
+    startup:
+      path: /actuator/health/liveness
+      periodSeconds: 5
+      failureThreshold: 60
+    readiness:
+      path: /actuator/health/readiness
+    liveness:
+      path: /actuator/health/liveness
+  writablePaths:
+    - name: tmp
+      mountPath: /tmp
+      sizeLimit: 64Mi
+    - name: cache
+      mountPath: /app/cache
+      sizeLimit: 32Mi
+
+nextjs:
+  ciRuntime: node
+  containerPort: 8080
+  probes:
+    startup:
+      path: /api/health
+      periodSeconds: 2
+      failureThreshold: 30
+    readiness:
+      path: /api/health
+    liveness:
+      path: /api/health
+  writablePaths:
+    - name: tmp
+      mountPath: /tmp
+      sizeLimit: 64Mi
+    - name: next-cache
+      mountPath: /app/.next/cache
+      sizeLimit: 64Mi
