@@ -10,6 +10,8 @@ env:
     value: "task03-v2"
   - name: CACHE_DIR
     value: /app/cache
+  - name: MANAGEMENT_METRICS_DISTRIBUTION_PERCENTILESHISTOGRAM_HTTP_SERVER_REQUESTS
+    value: "true"
 secretEnv:
   - name: ORDERS_DB_PASSWORD
     secretName: orders-db
