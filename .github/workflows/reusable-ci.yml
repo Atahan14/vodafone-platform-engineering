@@ -105,6 +105,12 @@ jobs:
           trivy --version
           trivy image --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --timeout 10m "$IMAGE"
 
+      - name: Performance smoke gate
+        env:
+          APP: ${{ inputs.app }}
+          IMAGE: ${{ steps.image.outputs.repository }}:${{ steps.image.outputs.tag }}
+        run: bash scripts/ci/performance-gate.sh "$APP" "$IMAGE"
+
       - name: Setup Helm
         uses: azure/setup-helm@1a275c3b69536ee54be43f2070a358922e12c8d4 # v4
 
