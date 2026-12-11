@@ -607,3 +607,25 @@ Failed experiments and rejected hypotheses remain
 in the repository. AI suggestions were evaluated
 against actual measurements rather than assumed
 to be correct.
+
+## Task 04 - CI/CD and DevSecOps
+
+AI assisted with reusable workflow design, security gates,
+registry publishing, GitOps promotion and evidence collection.
+
+Observed mistakes and corrections:
+
+- An incorrect Trivy Action version reference was proposed.
+  The reference was corrected before workflow execution.
+- The initial Trivy Action installer failed in both pipelines.
+  It was replaced with a checksum-verified Trivy CLI installer.
+- The action pinning script produced duplicate comments.
+  The generated workflow comments were normalized.
+- The failed-run CLI log command returned empty output.
+  GitHub API log archives provided the actual failure evidence.
+- ArgoCD Healthy status initially referred to an older revision.
+  Actual running image digests were checked before accepting success.
+
+The candidate executed and verified the commands.
+The failed security test was intentionally isolated in a PR.
+No failed test changes were merged into main.

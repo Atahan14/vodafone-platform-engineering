@@ -1,0 +1,8 @@
+========== dev ==========
+POD                           IMAGE                                                                                                 IMAGE-ID
+orders-api-5667b4895f-g7wnc   ghcr.io/atahan14/orders-api@sha256:de7b8ba43eb6c20b6d0046f76a47190952be72ebddcfa3d561bb2f6c1237e81e   ghcr.io/atahan14/orders-api@sha256:de7b8ba43eb6c20b6d0046f76a47190952be72ebddcfa3d561bb2f6c1237e81e
+web-portal-668bb6769f-f9hnk   ghcr.io/atahan14/web-portal@sha256:2026784809172d4289f03d52ab032e87014228a8b945639c0cad2cab4b54afc0   ghcr.io/atahan14/web-portal@sha256:2026784809172d4289f03d52ab032e87014228a8b945639c0cad2cab4b54afc0
+========== prod ==========
+POD                           IMAGE                                                                                                 IMAGE-ID
+orders-api-6bf956765c-gd76j   ghcr.io/atahan14/orders-api@sha256:de7b8ba43eb6c20b6d0046f76a47190952be72ebddcfa3d561bb2f6c1237e81e   ghcr.io/atahan14/orders-api@sha256:de7b8ba43eb6c20b6d0046f76a47190952be72ebddcfa3d561bb2f6c1237e81e
+web-portal-64dc6b7459-j6hdq   ghcr.io/atahan14/web-portal@sha256:2026784809172d4289f03d52ab032e87014228a8b945639c0cad2cab4b54afc0   ghcr.io/atahan14/web-portal@sha256:2026784809172d4289f03d52ab032e87014228a8b945639c0cad2cab4b54afc0

@@ -1,0 +1,4 @@
+POD                           READY   IMAGE
+orders-api-6bf956765c-gd76j   true    ghcr.io/atahan14/orders-api@sha256:de7b8ba43eb6c20b6d0046f76a47190952be72ebddcfa3d561bb2f6c1237e81e
+web-portal-64dc6b7459-j6hdq   true    ghcr.io/atahan14/web-portal@sha256:2026784809172d4289f03d52ab032e87014228a8b945639c0cad2cab4b54afc0
+web-portal-6f5dd6c845-4xnkb   true    docker.io/library/vf-web-portal:1.0.0-v2

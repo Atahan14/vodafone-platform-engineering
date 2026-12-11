@@ -1,0 +1,197 @@
+﻿2026-12-11T13:53:06.0987462Z ##[group]Run aquasecurity/trivy-action@b6643a29fecd7f34b3597bc6acb0a98b03d33ff8
+2026-12-11T13:53:06.0988006Z with:
+2026-12-11T13:53:06.0988304Z   image-ref: ghcr.io/atahan14/web-portal:sha-e2e71a033ff1355510c787bfb6cf2208a752bfbe
+2026-12-11T13:53:06.0988636Z   format: table
+2026-12-11T13:53:06.0988817Z   severity: HIGH,CRITICAL
+2026-12-11T13:53:06.0989013Z   scanners: vuln
+2026-12-11T13:53:06.0989186Z   ignore-unfixed: false
+2026-12-11T13:53:06.0989364Z   exit-code: 1
+2026-12-11T13:53:06.0989529Z   scan-type: image
+2026-12-11T13:53:06.0989700Z   scan-ref: .
+2026-12-11T13:53:06.0989864Z   vuln-type: os,library
+2026-12-11T13:53:06.0990227Z   cache-dir: /home/runner/work/vodafone-platform-engineering/vodafone-platform-engineering/.cache/trivy
+2026-12-11T13:53:06.0990620Z   list-all-pkgs: false
+2026-12-11T13:53:06.0990800Z   version: v0.65.0
+2026-12-11T13:53:06.0990966Z   cache: true
+2026-12-11T13:53:06.0991135Z   skip-setup-trivy: false
+2026-12-11T13:53:06.0993634Z   token-setup-trivy: ***
+2026-12-11T13:53:06.0993892Z env:
+2026-12-11T13:53:06.0994291Z   HADOLINT_RESULTS: apps/web-portal/Dockerfile:29 DL3059 info: Multiple consecutive `RUN` instructions. Consider consolidation.
+2026-12-11T13:53:06.0994730Z ##[endgroup]
+2026-12-11T13:53:06.1053868Z ##[start-action display=Install Trivy;id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy]
+2026-12-11T13:53:06.1123103Z ##[group]Run aquasecurity/setup-trivy@e6c2c5e321ed9123bda567646e2f96565e34abe1
+2026-12-11T13:53:06.1123453Z with:
+2026-12-11T13:53:06.1123618Z   version: v0.65.0
+2026-12-11T13:53:06.1123788Z   cache: true
+2026-12-11T13:53:06.1126010Z   token: ***
+2026-12-11T13:53:06.1126200Z   path: $HOME/.local/bin
+2026-12-11T13:53:06.1126421Z   github-server-url: https://github.com
+2026-12-11T13:53:06.1126643Z env:
+2026-12-11T13:53:06.1127034Z   HADOLINT_RESULTS: apps/web-portal/Dockerfile:29 DL3059 info: Multiple consecutive `RUN` instructions. Consider consolidation.
+2026-12-11T13:53:06.1127476Z ##[endgroup]
+2026-12-11T13:53:06.1132571Z ##[start-action display=Binary dir;id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.binary-dir]
+2026-12-11T13:53:06.1148092Z ##[group]Run echo "dir=$HOME/.local/bin/trivy-bin" >> $GITHUB_OUTPUT
+2026-12-11T13:53:06.1148477Z [36;1mecho "dir=$HOME/.local/bin/trivy-bin" >> $GITHUB_OUTPUT[0m
+2026-12-11T13:53:06.1180681Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T13:53:06.1180977Z env:
+2026-12-11T13:53:06.1181521Z   HADOLINT_RESULTS: apps/web-portal/Dockerfile:29 DL3059 info: Multiple consecutive `RUN` instructions. Consider consolidation.
+2026-12-11T13:53:06.1181977Z ##[endgroup]
+2026-12-11T13:53:06.3434842Z ##[end-action id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.binary-dir;outcome=success;conclusion=success;duration_ms=230]
+2026-12-11T13:53:06.3438458Z ##[start-action display=Check the version for caching;id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.__run]
+2026-12-11T13:53:06.3446528Z ##[end-action id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.__run;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-11T13:53:06.3449236Z ##[start-action display=Restore Trivy binary from cache;id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.cache]
+2026-12-11T13:53:06.3507201Z ##[group]Run actions/cache@0400d5f644dc74513175e3cd8d07132dd4860809
+2026-12-11T13:53:06.3507504Z with:
+2026-12-11T13:53:06.3507690Z   path: /home/runner/.local/bin/trivy-bin
+2026-12-11T13:53:06.3507925Z   key: trivy-binary-v0.65.0-Linux-X64
+2026-12-11T13:53:06.3508157Z   enableCrossOsArchive: false
+2026-12-11T13:53:06.3508363Z   fail-on-cache-miss: false
+2026-12-11T13:53:06.3508556Z   lookup-only: false
+2026-12-11T13:53:06.3508735Z   save-always: false
+2026-12-11T13:53:06.3508902Z env:
+2026-12-11T13:53:06.3509285Z   HADOLINT_RESULTS: apps/web-portal/Dockerfile:29 DL3059 info: Multiple consecutive `RUN` instructions. Consider consolidation.
+2026-12-11T13:53:06.3509722Z ##[endgroup]
+2026-12-11T13:53:06.4679066Z (node:3547) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T13:53:06.4680860Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T13:53:06.5316287Z Cache not found for input keys: trivy-binary-v0.65.0-Linux-X64
+2026-12-11T13:53:06.5389691Z ##[end-action id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.cache;outcome=success;conclusion=success;duration_ms=193]
+2026-12-11T13:53:06.5392540Z ##[start-action display=Checkout install script;id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.__actions_checkout]
+2026-12-11T13:53:06.5479066Z ##[group]Run actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+2026-12-11T13:53:06.5479397Z with:
+2026-12-11T13:53:06.5479582Z   repository: aquasecurity/trivy
+2026-12-11T13:53:06.5479795Z   sparse-checkout: contrib
+
+2026-12-11T13:53:06.5479990Z   path: trivy
+2026-12-11T13:53:06.5480155Z   fetch-depth: 1
+2026-12-11T13:53:06.5480363Z   github-server-url: https://github.com
+2026-12-11T13:53:06.5482898Z   token: ***
+2026-12-11T13:53:06.5483103Z   ssh-strict: true
+2026-12-11T13:53:06.5483281Z   ssh-user: git
+2026-12-11T13:53:06.5483481Z   persist-credentials: true
+2026-12-11T13:53:06.5483679Z   clean: true
+2026-12-11T13:53:06.5483866Z   sparse-checkout-cone-mode: true
+2026-12-11T13:53:06.5484087Z   fetch-tags: false
+2026-12-11T13:53:06.5484262Z   show-progress: true
+2026-12-11T13:53:06.5484446Z   lfs: false
+2026-12-11T13:53:06.5484615Z   submodules: false
+2026-12-11T13:53:06.5484813Z   set-safe-directory: true
+2026-12-11T13:53:06.5485019Z env:
+2026-12-11T13:53:06.5485425Z   HADOLINT_RESULTS: apps/web-portal/Dockerfile:29 DL3059 info: Multiple consecutive `RUN` instructions. Consider consolidation.
+2026-12-11T13:53:06.5485856Z ##[endgroup]
+2026-12-11T13:53:06.6345431Z Syncing repository: aquasecurity/trivy
+2026-12-11T13:53:06.6378495Z ##[group]Getting Git version info
+2026-12-11T13:53:06.6382524Z Working directory is '/home/runner/work/vodafone-platform-engineering/vodafone-platform-engineering/trivy'
+2026-12-11T13:53:06.6472718Z [command]/usr/bin/git version
+2026-12-11T13:53:06.6543298Z git version 2.56.1
+2026-12-11T13:53:06.6591905Z ##[endgroup]
+2026-12-11T13:53:06.6594302Z Temporarily overriding HOME='/home/runner/work/_temp/6cd0ef3f-930b-45e7-ba5f-08fc8532cf89' before making global git config changes
+2026-12-11T13:53:06.6595389Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T13:53:06.6596596Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/vodafone-platform-engineering/vodafone-platform-engineering/trivy
+2026-12-11T13:53:06.6693087Z ##[group]Initializing the repository
+2026-12-11T13:53:06.6712952Z [command]/usr/bin/git init /home/runner/work/vodafone-platform-engineering/vodafone-platform-engineering/trivy
+2026-12-11T13:53:06.6753368Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-11T13:53:06.6767765Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-11T13:53:06.6792902Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-11T13:53:06.6793850Z hint: call:
+2026-12-11T13:53:06.6812643Z hint:
+2026-12-11T13:53:06.6828925Z hint: 	git config --global init.defaultBranch <name>
+2026-12-11T13:53:06.6832402Z hint:
+2026-12-11T13:53:06.6836389Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-11T13:53:06.6837312Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-11T13:53:06.6837931Z hint:
+2026-12-11T13:53:06.6838330Z hint: 	git branch -m <name>
+2026-12-11T13:53:06.6838757Z hint:
+2026-12-11T13:53:06.6839399Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-11T13:53:06.6840593Z Initialized empty Git repository in /home/runner/work/vodafone-platform-engineering/vodafone-platform-engineering/trivy/.git/
+2026-12-11T13:53:06.6842819Z [command]/usr/bin/git remote add origin https://github.com/aquasecurity/trivy
+2026-12-11T13:53:06.7273405Z ##[endgroup]
+2026-12-11T13:53:06.7292749Z ##[group]Disabling automatic garbage collection
+2026-12-11T13:53:06.7305634Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-11T13:53:06.7307022Z ##[endgroup]
+2026-12-11T13:53:06.7307554Z ##[group]Setting up auth
+2026-12-11T13:53:06.7308290Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T13:53:06.7381706Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T13:53:06.7782995Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T13:53:06.7843973Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T13:53:06.8246008Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-11T13:53:06.8302106Z ##[endgroup]
+2026-12-11T13:53:06.8302941Z ##[group]Determining the default branch
+2026-12-11T13:53:06.8305508Z Retrieving the default branch name
+2026-12-11T13:53:07.2759736Z Default branch 'main'
+2026-12-11T13:53:07.2761780Z ##[endgroup]
+2026-12-11T13:53:07.2762526Z ##[group]Fetching the repository
+2026-12-11T13:53:07.2767367Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +refs/heads/main:refs/remotes/origin/main
+2026-12-11T13:53:07.6503098Z From https://github.com/aquasecurity/trivy
+2026-12-11T13:53:07.6503760Z  * [new branch]      main       -> origin/main
+2026-12-11T13:53:07.6508769Z ##[endgroup]
+2026-12-11T13:53:07.6509358Z ##[group]Determining the checkout info
+2026-12-11T13:53:07.6511264Z ##[endgroup]
+2026-12-11T13:53:07.6512144Z ##[group]Setting up sparse checkout
+2026-12-11T13:53:07.6517616Z [command]/usr/bin/git sparse-checkout set contrib
+2026-12-11T13:53:07.6565983Z ##[endgroup]
+2026-12-11T13:53:07.6566745Z ##[group]Checking out the ref
+2026-12-11T13:53:07.6569291Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-11T13:53:07.8752199Z Switched to a new branch 'main'
+2026-12-11T13:53:07.8759260Z branch 'main' set up to track 'origin/main'.
+2026-12-11T13:53:07.8770851Z ##[endgroup]
+2026-12-11T13:53:07.8807502Z [command]/usr/bin/git log -1 --format=%H
+2026-12-11T13:53:07.8825867Z 02c2308a21eeabe54f913486e3977db9e3969d67
+2026-12-11T13:53:07.8947183Z ##[end-action id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.__actions_checkout;outcome=success;conclusion=success;duration_ms=1355]
+2026-12-11T13:53:07.8950980Z ##[start-action display=Install Trivy;id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.__run_2]
+2026-12-11T13:53:07.8975998Z ##[group]Run echo "installing Trivy binary"
+2026-12-11T13:53:07.8976414Z [36;1mecho "installing Trivy binary"[0m
+2026-12-11T13:53:07.8976934Z [36;1mbash ./trivy/contrib/install.sh -b /home/runner/.local/bin/trivy-bin v0.65.0[0m
+2026-12-11T13:53:07.8977633Z [36;1mcp -r ./trivy/contrib /home/runner/.local/bin/trivy-bin/contrib[0m
+2026-12-11T13:53:07.8978114Z [36;1mrm -rf ./trivy[0m
+2026-12-11T13:53:07.9015363Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T13:53:07.9015664Z env:
+2026-12-11T13:53:07.9016072Z   HADOLINT_RESULTS: apps/web-portal/Dockerfile:29 DL3059 info: Multiple consecutive `RUN` instructions. Consider consolidation.
+2026-12-11T13:53:07.9016518Z ##[endgroup]
+2026-12-11T13:53:07.9082346Z installing Trivy binary
+2026-12-11T13:53:07.9283305Z aquasecurity/trivy info checking GitHub for tag 'v0.65.0'
+2026-12-11T13:53:08.1184300Z aquasecurity/trivy info found version: 0.65.0 for v0.65.0/Linux/64bit
+2026-12-11T13:53:08.2972762Z ##[error]Process completed with exit code 1.
+2026-12-11T13:53:08.2979412Z ##[end-action id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.__run_2;outcome=failure;conclusion=failure;duration_ms=402]
+2026-12-11T13:53:08.2983617Z ##[start-action display=Add Trivy binary to $GITHUB_PATH;id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.__run_3]
+2026-12-11T13:53:08.2986047Z ##[end-action id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-11T13:53:08.2997520Z ##[end-action id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy;outcome=failure;conclusion=failure;duration_ms=2194]
+2026-12-11T13:53:08.2999336Z ##[start-action display=Get current date;id=__aquasecurity_trivy-action.date]
+2026-12-11T13:53:08.3000899Z ##[end-action id=__aquasecurity_trivy-action.date;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-11T13:53:08.3002669Z ##[start-action display=Restore DB from cache;id=__aquasecurity_trivy-action.__actions_cache]
+2026-12-11T13:53:08.3005238Z ##[end-action id=__aquasecurity_trivy-action.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-11T13:53:08.3007328Z ##[start-action display=Set GitHub Path;id=__aquasecurity_trivy-action.__run]
+2026-12-11T13:53:08.3008697Z ##[end-action id=__aquasecurity_trivy-action.__run;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-11T13:53:08.3010041Z ##[start-action display=Clear Trivy Envs file;id=__aquasecurity_trivy-action.__run_2]
+2026-12-11T13:53:08.3011338Z ##[end-action id=__aquasecurity_trivy-action.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-11T13:53:08.3013118Z ##[start-action display=Set Trivy environment variables;id=__aquasecurity_trivy-action.__run_3]
+2026-12-11T13:53:08.3014469Z ##[end-action id=__aquasecurity_trivy-action.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-11T13:53:08.3016422Z ##[start-action display=Run Trivy;id=__aquasecurity_trivy-action.__run_4]
+2026-12-11T13:53:08.3017686Z ##[end-action id=__aquasecurity_trivy-action.__run_4;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-11T13:53:08.3019030Z ##[start-action display=Remove Trivy Envs file;id=__aquasecurity_trivy-action.__run_5]
+2026-12-11T13:53:08.3034845Z ##[group]Run rm -f trivy_envs.txt
+2026-12-11T13:53:08.3035109Z [36;1mrm -f trivy_envs.txt[0m
+2026-12-11T13:53:08.3064760Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T13:53:08.3065038Z env:
+2026-12-11T13:53:08.3065434Z   HADOLINT_RESULTS: apps/web-portal/Dockerfile:29 DL3059 info: Multiple consecutive `RUN` instructions. Consider consolidation.
+2026-12-11T13:53:08.3065872Z ##[endgroup]
+2026-12-11T13:53:08.3126885Z ##[end-action id=__aquasecurity_trivy-action.__run_5;outcome=success;conclusion=success;duration_ms=10]
+﻿2026-12-11T13:53:08.3270646Z Post job cleanup.
+2026-12-11T13:53:08.3273776Z ##[start-action display=Install Trivy;id=__3a3ca015-656a-4a18-85d5-c1a28ffb8933.__aquasecurity_setup-trivy]
+2026-12-11T13:53:08.3344831Z Post job cleanup.
+2026-12-11T13:53:08.3347513Z ##[start-action display=Checkout install script;id=__3a3ca015-656a-4a18-85d5-c1a28ffb8933.__aquasecurity_setup-trivy.__actions_checkout]
+2026-12-11T13:53:08.3384349Z Post job cleanup.
+2026-12-11T13:53:08.4217416Z [command]/usr/bin/git version
+2026-12-11T13:53:08.4287200Z git version 2.56.1
+2026-12-11T13:53:08.4352639Z Temporarily overriding HOME='/home/runner/work/_temp/29465d4f-9d7f-4d1a-9935-1f579d6b7927' before making global git config changes
+2026-12-11T13:53:08.4360690Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T13:53:08.4368038Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/vodafone-platform-engineering/vodafone-platform-engineering/trivy
+2026-12-11T13:53:08.4422415Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T13:53:08.4482204Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T13:53:08.4942630Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T13:53:08.4961795Z http.https://github.com/.extraheader
+2026-12-11T13:53:08.4983798Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-11T13:53:08.5020963Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T13:53:08.5515560Z ##[end-action id=__3a3ca015-656a-4a18-85d5-c1a28ffb8933.__aquasecurity_setup-trivy.__actions_checkout;outcome=success;conclusion=success;duration_ms=216]
+2026-12-11T13:53:08.5518170Z ##[start-action display=Restore Trivy binary from cache;id=__3a3ca015-656a-4a18-85d5-c1a28ffb8933.__aquasecurity_setup-trivy.cache]
+2026-12-11T13:53:08.5520698Z ##[end-action id=__3a3ca015-656a-4a18-85d5-c1a28ffb8933.__aquasecurity_setup-trivy.cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-11T13:53:08.5524565Z ##[end-action id=__3a3ca015-656a-4a18-85d5-c1a28ffb8933.__aquasecurity_setup-trivy;outcome=success;conclusion=success;duration_ms=225]

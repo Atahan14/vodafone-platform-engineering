@@ -1,0 +1,3 @@
+NAME                          READY   STATUS    RESTARTS   AGE     IP            NODE                        NOMINATED NODE   READINESS GATES
+orders-api-6bf956765c-gd76j   1/1     Running   0          3m53s   10.244.0.73   vf-platform-control-plane   <none>           <none>
+web-portal-64dc6b7459-j6hdq   1/1     Running   0          106s    10.244.0.74   vf-platform-control-plane   <none>           <none>
