@@ -8,7 +8,7 @@ app:
 
 env:
   - name: ROLLOUT_REVISION
-    value: "task03-v1"
+    value: "task03-v2"
   - name: CACHE_DIR
     value: /app/cache
 
