@@ -1,0 +1,3 @@
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-7547c79bb5-qqm5q   1/1     Running   0          35m
+web-portal-64dc6b7459-58qbl   1/1     Running   0          4h35m

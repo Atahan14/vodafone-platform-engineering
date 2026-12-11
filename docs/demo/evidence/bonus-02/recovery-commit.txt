@@ -1,0 +1,12 @@
+commit cb2c1bf32368586c13b6d123d6c7546d184e6952
+Author: Atahan Hacoğulları <155423508+Atahan14@users.noreply.github.com>
+Date:   Fri Dec 11 21:52:32 2026 +0300
+
+    Revert "Merge pull request #5 from Atahan14/test/performance-gate-failure"
+
+    This reverts commit ba686b556076d458a24920dc29fe68165838680f, reversing
+    changes made to 68349b14ea25c77866f6f63b6977ed2205148766.
+
+ .github/workflows/web-portal.yml | 2 --
+ perf/load.js                     | 2 +-
+ 2 files changed, 1 insertion(+), 3 deletions(-)

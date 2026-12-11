@@ -1,0 +1,368 @@
+﻿2026-12-11T18:42:15.7274630Z ##[group]Run bash scripts/ci/performance-gate.sh "$APP" "$IMAGE"
+2026-12-11T18:42:15.7326862Z [36;1mbash scripts/ci/performance-gate.sh "$APP" "$IMAGE"[0m
+2026-12-11T18:42:15.7399043Z shell: /usr/bin/bash -e {0}
+2026-12-11T18:42:15.7399509Z env:
+2026-12-11T18:42:15.7400545Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-11T18:42:15.7401310Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-11T18:42:15.7401728Z   HADOLINT_RESULTS:
+2026-12-11T18:42:15.7402143Z   APP: orders-api
+2026-12-11T18:42:15.7402778Z   IMAGE: ghcr.io/atahan14/orders-api:sha-9881677301386d03bac5690864933d0b4f665b2c
+2026-12-11T18:42:15.7403535Z ##[endgroup]
+2026-12-11T18:42:15.8426470Z 65e0a339cc90b5060a8ad9f48bc0a84f4bdd552514c104d2b41338a4c2331dd9
+2026-12-11T18:42:15.9682095Z #0 building with "default" instance using docker driver
+2026-12-11T18:42:15.9682656Z
+2026-12-11T18:42:15.9683417Z #1 [internal] load build definition from Dockerfile
+2026-12-11T18:42:15.9684094Z #1 DONE 0.0s
+2026-12-11T18:42:16.1626023Z
+2026-12-11T18:42:16.1626626Z #1 [internal] load build definition from Dockerfile
+2026-12-11T18:42:16.1627417Z #1 transferring dockerfile: 1.74kB done
+2026-12-11T18:42:16.1628520Z #1 DONE 0.0s
+2026-12-11T18:42:16.1628740Z
+2026-12-11T18:42:16.1629061Z #2 [auth] docker/dockerfile:pull token for registry-1.docker.io
+2026-12-11T18:42:16.1629716Z #2 DONE 0.0s
+2026-12-11T18:42:16.1629940Z
+2026-12-11T18:42:16.1630506Z #3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+2026-12-11T18:42:16.3513088Z #3 DONE 0.4s
+2026-12-11T18:42:16.4638090Z
+2026-12-11T18:42:16.4641622Z #4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+2026-12-11T18:42:16.4643286Z #4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+2026-12-11T18:42:16.4644806Z #4 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 15.19MB / 15.19MB 0.1s done
+2026-12-11T18:42:16.6185893Z #4 extracting sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315
+2026-12-11T18:42:16.6343949Z #4 extracting sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 0.2s done
+2026-12-11T18:42:16.6345447Z #4 DONE 0.3s
+2026-12-11T18:42:16.7355340Z
+2026-12-11T18:42:16.7355927Z #5 [auth] library/node:pull token for registry-1.docker.io
+2026-12-11T18:42:16.8861069Z #5 DONE 0.0s
+2026-12-11T18:42:16.8861435Z
+2026-12-11T18:42:16.8861948Z #6 [internal] load metadata for docker.io/library/node:22-alpine@sha256:750acbd93d017727b50aec1285cbc6a2a0321a87163aefc5a4fe8d0b78d35735
+2026-12-11T18:42:17.0109234Z #6 DONE 0.3s
+2026-12-11T18:42:17.1700437Z
+2026-12-11T18:42:17.1701081Z #7 [internal] load .dockerignore
+2026-12-11T18:42:17.1701849Z #7 transferring context: 154B done
+2026-12-11T18:42:17.1702226Z #7 DONE 0.0s
+2026-12-11T18:42:20.2124318Z
+2026-12-11T18:42:20.2126625Z #8 [internal] load build context
+2026-12-11T18:42:20.2127447Z #8 transferring context: 41.87kB done
+2026-12-11T18:42:20.2128258Z #8 DONE 0.0s
+2026-12-11T18:42:20.2128618Z
+2026-12-11T18:42:20.2129557Z #9 [dependencies 1/4] FROM docker.io/library/node:22-alpine@sha256:750acbd93d017727b50aec1285cbc6a2a0321a87163aefc5a4fe8d0b78d35735
+2026-12-11T18:42:20.2132046Z #9 resolve docker.io/library/node:22-alpine@sha256:750acbd93d017727b50aec1285cbc6a2a0321a87163aefc5a4fe8d0b78d35735 0.0s done
+2026-12-11T18:42:20.2133793Z #9 sha256:46f952fc30ff6bc3f1db843ac6a6cea82038a07c772e22a5681deda2d8813e16 442B / 442B 0.0s done
+2026-12-11T18:42:20.2135180Z #9 sha256:7f77bbae202f8018b8c9ecdc8024c27f1723b1f58be51a116fbff2de6939a364 1.26MB / 1.26MB 0.0s done
+2026-12-11T18:42:20.2136603Z #9 sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b 3.87MB / 3.87MB 0.1s done
+2026-12-11T18:42:20.4134312Z #9 extracting sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b
+2026-12-11T18:42:20.4145943Z #9 sha256:0de6aaa42d028fc0f1a3d9804fa4cd5dc822f6a3865c16d47e2553619d1f0a90 25.17MB / 56.41MB 0.2s
+2026-12-11T18:42:20.4148931Z #9 sha256:0de6aaa42d028fc0f1a3d9804fa4cd5dc822f6a3865c16d47e2553619d1f0a90 55.57MB / 56.41MB 0.3s
+2026-12-11T18:42:20.5867866Z #9 extracting sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b 0.2s done
+2026-12-11T18:42:20.5880231Z #9 sha256:0de6aaa42d028fc0f1a3d9804fa4cd5dc822f6a3865c16d47e2553619d1f0a90 56.41MB / 56.41MB 0.3s done
+2026-12-11T18:42:20.5881742Z #9 extracting sha256:0de6aaa42d028fc0f1a3d9804fa4cd5dc822f6a3865c16d47e2553619d1f0a90
+2026-12-11T18:42:21.6534402Z #9 extracting sha256:0de6aaa42d028fc0f1a3d9804fa4cd5dc822f6a3865c16d47e2553619d1f0a90 1.2s done
+2026-12-11T18:42:21.6536889Z #9 DONE 1.6s
+2026-12-11T18:42:21.8453145Z
+2026-12-11T18:42:21.8454991Z #9 [dependencies 1/4] FROM docker.io/library/node:22-alpine@sha256:750acbd93d017727b50aec1285cbc6a2a0321a87163aefc5a4fe8d0b78d35735
+2026-12-11T18:42:21.8456039Z #9 extracting sha256:7f77bbae202f8018b8c9ecdc8024c27f1723b1f58be51a116fbff2de6939a364 0.0s done
+2026-12-11T18:42:21.8456826Z #9 extracting sha256:46f952fc30ff6bc3f1db843ac6a6cea82038a07c772e22a5681deda2d8813e16 done
+2026-12-11T18:42:21.8457353Z #9 DONE 1.6s
+2026-12-11T18:42:21.8457497Z
+2026-12-11T18:42:21.8457624Z #10 [dependencies 2/4] WORKDIR /app
+2026-12-11T18:42:22.2848739Z #10 DONE 0.6s
+2026-12-11T18:42:22.4810642Z
+2026-12-11T18:42:22.4811205Z #11 [dependencies 3/4] COPY package.json package-lock.json ./
+2026-12-11T18:42:22.4812011Z #11 DONE 0.0s
+2026-12-11T18:42:22.4812619Z
+2026-12-11T18:42:22.4813584Z #12 [dependencies 4/4] RUN --mount=type=cache,id=vf-web-npm,target=/root/.npm,sharing=locked     npm ci --no-audit --no-fund
+2026-12-11T18:42:22.8934716Z #12 ...
+2026-12-11T18:42:22.8935412Z
+2026-12-11T18:42:22.8937370Z #13 [runtime 3/5] RUN rm -rf /usr/local/lib/node_modules/npm         /opt/yarn-*     && rm -f /usr/local/bin/npm         /usr/local/bin/npx         /usr/local/bin/yarn         /usr/local/bin/yarnpkg         /usr/local/bin/corepack     && rm -rf /usr/local/lib/node_modules/corepack     && mkdir -p /app/.next/cache     && chgrp -R 0 /app     && chmod -R g=u /app
+2026-12-11T18:42:22.8939629Z #13 DONE 0.6s
+2026-12-11T18:42:23.0436961Z
+2026-12-11T18:42:23.0438301Z #12 [dependencies 4/4] RUN --mount=type=cache,id=vf-web-npm,target=/root/.npm,sharing=locked     npm ci --no-audit --no-fund
+2026-12-11T18:42:33.9356255Z #12 11.61
+2026-12-11T18:42:33.9357108Z #12 11.61 added 30 packages in 11s
+2026-12-11T18:42:34.0502725Z #12 11.61 npm notice
+2026-12-11T18:42:34.0503746Z #12 11.61 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+2026-12-11T18:42:34.0504976Z #12 11.61 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+2026-12-11T18:42:34.0506152Z #12 11.61 npm notice To update run: npm install -g npm@12.2.3
+2026-12-11T18:42:34.0506966Z #12 11.61 npm notice
+2026-12-11T18:42:34.0507935Z #12 DONE 11.7s
+2026-12-11T18:42:35.6724873Z
+2026-12-11T18:42:35.6732348Z #14 [builder 3/9] COPY --from=dependencies /app/node_modules ./node_modules
+2026-12-11T18:42:40.4647568Z #14 DONE 4.8s
+2026-12-11T18:42:40.5764465Z
+2026-12-11T18:42:40.5765276Z #15 [builder 4/9] COPY package.json package-lock.json ./
+2026-12-11T18:42:40.5766204Z #15 DONE 0.1s
+2026-12-11T18:42:40.5766845Z
+2026-12-11T18:42:40.5767254Z #16 [builder 5/9] COPY next.config.mjs ./
+2026-12-11T18:42:40.5768140Z #16 DONE 0.0s
+2026-12-11T18:42:40.7523436Z
+2026-12-11T18:42:40.7524147Z #17 [builder 6/9] COPY app/ ./app/
+2026-12-11T18:42:40.7525316Z #17 DONE 0.0s
+2026-12-11T18:42:40.7525710Z
+2026-12-11T18:42:40.7526058Z #18 [builder 7/9] COPY lib/ ./lib/
+2026-12-11T18:42:40.7526652Z #18 DONE 0.0s
+2026-12-11T18:42:40.7527024Z
+2026-12-11T18:42:40.7527354Z #19 [builder 8/9] RUN npm test
+2026-12-11T18:42:41.1673693Z #19 0.566
+2026-12-11T18:42:41.1678140Z #19 0.566 > web-portal@1.0.0 test
+2026-12-11T18:42:41.1679023Z #19 0.566 > node --test
+2026-12-11T18:42:41.1679735Z #19 0.566
+2026-12-11T18:42:41.2691803Z #19 0.667 TAP version 13
+2026-12-11T18:42:41.3694040Z #19 0.749 # Subtest: formats amounts as Turkish lira
+2026-12-11T18:42:41.3695809Z #19 0.751 ok 1 - formats amounts as Turkish lira
+2026-12-11T18:42:41.3697711Z #19 0.752   ---
+2026-12-11T18:42:41.3698623Z #19 0.752   duration_ms: 19.539915
+2026-12-11T18:42:41.3699448Z #19 0.752   type: 'test'
+2026-12-11T18:42:41.3700395Z #19 0.752   ...
+2026-12-11T18:42:41.3701161Z #19 0.753 # Subtest: translates known statuses
+2026-12-11T18:42:41.3702063Z #19 0.754 ok 2 - translates known statuses
+2026-12-11T18:42:41.3702866Z #19 0.754   ---
+2026-12-11T18:42:41.3703540Z #19 0.754   duration_ms: 0.355135
+2026-12-11T18:42:41.3704355Z #19 0.754   type: 'test'
+2026-12-11T18:42:41.3705064Z #19 0.754   ...
+2026-12-11T18:42:41.3705866Z #19 0.754 # Subtest: passes unknown statuses through
+2026-12-11T18:42:41.3706836Z #19 0.755 ok 3 - passes unknown statuses through
+2026-12-11T18:42:41.3707727Z #19 0.755   ---
+2026-12-11T18:42:41.3708486Z #19 0.755   duration_ms: 0.173395
+2026-12-11T18:42:41.3709255Z #19 0.755   type: 'test'
+2026-12-11T18:42:41.3710285Z #19 0.755   ...
+2026-12-11T18:42:41.3711560Z #19 0.768 1..3
+2026-12-11T18:42:41.3714085Z #19 0.768 # tests 3
+2026-12-11T18:42:41.6125853Z #19 0.768 # suites 0
+2026-12-11T18:42:41.6128892Z #19 0.770 # pass 3
+2026-12-11T18:42:41.6129763Z #19 0.770 # fail 0
+2026-12-11T18:42:41.6139923Z #19 0.770 # cancelled 0
+2026-12-11T18:42:41.6140644Z #19 0.770 # skipped 0
+2026-12-11T18:42:41.6141033Z #19 0.770 # todo 0
+2026-12-11T18:42:41.6141415Z #19 0.770 # duration_ms 155.364805
+2026-12-11T18:42:41.6141876Z #19 0.778 npm notice
+2026-12-11T18:42:41.6142438Z #19 0.778 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+2026-12-11T18:42:41.6143342Z #19 0.778 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+2026-12-11T18:42:41.6144161Z #19 0.778 npm notice To update run: npm install -g npm@12.2.3
+2026-12-11T18:42:41.6144739Z #19 0.778 npm notice
+2026-12-11T18:42:41.6145136Z #19 DONE 0.9s
+2026-12-11T18:42:41.6145344Z
+2026-12-11T18:42:41.6145516Z #20 [builder 9/9] RUN npm run build
+2026-12-11T18:42:41.7960241Z #20 0.334
+2026-12-11T18:42:41.7960918Z #20 0.334 > web-portal@1.0.0 build
+2026-12-11T18:42:41.7961719Z #20 0.334 > next build
+2026-12-11T18:42:41.7962341Z #20 0.334
+2026-12-11T18:42:42.3478176Z #20 0.886 ▲ Next.js 16.5.0 (Turbopack)
+2026-12-11T18:42:42.4823602Z #20 0.912 ✓ Running next.config.mjs took 25ms
+2026-12-11T18:42:42.4825078Z #20 0.972
+2026-12-11T18:42:42.4826037Z #20 1.021   Creating an optimized production build ...
+2026-12-11T18:42:46.7630842Z #20 5.301 ✓ Compiled successfully in 4.3s
+2026-12-11T18:42:46.9211692Z #20 5.304   Running TypeScript ...
+2026-12-11T18:42:46.9213174Z #20 5.306   Finished TypeScript in 2ms ...
+2026-12-11T18:42:46.9214060Z #20 5.309   Collecting page data using 1 worker ...
+2026-12-11T18:42:47.7130935Z #20 6.251   Generating static pages using 1 worker (0/2) ...
+2026-12-11T18:42:47.8394174Z #20 6.378 ✓ Generating static pages using 1 worker (2/2) in 127ms
+2026-12-11T18:42:47.9937957Z #20 6.381   Finalizing page optimization ...
+2026-12-11T18:42:48.0738361Z #20 6.612
+2026-12-11T18:42:48.2862594Z #20 6.615 Route (app)
+2026-12-11T18:42:48.2864204Z #20 6.615 ┌ ƒ /
+2026-12-11T18:42:48.2864882Z #20 6.615 ├ ƒ /_not-found
+2026-12-11T18:42:48.2880672Z #20 6.615 └ ƒ /api/health
+2026-12-11T18:42:48.2881242Z #20 6.615
+2026-12-11T18:42:48.2881722Z #20 6.615
+2026-12-11T18:42:48.2882369Z #20 6.615 ƒ  (Dynamic)  server-rendered on demand
+2026-12-11T18:42:48.2883070Z #20 6.615
+2026-12-11T18:42:48.2883557Z #20 DONE 6.7s
+2026-12-11T18:42:48.3200244Z
+2026-12-11T18:42:48.3201837Z #21 [runtime 4/5] COPY --from=builder --chown=0:0 /app/.next/standalone ./
+2026-12-11T18:42:48.5389919Z #21 DONE 0.2s
+2026-12-11T18:42:48.7199166Z
+2026-12-11T18:42:48.7200228Z #22 [runtime 5/5] COPY --from=builder --chown=0:0 /app/.next/static ./.next/static
+2026-12-11T18:42:48.7201270Z #22 DONE 0.0s
+2026-12-11T18:42:48.7201618Z
+2026-12-11T18:42:48.7202029Z #23 exporting to image
+2026-12-11T18:42:48.7202581Z #23 exporting layers
+2026-12-11T18:42:50.6662297Z #23 exporting layers 2.1s done
+2026-12-11T18:42:50.8376426Z #23 exporting manifest sha256:ff9c20e5a54bf7ec924ef694e56fe3a143f7804527f315144239ef35e9b517fc done
+2026-12-11T18:42:50.8378591Z #23 exporting config sha256:c0e64adb6968e5f47fcaec9bd8bdd80f6fdae0e3453e5bcef3cedb4fca8f8d45 done
+2026-12-11T18:42:50.8380626Z #23 exporting attestation manifest sha256:4f48ed59c631b372f4bed2b792f0301f27dcb9712d60f7a6443598e6c3e866ac done
+2026-12-11T18:42:50.8382881Z #23 exporting manifest list sha256:e818712154a9874cfbaca7ffe044d483c101223ae5b008155c4afa05001ec085 done
+2026-12-11T18:42:50.8384478Z #23 naming to docker.io/library/perf-dependency-web:local done
+2026-12-11T18:42:50.8385434Z #23 unpacking to docker.io/library/perf-dependency-web:local
+2026-12-11T18:42:51.2157533Z #23 unpacking to docker.io/library/perf-dependency-web:local 0.5s done
+2026-12-11T18:42:51.3045897Z #23 DONE 2.7s
+2026-12-11T18:42:51.4082563Z 00aef94764eb235c2bef3a8b06aae985fb5aabf000dfc1482e0816a5883b9982
+2026-12-11T18:42:51.7172613Z 3354e9472a81cfe20da00ba9b1a6aabbed8ff8f780865f9694990da2797a13b8
+2026-12-11T18:42:52.0213277Z curl: (52) Empty reply from server
+2026-12-11T18:42:54.0325335Z curl: (56) Recv failure: Connection reset by peer
+2026-12-11T18:42:56.0430000Z curl: (56) Recv failure: Connection reset by peer
+2026-12-11T18:42:58.0534873Z curl: (56) Recv failure: Connection reset by peer
+2026-12-11T18:43:00.0639693Z curl: (56) Recv failure: Connection reset by peer
+2026-12-11T18:43:02.4858629Z Unable to find image 'grafana/k6@sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e' locally
+2026-12-11T18:43:02.7018602Z docker.io/grafana/k6@sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e: Pulling from grafana/k6
+2026-12-11T18:43:02.8137107Z 4f4fb700ef54: Pulling fs layer
+2026-12-11T18:43:02.8137699Z b46f6d67c0bc: Pulling fs layer
+2026-12-11T18:43:02.8139750Z 2fdc73d4d0db: Pulling fs layer
+2026-12-11T18:43:02.8906806Z 4f4fb700ef54: Already exists
+2026-12-11T18:43:02.8914105Z b46f6d67c0bc: Download complete
+2026-12-11T18:43:02.9883391Z ca3bf2ad0d23: Download complete
+2026-12-11T18:43:02.9888888Z 44136fa355b3: Already exists
+2026-12-11T18:43:02.9892736Z 2fdc73d4d0db: Download complete
+2026-12-11T18:43:02.9940257Z b46f6d67c0bc: Pull complete
+2026-12-11T18:43:03.3494597Z 4f4fb700ef54: Pull complete
+2026-12-11T18:43:03.3519337Z 2fdc73d4d0db: Pull complete
+2026-12-11T18:43:03.3520442Z Digest: sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e
+2026-12-11T18:43:03.3523202Z Status: Downloaded newer image for grafana/k6@sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e
+2026-12-11T18:43:03.6092105Z
+2026-12-11T18:43:03.6093310Z          /\      Grafana   /‾‾/
+2026-12-11T18:43:03.6093880Z     /\  /  \     |\  __   /  /
+2026-12-11T18:43:03.6094491Z    /  \/    \    | |/ /  /   ‾‾\
+2026-12-11T18:43:03.6095022Z   /          \   |   (  |  (‾)  |
+2026-12-11T18:43:03.6095430Z  / __________ \  |_|\_\  \_____/
+2026-12-11T18:43:03.6096129Z
+2026-12-11T18:43:03.6096143Z
+2026-12-11T18:43:03.6096308Z      execution: local
+2026-12-11T18:43:03.6096801Z         script: /scripts/load.js
+2026-12-11T18:43:03.6097314Z         output: -
+2026-12-11T18:43:03.6097539Z
+2026-12-11T18:43:03.6098033Z      scenarios: (100.00%) 1 scenario, 100 max VUs, 1m0s max duration (incl. graceful stop):
+2026-12-11T18:43:03.6099116Z               * constant_load: 5.00 iterations/s for 30s (maxVUs: 60-100, gracefulStop: 30s)
+2026-12-11T18:43:03.6099739Z
+2026-12-11T18:43:04.6096292Z
+2026-12-11T18:43:04.6097448Z running (0m01.0s), 005/060 VUs, 0 complete and 0 interrupted iterations
+2026-12-11T18:43:04.6098586Z constant_load   [   3% ] 005/060 VUs  01.0s/30s  5.00 iters/s
+2026-12-11T18:43:05.6103494Z
+2026-12-11T18:43:05.6104288Z running (0m02.0s), 000/060 VUs, 10 complete and 0 interrupted iterations
+2026-12-11T18:43:05.6105112Z constant_load   [   7% ] 000/060 VUs  02.0s/30s  5.00 iters/s
+2026-12-11T18:43:06.6100393Z
+2026-12-11T18:43:06.6101001Z running (0m03.0s), 000/060 VUs, 15 complete and 0 interrupted iterations
+2026-12-11T18:43:06.6101553Z constant_load   [  10% ] 000/060 VUs  03.0s/30s  5.00 iters/s
+2026-12-11T18:43:07.6099508Z
+2026-12-11T18:43:07.6100473Z running (0m04.0s), 000/060 VUs, 20 complete and 0 interrupted iterations
+2026-12-11T18:43:08.6097233Z constant_load   [  13% ] 000/060 VUs  04.0s/30s  5.00 iters/s
+2026-12-11T18:43:08.6097596Z
+2026-12-11T18:43:08.6098128Z running (0m05.0s), 000/060 VUs, 25 complete and 0 interrupted iterations
+2026-12-11T18:43:08.6098890Z constant_load   [  17% ] 000/060 VUs  05.0s/30s  5.00 iters/s
+2026-12-11T18:43:09.6098266Z
+2026-12-11T18:43:09.6098689Z running (0m06.0s), 000/060 VUs, 30 complete and 0 interrupted iterations
+2026-12-11T18:43:09.6099251Z constant_load   [  20% ] 000/060 VUs  06.0s/30s  5.00 iters/s
+2026-12-11T18:43:10.6106771Z
+2026-12-11T18:43:10.6117145Z running (0m07.0s), 000/060 VUs, 35 complete and 0 interrupted iterations
+2026-12-11T18:43:10.6118060Z constant_load   [  23% ] 000/060 VUs  07.0s/30s  5.00 iters/s
+2026-12-11T18:43:11.6096085Z
+2026-12-11T18:43:11.6096642Z running (0m08.0s), 000/060 VUs, 40 complete and 0 interrupted iterations
+2026-12-11T18:43:11.6097218Z constant_load   [  27% ] 000/060 VUs  08.0s/30s  5.00 iters/s
+2026-12-11T18:43:12.6103587Z
+2026-12-11T18:43:12.6104246Z running (0m09.0s), 000/060 VUs, 45 complete and 0 interrupted iterations
+2026-12-11T18:43:12.6104791Z constant_load   [  30% ] 000/060 VUs  09.0s/30s  5.00 iters/s
+2026-12-11T18:43:13.6095988Z
+2026-12-11T18:43:13.6096615Z running (0m10.0s), 000/060 VUs, 50 complete and 0 interrupted iterations
+2026-12-11T18:43:13.6097162Z constant_load   [  33% ] 000/060 VUs  10.0s/30s  5.00 iters/s
+2026-12-11T18:43:14.6101427Z
+2026-12-11T18:43:14.6102639Z running (0m11.0s), 000/060 VUs, 55 complete and 0 interrupted iterations
+2026-12-11T18:43:14.6103710Z constant_load   [  37% ] 000/060 VUs  11.0s/30s  5.00 iters/s
+2026-12-11T18:43:15.6100515Z
+2026-12-11T18:43:15.6101136Z running (0m12.0s), 000/060 VUs, 60 complete and 0 interrupted iterations
+2026-12-11T18:43:15.6101686Z constant_load   [  40% ] 000/060 VUs  12.0s/30s  5.00 iters/s
+2026-12-11T18:43:16.6102231Z
+2026-12-11T18:43:16.6103079Z running (0m13.0s), 000/060 VUs, 65 complete and 0 interrupted iterations
+2026-12-11T18:43:16.6104865Z constant_load   [  43% ] 000/060 VUs  13.0s/30s  5.00 iters/s
+2026-12-11T18:43:17.6099625Z
+2026-12-11T18:43:17.6100560Z running (0m14.0s), 000/060 VUs, 70 complete and 0 interrupted iterations
+2026-12-11T18:43:17.6101105Z constant_load   [  47% ] 000/060 VUs  14.0s/30s  5.00 iters/s
+2026-12-11T18:43:18.6096098Z
+2026-12-11T18:43:18.6096976Z running (0m15.0s), 000/060 VUs, 75 complete and 0 interrupted iterations
+2026-12-11T18:43:18.6097789Z constant_load   [  50% ] 000/060 VUs  15.0s/30s  5.00 iters/s
+2026-12-11T18:43:19.6098922Z
+2026-12-11T18:43:19.6099405Z running (0m16.0s), 000/060 VUs, 80 complete and 0 interrupted iterations
+2026-12-11T18:43:19.6100348Z constant_load   [  53% ] 000/060 VUs  16.0s/30s  5.00 iters/s
+2026-12-11T18:43:20.6102636Z
+2026-12-11T18:43:20.6103260Z running (0m17.0s), 000/060 VUs, 85 complete and 0 interrupted iterations
+2026-12-11T18:43:20.6103818Z constant_load   [  57% ] 000/060 VUs  17.0s/30s  5.00 iters/s
+2026-12-11T18:43:21.6102407Z
+2026-12-11T18:43:21.6103031Z running (0m18.0s), 000/060 VUs, 90 complete and 0 interrupted iterations
+2026-12-11T18:43:21.6103556Z constant_load   [  60% ] 000/060 VUs  18.0s/30s  5.00 iters/s
+2026-12-11T18:43:22.6103709Z
+2026-12-11T18:43:22.6104462Z running (0m19.0s), 000/060 VUs, 95 complete and 0 interrupted iterations
+2026-12-11T18:43:22.6105162Z constant_load   [  63% ] 000/060 VUs  19.0s/30s  5.00 iters/s
+2026-12-11T18:43:23.6099488Z
+2026-12-11T18:43:23.6100270Z running (0m20.0s), 000/060 VUs, 100 complete and 0 interrupted iterations
+2026-12-11T18:43:23.6101101Z constant_load   [  67% ] 000/060 VUs  20.0s/30s  5.00 iters/s
+2026-12-11T18:43:24.6096763Z
+2026-12-11T18:43:24.6097480Z running (0m21.0s), 000/060 VUs, 105 complete and 0 interrupted iterations
+2026-12-11T18:43:24.6098219Z constant_load   [  70% ] 000/060 VUs  21.0s/30s  5.00 iters/s
+2026-12-11T18:43:25.6099338Z
+2026-12-11T18:43:25.6100349Z running (0m22.0s), 000/060 VUs, 110 complete and 0 interrupted iterations
+2026-12-11T18:43:25.6101254Z constant_load   [  73% ] 000/060 VUs  22.0s/30s  5.00 iters/s
+2026-12-11T18:43:26.6102561Z
+2026-12-11T18:43:26.6103255Z running (0m23.0s), 000/060 VUs, 115 complete and 0 interrupted iterations
+2026-12-11T18:43:26.6103859Z constant_load   [  77% ] 000/060 VUs  23.0s/30s  5.00 iters/s
+2026-12-11T18:43:27.6103152Z
+2026-12-11T18:43:27.6104004Z running (0m24.0s), 000/060 VUs, 120 complete and 0 interrupted iterations
+2026-12-11T18:43:27.6104933Z constant_load   [  80% ] 000/060 VUs  24.0s/30s  5.00 iters/s
+2026-12-11T18:43:28.6102399Z
+2026-12-11T18:43:28.6103131Z running (0m25.0s), 000/060 VUs, 125 complete and 0 interrupted iterations
+2026-12-11T18:43:28.6103954Z constant_load   [  83% ] 000/060 VUs  25.0s/30s  5.00 iters/s
+2026-12-11T18:43:29.6104861Z
+2026-12-11T18:43:29.6105637Z running (0m26.0s), 000/060 VUs, 130 complete and 0 interrupted iterations
+2026-12-11T18:43:29.6106773Z constant_load   [  87% ] 000/060 VUs  26.0s/30s  5.00 iters/s
+2026-12-11T18:43:30.6099491Z
+2026-12-11T18:43:30.6100333Z running (0m27.0s), 000/060 VUs, 135 complete and 0 interrupted iterations
+2026-12-11T18:43:30.6100945Z constant_load   [  90% ] 000/060 VUs  27.0s/30s  5.00 iters/s
+2026-12-11T18:43:31.6097343Z
+2026-12-11T18:43:31.6098005Z running (0m28.0s), 000/060 VUs, 140 complete and 0 interrupted iterations
+2026-12-11T18:43:31.6098534Z constant_load   [  93% ] 000/060 VUs  28.0s/30s  5.00 iters/s
+2026-12-11T18:43:32.6102077Z
+2026-12-11T18:43:32.6102770Z running (0m29.0s), 000/060 VUs, 145 complete and 0 interrupted iterations
+2026-12-11T18:43:32.6103304Z constant_load   [  97% ] 000/060 VUs  29.0s/30s  5.00 iters/s
+2026-12-11T18:43:33.6096319Z
+2026-12-11T18:43:33.6097313Z running (0m30.0s), 000/060 VUs, 150 complete and 0 interrupted iterations
+2026-12-11T18:43:33.6098153Z constant_load   [ 100% ] 000/060 VUs  30.0s/30s  5.00 iters/s
+2026-12-11T18:43:33.6757975Z
+2026-12-11T18:43:33.6758623Z
+2026-12-11T18:43:33.6759338Z   █ THRESHOLDS
+2026-12-11T18:43:33.6759664Z
+2026-12-11T18:43:33.6759865Z     business_success
+2026-12-11T18:43:33.6760515Z     ✓ 'rate>=0.99' rate=100.00%
+2026-12-11T18:43:33.6760872Z
+2026-12-11T18:43:33.6761060Z     dropped_iterations
+2026-12-11T18:43:33.6761512Z     ✓ 'count==0' count=0
+2026-12-11T18:43:33.6761790Z
+2026-12-11T18:43:33.6761956Z     failed_order_pages
+2026-12-11T18:43:33.6762402Z     ✓ 'count==0' count=0
+2026-12-11T18:43:33.6762666Z
+2026-12-11T18:43:33.6762824Z     http_req_duration
+2026-12-11T18:43:33.6763283Z     ✓ 'p(95)<500' p(95)=90.18ms
+2026-12-11T18:43:33.6763608Z
+2026-12-11T18:43:33.6763853Z     http_req_failed
+2026-12-11T18:43:33.6764304Z     ✓ 'rate<0.01' rate=0.00%
+2026-12-11T18:43:33.6764575Z
+2026-12-11T18:43:33.6764583Z
+2026-12-11T18:43:33.6764785Z   █ TOTAL RESULTS
+2026-12-11T18:43:33.6765030Z
+2026-12-11T18:43:33.6765538Z     checks_total.......: 151     5.029435/s
+2026-12-11T18:43:33.6766111Z     checks_succeeded...: 100.00% 151 out of 151
+2026-12-11T18:43:33.6766670Z     checks_failed......: 0.00%   0 out of 151
+2026-12-11T18:43:33.6767047Z
+2026-12-11T18:43:33.6767282Z     ✓ Order page successful
+2026-12-11T18:43:33.6767578Z
+2026-12-11T18:43:33.6767716Z     CUSTOM
+2026-12-11T18:43:33.6768150Z     business_success...............: 100.00% 151 out of 151
+2026-12-11T18:43:33.6768783Z     failed_order_pages.............: 0       0/s
+2026-12-11T18:43:33.6769168Z
+2026-12-11T18:43:33.6769308Z     HTTP
+2026-12-11T18:43:33.6769987Z     http_req_duration..............: avg=50.7ms  min=18.34ms med=23.01ms max=997.65ms p(90)=34.62ms p(95)=90.18ms
+2026-12-11T18:43:33.6771302Z       { expected_response:true }...: avg=50.7ms  min=18.34ms med=23.01ms max=997.65ms p(90)=34.62ms p(95)=90.18ms
+2026-12-11T18:43:33.6772243Z     http_req_failed................: 0.00%   0 out of 151
+2026-12-11T18:43:33.6772854Z     http_reqs......................: 151     5.029435/s
+2026-12-11T18:43:33.6773263Z
+2026-12-11T18:43:33.6773411Z     EXECUTION
+2026-12-11T18:43:33.6773827Z     dropped_iterations.............: 0       0/s
+2026-12-11T18:43:33.6775063Z     iteration_duration.............: avg=51.65ms min=18.98ms med=23.79ms max=1s       p(90)=35.6ms  p(95)=91.07ms
+2026-12-11T18:43:33.6775992Z     iterations.....................: 151     5.029435/s
+2026-12-11T18:43:33.6776651Z     vus............................: 0       min=0          max=5
+2026-12-11T18:43:33.6777325Z     vus_max........................: 60      min=60         max=60
+2026-12-11T18:43:33.6777747Z
+2026-12-11T18:43:33.6777896Z     NETWORK
+2026-12-11T18:43:33.6778300Z     data_received..................: 1.4 MB  48 kB/s
+2026-12-11T18:43:33.6778908Z     data_sent......................: 11 kB   357 B/s
+2026-12-11T18:43:33.6779275Z
+2026-12-11T18:43:33.6779283Z
+2026-12-11T18:43:33.6779289Z
+2026-12-11T18:43:33.6781158Z
+2026-12-11T18:43:33.6782201Z running (0m30.0s), 000/060 VUs, 151 complete and 0 interrupted iterations
+2026-12-11T18:43:33.6783845Z constant_load ✓ [ 100% ] 000/060 VUs  30s  5.00 iters/s

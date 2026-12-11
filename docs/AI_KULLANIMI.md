@@ -629,3 +629,21 @@ Observed mistakes and corrections:
 The candidate executed and verified the commands.
 The failed security test was intentionally isolated in a PR.
 No failed test changes were merged into main.
+
+## Bonus 02 - Otomatik Performans Kontrolü
+
+AI desteğiyle mevcut k6 testleri reusable CI/CD
+workflow içerisine entegre edilmiştir.
+
+Yeni test altyapısı oluşturmak yerine Task 03
+kapsamında doğrulanan load.js kullanılmıştır.
+
+Negatif test PR'ının yanlışlıkla merge edilmesi,
+branch protection eksikliğini ortaya çıkarmıştır.
+
+Performance Gate main branch üzerinde de çalışarak
+publish ve deployment aşamalarını engellemiştir.
+
+AI kontrollü Git revert yaklaşımını önermiştir.
+Gerçek pipeline logları incelenerek k6 exit code 99
+ve latency threshold ihlali doğrulanmıştır.
