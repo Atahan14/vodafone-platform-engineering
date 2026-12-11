@@ -1,0 +1,1526 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:08:04Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: orders-api-54cb8c7589-88fqc
+    namespace: prod
+    resourceVersion: "19150"
+    uid: ec1a7448-3f08-4379-a059-32979fd86428
+  kind: Event
+  lastTimestamp: "2026-12-11T12:08:04Z"
+  message: Successfully assigned prod/orders-api-54cb8c7589-88fqc to vf-platform-control-plane
+  metadata:
+    creationTimestamp: "2026-12-11T12:08:04Z"
+    name: orders-api-54cb8c7589-88fqc.18f031b05311657b
+    namespace: prod
+    resourceVersion: "19153"
+    uid: 3e9228ab-dcab-4322-8d9a-10f0c653f30d
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:08:05Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{orders-api}
+    kind: Pod
+    name: orders-api-54cb8c7589-88fqc
+    namespace: prod
+    resourceVersion: "19152"
+    uid: ec1a7448-3f08-4379-a059-32979fd86428
+  kind: Event
+  lastTimestamp: "2026-12-11T12:08:05Z"
+  message: Container image "docker.io/library/vf-orders-api:1.0.0-v3" already present
+    on machine and can be accessed by the pod
+  metadata:
+    creationTimestamp: "2026-12-11T12:08:05Z"
+    name: orders-api-54cb8c7589-88fqc.18f031b0734170cf
+    namespace: prod
+    resourceVersion: "19162"
+    uid: e1763b03-1d9b-421e-829b-88f5477429a2
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: vf-platform-control-plane
+  source:
+    component: kubelet
+    host: vf-platform-control-plane
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:08:05Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{orders-api}
+    kind: Pod
+    name: orders-api-54cb8c7589-88fqc
+    namespace: prod
+    resourceVersion: "19152"
+    uid: ec1a7448-3f08-4379-a059-32979fd86428
+  kind: Event
+  lastTimestamp: "2026-12-11T12:08:05Z"
+  message: Container created
+  metadata:
+    creationTimestamp: "2026-12-11T12:08:05Z"
+    name: orders-api-54cb8c7589-88fqc.18f031b0753e3178
+    namespace: prod
+    resourceVersion: "19164"
+    uid: 013a61e9-2a5f-494b-b8d6-47b91628c45e
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: vf-platform-control-plane
+  source:
+    component: kubelet
+    host: vf-platform-control-plane
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:08:05Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{orders-api}
+    kind: Pod
+    name: orders-api-54cb8c7589-88fqc
+    namespace: prod
+    resourceVersion: "19152"
+    uid: ec1a7448-3f08-4379-a059-32979fd86428
+  kind: Event
+  lastTimestamp: "2026-12-11T12:08:05Z"
+  message: Container started
+  metadata:
+    creationTimestamp: "2026-12-11T12:08:05Z"
+    name: orders-api-54cb8c7589-88fqc.18f031b07db32b1c
+    namespace: prod
+    resourceVersion: "19165"
+    uid: 4aa23299-4e4c-48ce-a90d-dc6602f15d5c
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: vf-platform-control-plane
+  source:
+    component: kubelet
+    host: vf-platform-control-plane
+  type: Normal
+- apiVersion: v1
+  count: 3
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:08:10Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{orders-api}
+    kind: Pod
+    name: orders-api-54cb8c7589-88fqc
+    namespace: prod
+    resourceVersion: "19152"
+    uid: ec1a7448-3f08-4379-a059-32979fd86428
+  kind: Event
+  lastTimestamp: "2026-12-11T12:08:20Z"
+  message: 'Startup probe failed: Get "http://10.244.0.41:8080/actuator/health/liveness":
+    dial tcp 10.244.0.41:8080: connect: connection refused'
+  metadata:
+    creationTimestamp: "2026-12-11T12:08:10Z"
+    name: orders-api-54cb8c7589-88fqc.18f031b1911e7de7
+    namespace: prod
+    resourceVersion: "19192"
+    uid: 3e13b4e2-fbf0-4a8a-aa57-9ee1a23ca2a1
+  reason: Unhealthy
+  reportingComponent: kubelet
+  reportingInstance: vf-platform-control-plane
+  source:
+    component: kubelet
+    host: vf-platform-control-plane
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:08:04Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: orders-api-54cb8c7589
+    namespace: prod
+    resourceVersion: "19144"
+    uid: 67648019-f7c1-40d4-b0c6-e1cdd334f582
+  kind: Event
+  lastTimestamp: "2026-12-11T12:08:04Z"
+  message: 'Created pod: orders-api-54cb8c7589-88fqc'
+  metadata:
+    creationTimestamp: "2026-12-11T12:08:04Z"
+    name: orders-api-54cb8c7589.18f031b052a4c539
+    namespace: prod
+    resourceVersion: "19155"
+    uid: fec02301-cfad-44db-93af-8e41ee5ccfbe
+  reason: SuccessfulCreate
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 4
+  eventTime: null
+  firstTimestamp: "2026-12-10T20:59:02Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{orders-api}
+    kind: Pod
+    name: orders-api-7f65d8d585-t6q4l
+    namespace: prod
+    resourceVersion: "3061"
+    uid: bddf00c4-65a1-45b2-b9a3-a5af3c491b6a
+  kind: Event
+  lastTimestamp: "2026-12-11T12:08:26Z"
+  message: 'Readiness probe failed: Get "http://10.244.0.19:8080/actuator/health/readiness":
+    dial tcp 10.244.0.19:8080: connect: connection refused'
+  metadata:
+    creationTimestamp: "2026-12-11T12:08:26Z"
+    name: orders-api-7f65d8d585-t6q4l.18f000153653afb4
+    namespace: prod
+    resourceVersion: "19223"
+    uid: 347787aa-f59f-4d95-a28b-4c549c3cb3ea
+  reason: Unhealthy
+  reportingComponent: kubelet
+  reportingInstance: vf-platform-control-plane
+  source:
+    component: kubelet
+    host: vf-platform-control-plane
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:08:25Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{orders-api}
+    kind: Pod
+    name: orders-api-7f65d8d585-t6q4l
+    namespace: prod
+    resourceVersion: "3061"
+    uid: bddf00c4-65a1-45b2-b9a3-a5af3c491b6a
+  kind: Event
+  lastTimestamp: "2026-12-11T12:08:25Z"
+  message: Stopping container orders-api
+  metadata:
+    creationTimestamp: "2026-12-11T12:08:25Z"
+    name: orders-api-7f65d8d585-t6q4l.18f031b539302897
+    namespace: prod
+    resourceVersion: "19215"
+    uid: 5f158fd5-8a72-4f28-977d-e8580dfcd9ca
+  reason: Killing
+  reportingComponent: kubelet
+  reportingInstance: vf-platform-control-plane
+  source:
+    component: kubelet
+    host: vf-platform-control-plane
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:08:25Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: orders-api-7f65d8d585
+    namespace: prod
+    resourceVersion: "19207"
+    uid: 71abef50-1ad2-4264-828e-57439d575e38
+  kind: Event
+  lastTimestamp: "2026-12-11T12:08:25Z"
+  message: 'Deleted pod: orders-api-7f65d8d585-t6q4l'
+  metadata:
+    creationTimestamp: "2026-12-11T12:08:25Z"
+    name: orders-api-7f65d8d585.18f031b538363a0a
+    namespace: prod
+    resourceVersion: "19214"
+    uid: c8da8a9a-5919-4500-9c1a-6729477d2d2e
+  reason: SuccessfulDelete
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:08:04Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: orders-api
+    namespace: prod
+    resourceVersion: "19142"
+    uid: 43ab9df6-c8ed-491b-8143-e7ede72537a1
+  kind: Event
+  lastTimestamp: "2026-12-11T12:08:04Z"
+  message: Scaled up replica set orders-api-54cb8c7589 from 0 to 1
+  metadata:
+    creationTimestamp: "2026-12-11T12:08:04Z"
+    name: orders-api.18f031b04df55016
+    namespace: prod
+    resourceVersion: "19146"
+    uid: fcb1d52a-a884-4a9d-9afd-52d878def00f
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:08:25Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: orders-api
+    namespace: prod
+    resourceVersion: "19158"
+    uid: 43ab9df6-c8ed-491b-8143-e7ede72537a1
+  kind: Event
+  lastTimestamp: "2026-12-11T12:08:25Z"
+  message: Scaled down replica set orders-api-7f65d8d585 from 1 to 0
+  metadata:
+    creationTimestamp: "2026-12-11T12:08:25Z"
+    name: orders-api.18f031b537b5f6dd
+    namespace: prod
+    resourceVersion: "19208"
+    uid: d5e38c70-8768-4484-826c-9ea6d992a6e7
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:43:13Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: web-portal-746fd6866c-lh4wh
+    namespace: prod
+    resourceVersion: "22576"
+    uid: 48b74733-f54a-4a8f-b67c-9465d2f0153a
+  kind: Event
+  lastTimestamp: "2026-12-11T12:43:13Z"
+  message: Successfully assigned prod/web-portal-746fd6866c-lh4wh to vf-platform-control-plane
+  metadata:
+    creationTimestamp: "2026-12-11T12:43:13Z"
+    name: web-portal-746fd6866c-lh4wh.18f0339b68dc5f27
+    namespace: prod
+    resourceVersion: "22580"
+    uid: 8de56e79-ea10-4a17-ac6f-57676d112ae3
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:43:14Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{web-portal}
+    kind: Pod
+    name: web-portal-746fd6866c-lh4wh
+    namespace: prod
+    resourceVersion: "22579"
+    uid: 48b74733-f54a-4a8f-b67c-9465d2f0153a
+  kind: Event
+  lastTimestamp: "2026-12-11T12:43:14Z"
+  message: Container image "docker.io/library/vf-web-portal:1.0.0-v2" already present
+    on machine and can be accessed by the pod
+  metadata:
+    creationTimestamp: "2026-12-11T12:43:14Z"
+    name: web-portal-746fd6866c-lh4wh.18f0339b831ed7ed
+    namespace: prod
+    resourceVersion: "22600"
+    uid: 0517721d-ef53-42c9-885a-111b32ac5fe6
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: vf-platform-control-plane
+  source:
+    component: kubelet
+    host: vf-platform-control-plane
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:43:14Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{web-portal}
+    kind: Pod
+    name: web-portal-746fd6866c-lh4wh
+    namespace: prod
+    resourceVersion: "22579"
+    uid: 48b74733-f54a-4a8f-b67c-9465d2f0153a
+  kind: Event
+  lastTimestamp: "2026-12-11T12:43:14Z"
+  message: Container created
+  metadata:
+    creationTimestamp: "2026-12-11T12:43:14Z"
+    name: web-portal-746fd6866c-lh4wh.18f0339b8439664e
+    namespace: prod
+    resourceVersion: "22602"
+    uid: de9e4c14-4bd2-4624-8cfb-25883fe905f2
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: vf-platform-control-plane
+  source:
+    component: kubelet
+    host: vf-platform-control-plane
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:43:14Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{web-portal}
+    kind: Pod
+    name: web-portal-746fd6866c-lh4wh
+    namespace: prod
+    resourceVersion: "22579"
+    uid: 48b74733-f54a-4a8f-b67c-9465d2f0153a
+  kind: Event
+  lastTimestamp: "2026-12-11T12:43:14Z"
+  message: Container started
+  metadata:
+    creationTimestamp: "2026-12-11T12:43:14Z"
+    name: web-portal-746fd6866c-lh4wh.18f0339b8a0385e4
+    namespace: prod
+    resourceVersion: "22603"
+    uid: 355ae303-9916-4475-b7da-5c67ad73f623
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: vf-platform-control-plane
+  source:
+    component: kubelet
+    host: vf-platform-control-plane
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:45:29Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: web-portal-746fd6866c-lzmgd
+    namespace: prod
+    resourceVersion: "22860"
+    uid: 8023aa91-80df-4bd2-b38a-c5ecaf98190f
+  kind: Event
+  lastTimestamp: "2026-12-11T12:45:29Z"
+  message: Successfully assigned prod/web-portal-746fd6866c-lzmgd to vf-platform-control-plane
+  metadata:
+    creationTimestamp: "2026-12-11T12:45:29Z"
+    name: web-portal-746fd6866c-lzmgd.18f033bae48e8777
+    namespace: prod
+    resourceVersion: "22864"
+    uid: 5952fdfb-fba1-4006-8ba3-6c2b893194c0
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:45:29Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{web-portal}
+    kind: Pod
+    name: web-portal-746fd6866c-lzmgd
+    namespace: prod
+    resourceVersion: "22862"
+    uid: 8023aa91-80df-4bd2-b38a-c5ecaf98190f
+  kind: Event
+  lastTimestamp: "2026-12-11T12:45:29Z"
+  message: Container image "docker.io/library/vf-web-portal:1.0.0-v2" already present
+    on machine and can be accessed by the pod
+  metadata:
+    creationTimestamp: "2026-12-11T12:45:29Z"
+    name: web-portal-746fd6866c-lzmgd.18f033baff50d9ac
+    namespace: prod
+    resourceVersion: "22870"
+    uid: 608ca8e1-05bb-4773-bb5e-a14a38067e6f
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: vf-platform-control-plane
+  source:
+    component: kubelet
+    host: vf-platform-control-plane
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:45:29Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{web-portal}
+    kind: Pod
+    name: web-portal-746fd6866c-lzmgd
+    namespace: prod
+    resourceVersion: "22862"
+    uid: 8023aa91-80df-4bd2-b38a-c5ecaf98190f
+  kind: Event
+  lastTimestamp: "2026-12-11T12:45:29Z"
+  message: Container created
+  metadata:
+    creationTimestamp: "2026-12-11T12:45:29Z"
+    name: web-portal-746fd6866c-lzmgd.18f033bb004f3cf5
+    namespace: prod
+    resourceVersion: "22872"
+    uid: 92f3369a-ba6f-4546-b267-5411c7a8e042
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: vf-platform-control-plane
+  source:
+    component: kubelet
+    host: vf-platform-control-plane
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:45:29Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{web-portal}
+    kind: Pod
+    name: web-portal-746fd6866c-lzmgd
+    namespace: prod
+    resourceVersion: "22862"
+    uid: 8023aa91-80df-4bd2-b38a-c5ecaf98190f
+  kind: Event
+  lastTimestamp: "2026-12-11T12:45:29Z"
+  message: Container started
+  metadata:
+    creationTimestamp: "2026-12-11T12:45:29Z"
+    name: web-portal-746fd6866c-lzmgd.18f033bb070f3ac3
+    namespace: prod
+    resourceVersion: "22874"
+    uid: 98215c5d-22d1-4a1a-8be5-2af825ce895c
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: vf-platform-control-plane
+  source:
+    component: kubelet
+    host: vf-platform-control-plane
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:52:29Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{web-portal}
+    kind: Pod
+    name: web-portal-746fd6866c-lzmgd
+    namespace: prod
+    resourceVersion: "22862"
+    uid: 8023aa91-80df-4bd2-b38a-c5ecaf98190f
+  kind: Event
+  lastTimestamp: "2026-12-11T12:52:29Z"
+  message: Stopping container web-portal
+  metadata:
+    creationTimestamp: "2026-12-11T12:52:29Z"
+    name: web-portal-746fd6866c-lzmgd.18f0341cc8ddc428
+    namespace: prod
+    resourceVersion: "23516"
+    uid: 9aaa854a-4fd4-4c13-9961-b909274ab9d9
+  reason: Killing
+  reportingComponent: kubelet
+  reportingInstance: vf-platform-control-plane
+  source:
+    component: kubelet
+    host: vf-platform-control-plane
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:58:44Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: web-portal-746fd6866c-sdxh6
+    namespace: prod
+    resourceVersion: "24114"
+    uid: 0aa252a5-c4bf-4033-9089-218abfd47932
+  kind: Event
+  lastTimestamp: "2026-12-11T12:58:44Z"
+  message: Successfully assigned prod/web-portal-746fd6866c-sdxh6 to vf-platform-control-plane
+  metadata:
+    creationTimestamp: "2026-12-11T12:58:44Z"
+    name: web-portal-746fd6866c-sdxh6.18f0347432fbf98f
+    namespace: prod
+    resourceVersion: "24118"
+    uid: 83560895-a373-4584-8b2e-cf8393549d5c
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:58:45Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{web-portal}
+    kind: Pod
+    name: web-portal-746fd6866c-sdxh6
+    namespace: prod
+    resourceVersion: "24115"
+    uid: 0aa252a5-c4bf-4033-9089-218abfd47932
+  kind: Event
+  lastTimestamp: "2026-12-11T12:58:45Z"
+  message: Container image "docker.io/library/vf-web-portal:1.0.0-v2" already present
+    on machine and can be accessed by the pod
+  metadata:
+    creationTimestamp: "2026-12-11T12:58:45Z"
+    name: web-portal-746fd6866c-sdxh6.18f034744ff857d6
+    namespace: prod
+    resourceVersion: "24127"
+    uid: bd63ed43-9331-45c1-acc1-01a1180e80a7
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: vf-platform-control-plane
+  source:
+    component: kubelet
+    host: vf-platform-control-plane
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:58:45Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{web-portal}
+    kind: Pod
+    name: web-portal-746fd6866c-sdxh6
+    namespace: prod
+    resourceVersion: "24115"
+    uid: 0aa252a5-c4bf-4033-9089-218abfd47932
+  kind: Event
+  lastTimestamp: "2026-12-11T12:58:45Z"
+  message: Container created
+  metadata:
+    creationTimestamp: "2026-12-11T12:58:45Z"
+    name: web-portal-746fd6866c-sdxh6.18f03474510ded89
+    namespace: prod
+    resourceVersion: "24129"
+    uid: 0812fd97-088f-43f7-b6ec-b62591a5d1fe
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: vf-platform-control-plane
+  source:
+    component: kubelet
+    host: vf-platform-control-plane
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:58:45Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{web-portal}
+    kind: Pod
+    name: web-portal-746fd6866c-sdxh6
+    namespace: prod
+    resourceVersion: "24115"
+    uid: 0aa252a5-c4bf-4033-9089-218abfd47932
+  kind: Event
+  lastTimestamp: "2026-12-11T12:58:45Z"
+  message: Container started
+  metadata:
+    creationTimestamp: "2026-12-11T12:58:45Z"
+    name: web-portal-746fd6866c-sdxh6.18f0347458bb1964
+    namespace: prod
+    resourceVersion: "24130"
+    uid: b1b8a0c3-173b-4e78-bfa7-f12fa8368a5e
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: vf-platform-control-plane
+  source:
+    component: kubelet
+    host: vf-platform-control-plane
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:17:35Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: web-portal-746fd6866c-wptgk
+    namespace: prod
+    resourceVersion: "20087"
+    uid: 0d06866c-42cc-4a44-9b0c-b16d2aa03e57
+  kind: Event
+  lastTimestamp: "2026-12-11T12:17:35Z"
+  message: Successfully assigned prod/web-portal-746fd6866c-wptgk to vf-platform-control-plane
+  metadata:
+    creationTimestamp: "2026-12-11T12:17:35Z"
+    name: web-portal-746fd6866c-wptgk.18f032351f4166bb
+    namespace: prod
+    resourceVersion: "20093"
+    uid: 41055ec6-da53-4647-8d40-fcc474d089ac
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:17:35Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{web-portal}
+    kind: Pod
+    name: web-portal-746fd6866c-wptgk
+    namespace: prod
+    resourceVersion: "20089"
+    uid: 0d06866c-42cc-4a44-9b0c-b16d2aa03e57
+  kind: Event
+  lastTimestamp: "2026-12-11T12:17:35Z"
+  message: Container image "docker.io/library/vf-web-portal:1.0.0-v2" already present
+    on machine and can be accessed by the pod
+  metadata:
+    creationTimestamp: "2026-12-11T12:17:35Z"
+    name: web-portal-746fd6866c-wptgk.18f032353dfdbdca
+    namespace: prod
+    resourceVersion: "20103"
+    uid: 89920a7f-a393-4769-b90d-9035f24ec4ee
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: vf-platform-control-plane
+  source:
+    component: kubelet
+    host: vf-platform-control-plane
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:17:35Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{web-portal}
+    kind: Pod
+    name: web-portal-746fd6866c-wptgk
+    namespace: prod
+    resourceVersion: "20089"
+    uid: 0d06866c-42cc-4a44-9b0c-b16d2aa03e57
+  kind: Event
+  lastTimestamp: "2026-12-11T12:17:35Z"
+  message: Container created
+  metadata:
+    creationTimestamp: "2026-12-11T12:17:35Z"
+    name: web-portal-746fd6866c-wptgk.18f032353f7b0402
+    namespace: prod
+    resourceVersion: "20105"
+    uid: 4844878f-e368-465c-991c-2c9823dad15e
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: vf-platform-control-plane
+  source:
+    component: kubelet
+    host: vf-platform-control-plane
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:17:35Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{web-portal}
+    kind: Pod
+    name: web-portal-746fd6866c-wptgk
+    namespace: prod
+    resourceVersion: "20089"
+    uid: 0d06866c-42cc-4a44-9b0c-b16d2aa03e57
+  kind: Event
+  lastTimestamp: "2026-12-11T12:17:35Z"
+  message: Container started
+  metadata:
+    creationTimestamp: "2026-12-11T12:17:35Z"
+    name: web-portal-746fd6866c-wptgk.18f03235490bd98e
+    namespace: prod
+    resourceVersion: "20106"
+    uid: 6e67bb0e-24b6-4c4d-bc57-30601a610008
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: vf-platform-control-plane
+  source:
+    component: kubelet
+    host: vf-platform-control-plane
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:17:37Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{web-portal}
+    kind: Pod
+    name: web-portal-746fd6866c-wptgk
+    namespace: prod
+    resourceVersion: "20089"
+    uid: 0d06866c-42cc-4a44-9b0c-b16d2aa03e57
+  kind: Event
+  lastTimestamp: "2026-12-11T12:17:37Z"
+  message: 'Startup probe failed: Get "http://10.244.0.45:8080/api/health": dial tcp
+    10.244.0.45:8080: connect: connection refused'
+  metadata:
+    creationTimestamp: "2026-12-11T12:17:37Z"
+    name: web-portal-746fd6866c-wptgk.18f03235aa4bbb2c
+    namespace: prod
+    resourceVersion: "20113"
+    uid: 13a2807a-09f6-40fb-b0d6-90236526d4da
+  reason: Unhealthy
+  reportingComponent: kubelet
+  reportingInstance: vf-platform-control-plane
+  source:
+    component: kubelet
+    host: vf-platform-control-plane
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:37:01Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{web-portal}
+    kind: Pod
+    name: web-portal-746fd6866c-wptgk
+    namespace: prod
+    resourceVersion: "20089"
+    uid: 0d06866c-42cc-4a44-9b0c-b16d2aa03e57
+  kind: Event
+  lastTimestamp: "2026-12-11T12:37:01Z"
+  message: Stopping container web-portal
+  metadata:
+    creationTimestamp: "2026-12-11T12:37:01Z"
+    name: web-portal-746fd6866c-wptgk.18f033449ae47080
+    namespace: prod
+    resourceVersion: "21974"
+    uid: c4b0c056-36db-4353-9fcc-1d490ae25ca0
+  reason: Killing
+  reportingComponent: kubelet
+  reportingInstance: vf-platform-control-plane
+  source:
+    component: kubelet
+    host: vf-platform-control-plane
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:17:35Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: web-portal-746fd6866c
+    namespace: prod
+    resourceVersion: "20083"
+    uid: e57800e9-33a3-4357-968c-3514865af645
+  kind: Event
+  lastTimestamp: "2026-12-11T12:17:35Z"
+  message: 'Created pod: web-portal-746fd6866c-wptgk'
+  metadata:
+    creationTimestamp: "2026-12-11T12:17:35Z"
+    name: web-portal-746fd6866c.18f032351ea2b3d2
+    namespace: prod
+    resourceVersion: "20092"
+    uid: 2bffaf44-a857-4728-9fa8-2b27d133db36
+  reason: SuccessfulCreate
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:37:01Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: web-portal-746fd6866c
+    namespace: prod
+    resourceVersion: "21966"
+    uid: e57800e9-33a3-4357-968c-3514865af645
+  kind: Event
+  lastTimestamp: "2026-12-11T12:37:01Z"
+  message: 'Deleted pod: web-portal-746fd6866c-wptgk'
+  metadata:
+    creationTimestamp: "2026-12-11T12:37:01Z"
+    name: web-portal-746fd6866c.18f033449aa1716a
+    namespace: prod
+    resourceVersion: "21970"
+    uid: c6dafb0e-a4b9-454e-ab5c-d79ca2b3ec44
+  reason: SuccessfulDelete
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:43:13Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: web-portal-746fd6866c
+    namespace: prod
+    resourceVersion: "22572"
+    uid: e57800e9-33a3-4357-968c-3514865af645
+  kind: Event
+  lastTimestamp: "2026-12-11T12:43:13Z"
+  message: 'Created pod: web-portal-746fd6866c-lh4wh'
+  metadata:
+    creationTimestamp: "2026-12-11T12:43:13Z"
+    name: web-portal-746fd6866c.18f0339b68537a7f
+    namespace: prod
+    resourceVersion: "22577"
+    uid: 3b2d4503-0254-4911-907c-d13fc4368c22
+  reason: SuccessfulCreate
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:45:29Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: web-portal-746fd6866c
+    namespace: prod
+    resourceVersion: "22855"
+    uid: e57800e9-33a3-4357-968c-3514865af645
+  kind: Event
+  lastTimestamp: "2026-12-11T12:45:29Z"
+  message: 'Created pod: web-portal-746fd6866c-lzmgd'
+  metadata:
+    creationTimestamp: "2026-12-11T12:45:29Z"
+    name: web-portal-746fd6866c.18f033bae3edede3
+    namespace: prod
+    resourceVersion: "22861"
+    uid: 520ad989-4a7e-4d47-b4e8-4f4091c5e881
+  reason: SuccessfulCreate
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:52:29Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: web-portal-746fd6866c
+    namespace: prod
+    resourceVersion: "23511"
+    uid: e57800e9-33a3-4357-968c-3514865af645
+  kind: Event
+  lastTimestamp: "2026-12-11T12:52:29Z"
+  message: 'Deleted pod: web-portal-746fd6866c-lzmgd'
+  metadata:
+    creationTimestamp: "2026-12-11T12:52:29Z"
+    name: web-portal-746fd6866c.18f0341cc90eaffd
+    namespace: prod
+    resourceVersion: "23519"
+    uid: 6f69dd42-fd56-4791-9bec-c23d2b435b9a
+  reason: SuccessfulDelete
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:58:44Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: web-portal-746fd6866c
+    namespace: prod
+    resourceVersion: "24109"
+    uid: e57800e9-33a3-4357-968c-3514865af645
+  kind: Event
+  lastTimestamp: "2026-12-11T12:58:44Z"
+  message: 'Created pod: web-portal-746fd6866c-sdxh6'
+  metadata:
+    creationTimestamp: "2026-12-11T12:58:44Z"
+    name: web-portal-746fd6866c.18f0347432c6a60c
+    namespace: prod
+    resourceVersion: "24116"
+    uid: 549ba850-0ef8-4c40-a101-84c36c632acb
+  reason: SuccessfulCreate
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:17:39Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{web-portal}
+    kind: Pod
+    name: web-portal-7857cb78c5-5shz5
+    namespace: prod
+    resourceVersion: "3043"
+    uid: 813e7a32-5112-4340-9e36-78c2aa05e505
+  kind: Event
+  lastTimestamp: "2026-12-11T12:17:39Z"
+  message: Stopping container web-portal
+  metadata:
+    creationTimestamp: "2026-12-11T12:17:39Z"
+    name: web-portal-7857cb78c5-5shz5.18f0323633792940
+    namespace: prod
+    resourceVersion: "20129"
+    uid: 3012d2b7-f19e-4e50-bf10-b4eff4c7ed16
+  reason: Killing
+  reportingComponent: kubelet
+  reportingInstance: vf-platform-control-plane
+  source:
+    component: kubelet
+    host: vf-platform-control-plane
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:17:39Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: web-portal-7857cb78c5
+    namespace: prod
+    resourceVersion: "20123"
+    uid: 86b5e1fd-f218-4aec-b996-6b77a0704daf
+  kind: Event
+  lastTimestamp: "2026-12-11T12:17:39Z"
+  message: 'Deleted pod: web-portal-7857cb78c5-5shz5'
+  metadata:
+    creationTimestamp: "2026-12-11T12:17:39Z"
+    name: web-portal-7857cb78c5.18f032363314c4e1
+    namespace: prod
+    resourceVersion: "20127"
+    uid: d9f94088-5590-4a04-b0bf-efd710de207d
+  reason: SuccessfulDelete
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:36:58Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: web-portal-859db9fb87-2p7rd
+    namespace: prod
+    resourceVersion: "21929"
+    uid: cad69d48-936f-41c6-82e4-338aef2a7310
+  kind: Event
+  lastTimestamp: "2026-12-11T12:36:58Z"
+  message: Successfully assigned prod/web-portal-859db9fb87-2p7rd to vf-platform-control-plane
+  metadata:
+    creationTimestamp: "2026-12-11T12:36:58Z"
+    name: web-portal-859db9fb87-2p7rd.18f03343f1b0e655
+    namespace: prod
+    resourceVersion: "21934"
+    uid: c66990af-1082-4521-8930-8d47ac678e8b
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:36:58Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{web-portal}
+    kind: Pod
+    name: web-portal-859db9fb87-2p7rd
+    namespace: prod
+    resourceVersion: "21931"
+    uid: cad69d48-936f-41c6-82e4-338aef2a7310
+  kind: Event
+  lastTimestamp: "2026-12-11T12:36:58Z"
+  message: Container image "docker.io/library/vf-web-portal:1.0.0-v2" already present
+    on machine and can be accessed by the pod
+  metadata:
+    creationTimestamp: "2026-12-11T12:36:58Z"
+    name: web-portal-859db9fb87-2p7rd.18f033440c909682
+    namespace: prod
+    resourceVersion: "21945"
+    uid: d2489131-926b-4239-9d21-6a97c8b99120
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: vf-platform-control-plane
+  source:
+    component: kubelet
+    host: vf-platform-control-plane
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:36:58Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{web-portal}
+    kind: Pod
+    name: web-portal-859db9fb87-2p7rd
+    namespace: prod
+    resourceVersion: "21931"
+    uid: cad69d48-936f-41c6-82e4-338aef2a7310
+  kind: Event
+  lastTimestamp: "2026-12-11T12:36:58Z"
+  message: Container created
+  metadata:
+    creationTimestamp: "2026-12-11T12:36:58Z"
+    name: web-portal-859db9fb87-2p7rd.18f033440d8a62ad
+    namespace: prod
+    resourceVersion: "21949"
+    uid: 15e0d240-61ca-40f4-bd48-e59d0bf55891
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: vf-platform-control-plane
+  source:
+    component: kubelet
+    host: vf-platform-control-plane
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:36:58Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{web-portal}
+    kind: Pod
+    name: web-portal-859db9fb87-2p7rd
+    namespace: prod
+    resourceVersion: "21931"
+    uid: cad69d48-936f-41c6-82e4-338aef2a7310
+  kind: Event
+  lastTimestamp: "2026-12-11T12:36:58Z"
+  message: Container started
+  metadata:
+    creationTimestamp: "2026-12-11T12:36:58Z"
+    name: web-portal-859db9fb87-2p7rd.18f03344132ed616
+    namespace: prod
+    resourceVersion: "21950"
+    uid: 6297fa49-2fd6-4307-9ee8-2401d024a7e1
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: vf-platform-control-plane
+  source:
+    component: kubelet
+    host: vf-platform-control-plane
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:43:16Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{web-portal}
+    kind: Pod
+    name: web-portal-859db9fb87-2p7rd
+    namespace: prod
+    resourceVersion: "21931"
+    uid: cad69d48-936f-41c6-82e4-338aef2a7310
+  kind: Event
+  lastTimestamp: "2026-12-11T12:43:16Z"
+  message: Stopping container web-portal
+  metadata:
+    creationTimestamp: "2026-12-11T12:43:16Z"
+    name: web-portal-859db9fb87-2p7rd.18f0339c1d824285
+    namespace: prod
+    resourceVersion: "22621"
+    uid: 3a8c77ae-d0b3-4e84-bea6-08f30c3de01f
+  reason: Killing
+  reportingComponent: kubelet
+  reportingInstance: vf-platform-control-plane
+  source:
+    component: kubelet
+    host: vf-platform-control-plane
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:36:58Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: web-portal-859db9fb87
+    namespace: prod
+    resourceVersion: "21925"
+    uid: d10e6e01-e3be-4741-93bb-25a6f8b31ed2
+  kind: Event
+  lastTimestamp: "2026-12-11T12:36:58Z"
+  message: 'Created pod: web-portal-859db9fb87-2p7rd'
+  metadata:
+    creationTimestamp: "2026-12-11T12:36:58Z"
+    name: web-portal-859db9fb87.18f03343f15a3654
+    namespace: prod
+    resourceVersion: "21932"
+    uid: bbad2ec1-6dfe-4dda-b97a-d24455d5e335
+  reason: SuccessfulCreate
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:43:16Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: web-portal-859db9fb87
+    namespace: prod
+    resourceVersion: "22615"
+    uid: d10e6e01-e3be-4741-93bb-25a6f8b31ed2
+  kind: Event
+  lastTimestamp: "2026-12-11T12:43:16Z"
+  message: 'Deleted pod: web-portal-859db9fb87-2p7rd'
+  metadata:
+    creationTimestamp: "2026-12-11T12:43:16Z"
+    name: web-portal-859db9fb87.18f0339c1d36e423
+    namespace: prod
+    resourceVersion: "22620"
+    uid: 4c7a52ad-a17b-423e-a4b6-79fb98d7c7d2
+  reason: SuccessfulDelete
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 2
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:17:35Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: web-portal
+    namespace: prod
+    resourceVersion: "20082"
+    uid: eed4e865-233e-4e02-adb2-f2982afaddf0
+  kind: Event
+  lastTimestamp: "2026-12-11T12:43:13Z"
+  message: Scaled up replica set web-portal-746fd6866c from 0 to 1
+  metadata:
+    creationTimestamp: "2026-12-11T12:17:35Z"
+    name: web-portal.18f032351d2a4826
+    namespace: prod
+    resourceVersion: "22573"
+    uid: 0ccb1a9f-f6c8-4d11-b8b2-d54ac0cfe3dd
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:17:39Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: web-portal
+    namespace: prod
+    resourceVersion: "20096"
+    uid: eed4e865-233e-4e02-adb2-f2982afaddf0
+  kind: Event
+  lastTimestamp: "2026-12-11T12:17:39Z"
+  message: Scaled down replica set web-portal-7857cb78c5 from 1 to 0
+  metadata:
+    creationTimestamp: "2026-12-11T12:17:39Z"
+    name: web-portal.18f0323632851884
+    namespace: prod
+    resourceVersion: "20124"
+    uid: 5384d8f7-ff59-43d6-92ee-521562b69fc7
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:36:58Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: web-portal
+    namespace: prod
+    resourceVersion: "21924"
+    uid: eed4e865-233e-4e02-adb2-f2982afaddf0
+  kind: Event
+  lastTimestamp: "2026-12-11T12:36:58Z"
+  message: Scaled up replica set web-portal-859db9fb87 from 0 to 1
+  metadata:
+    creationTimestamp: "2026-12-11T12:36:58Z"
+    name: web-portal.18f03343f06f5d2b
+    namespace: prod
+    resourceVersion: "21926"
+    uid: d974289a-960d-47e4-8535-a14ad368cb3e
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:37:01Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: web-portal
+    namespace: prod
+    resourceVersion: "21938"
+    uid: eed4e865-233e-4e02-adb2-f2982afaddf0
+  kind: Event
+  lastTimestamp: "2026-12-11T12:37:01Z"
+  message: Scaled down replica set web-portal-746fd6866c from 1 to 0
+  metadata:
+    creationTimestamp: "2026-12-11T12:37:01Z"
+    name: web-portal.18f033449a1e1e9d
+    namespace: prod
+    resourceVersion: "21968"
+    uid: 0afc6f7d-59e4-4d3f-9001-f066ce719bf5
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:43:16Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: web-portal
+    namespace: prod
+    resourceVersion: "22584"
+    uid: eed4e865-233e-4e02-adb2-f2982afaddf0
+  kind: Event
+  lastTimestamp: "2026-12-11T12:43:16Z"
+  message: Scaled down replica set web-portal-859db9fb87 from 1 to 0
+  metadata:
+    creationTimestamp: "2026-12-11T12:43:16Z"
+    name: web-portal.18f0339c1ce43a32
+    namespace: prod
+    resourceVersion: "22616"
+    uid: 10c538b1-8fe9-407c-b738-57cfc187c7cb
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:43:28Z"
+  involvedObject:
+    apiVersion: autoscaling/v2
+    kind: HorizontalPodAutoscaler
+    name: web-portal
+    namespace: prod
+    resourceVersion: "22582"
+    uid: ba4abd14-10c9-4fde-aafe-09bd2708704d
+  kind: Event
+  lastTimestamp: "2026-12-11T12:43:28Z"
+  message: 'failed to get cpu utilization: did not receive metrics for targeted pods
+    (pods might be unready)'
+  metadata:
+    creationTimestamp: "2026-12-11T12:43:28Z"
+    name: web-portal.18f0339ee878a7c5
+    namespace: prod
+    resourceVersion: "22655"
+    uid: 4274bae5-e475-48b5-a0df-a7719bfd9510
+  reason: FailedGetResourceMetric
+  reportingComponent: horizontal-pod-autoscaler
+  reportingInstance: ""
+  source:
+    component: horizontal-pod-autoscaler
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:43:28Z"
+  involvedObject:
+    apiVersion: autoscaling/v2
+    kind: HorizontalPodAutoscaler
+    name: web-portal
+    namespace: prod
+    resourceVersion: "22582"
+    uid: ba4abd14-10c9-4fde-aafe-09bd2708704d
+  kind: Event
+  lastTimestamp: "2026-12-11T12:43:28Z"
+  message: 'invalid metrics (1 invalid out of 1), first error is: failed to get cpu
+    resource metric value: failed to get cpu utilization: did not receive metrics
+    for targeted pods (pods might be unready)'
+  metadata:
+    creationTimestamp: "2026-12-11T12:43:28Z"
+    name: web-portal.18f0339ee8df11dd
+    namespace: prod
+    resourceVersion: "22657"
+    uid: acf93ebc-2d9a-4097-9182-9eb2ccafe64c
+  reason: FailedComputeMetricsReplicas
+  reportingComponent: horizontal-pod-autoscaler
+  reportingInstance: ""
+  source:
+    component: horizontal-pod-autoscaler
+  type: Warning
+- apiVersion: v1
+  count: 2
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:45:29Z"
+  involvedObject:
+    apiVersion: autoscaling/v2
+    kind: HorizontalPodAutoscaler
+    name: web-portal
+    namespace: prod
+    resourceVersion: "22831"
+    uid: ba4abd14-10c9-4fde-aafe-09bd2708704d
+  kind: Event
+  lastTimestamp: "2026-12-11T12:58:44Z"
+  message: 'New size: 2; reason: cpu resource utilization (percentage of request)
+    above target'
+  metadata:
+    creationTimestamp: "2026-12-11T12:45:29Z"
+    name: web-portal.18f033bae220737e
+    namespace: prod
+    resourceVersion: "24108"
+    uid: 1a62ed55-9c61-44bc-9f14-d7f23c9fe4c1
+  reason: SuccessfulRescale
+  reportingComponent: horizontal-pod-autoscaler
+  reportingInstance: ""
+  source:
+    component: horizontal-pod-autoscaler
+  type: Normal
+- apiVersion: v1
+  count: 2
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:45:29Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: web-portal
+    namespace: prod
+    resourceVersion: "22853"
+    uid: eed4e865-233e-4e02-adb2-f2982afaddf0
+  kind: Event
+  lastTimestamp: "2026-12-11T12:58:44Z"
+  message: Scaled up replica set web-portal-746fd6866c from 1 to 2
+  metadata:
+    creationTimestamp: "2026-12-11T12:45:29Z"
+    name: web-portal.18f033bae2bebb5c
+    namespace: prod
+    resourceVersion: "24111"
+    uid: 16b3770c-eca9-4435-8fde-589ab6b8f526
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:52:29Z"
+  involvedObject:
+    apiVersion: autoscaling/v2
+    kind: HorizontalPodAutoscaler
+    name: web-portal
+    namespace: prod
+    resourceVersion: "23441"
+    uid: ba4abd14-10c9-4fde-aafe-09bd2708704d
+  kind: Event
+  lastTimestamp: "2026-12-11T12:52:29Z"
+  message: 'New size: 1; reason: All metrics below target'
+  metadata:
+    creationTimestamp: "2026-12-11T12:52:29Z"
+    name: web-portal.18f0341cc7a2445a
+    namespace: prod
+    resourceVersion: "23512"
+    uid: b60ff036-40c5-4635-ba8b-ea28f03eacf3
+  reason: SuccessfulRescale
+  reportingComponent: horizontal-pod-autoscaler
+  reportingInstance: ""
+  source:
+    component: horizontal-pod-autoscaler
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-11T12:52:29Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: web-portal
+    namespace: prod
+    resourceVersion: "23509"
+    uid: eed4e865-233e-4e02-adb2-f2982afaddf0
+  kind: Event
+  lastTimestamp: "2026-12-11T12:52:29Z"
+  message: Scaled down replica set web-portal-746fd6866c from 2 to 1
+  metadata:
+    creationTimestamp: "2026-12-11T12:52:29Z"
+    name: web-portal.18f0341cc8375b34
+    namespace: prod
+    resourceVersion: "23513"
+    uid: 96b2eedd-c234-48a9-b24f-97365d609b7c
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+kind: List
+metadata:
+  resourceVersion: ""
