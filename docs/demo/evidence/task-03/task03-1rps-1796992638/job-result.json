@@ -1,0 +1,116 @@
+{
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "metadata": {
+        "creationTimestamp": "2026-12-11T12:37:19Z",
+        "generation": 1,
+        "labels": {
+            "batch.kubernetes.io/controller-uid": "38f2c17b-d9ef-46c7-89e7-dad5e3069c05",
+            "batch.kubernetes.io/job-name": "task03-1rps-1796992638",
+            "controller-uid": "38f2c17b-d9ef-46c7-89e7-dad5e3069c05",
+            "job-name": "task03-1rps-1796992638"
+        },
+        "name": "task03-1rps-1796992638",
+        "namespace": "loadtest",
+        "resourceVersion": "22210",
+        "uid": "38f2c17b-d9ef-46c7-89e7-dad5e3069c05"
+    },
+    "spec": {
+        "activeDeadlineSeconds": 210,
+        "backoffLimit": 0,
+        "completionMode": "NonIndexed",
+        "completions": 1,
+        "manualSelector": false,
+        "parallelism": 1,
+        "podReplacementPolicy": "TerminatingOrFailed",
+        "selector": {
+            "matchLabels": {
+                "batch.kubernetes.io/controller-uid": "38f2c17b-d9ef-46c7-89e7-dad5e3069c05"
+            }
+        },
+        "suspend": false,
+        "template": {
+            "metadata": {
+                "labels": {
+                    "batch.kubernetes.io/controller-uid": "38f2c17b-d9ef-46c7-89e7-dad5e3069c05",
+                    "batch.kubernetes.io/job-name": "task03-1rps-1796992638",
+                    "controller-uid": "38f2c17b-d9ef-46c7-89e7-dad5e3069c05",
+                    "job-name": "task03-1rps-1796992638"
+                }
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "args": [
+                            "run",
+                            "/scripts/load.js"
+                        ],
+                        "env": [
+                            {
+                                "name": "RPS",
+                                "value": "1"
+                            },
+                            {
+                                "name": "DURATION",
+                                "value": "2m"
+                            }
+                        ],
+                        "image": "grafana/k6@sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e",
+                        "imagePullPolicy": "IfNotPresent",
+                        "name": "k6",
+                        "resources": {},
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/scripts",
+                                "name": "scripts",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "restartPolicy": "Never",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "terminationGracePeriodSeconds": 30,
+                "volumes": [
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "task03-k6-validated"
+                        },
+                        "name": "scripts"
+                    }
+                ]
+            }
+        }
+    },
+    "status": {
+        "completionTime": "2026-12-11T12:39:23Z",
+        "conditions": [
+            {
+                "lastProbeTime": "2026-12-11T12:39:23Z",
+                "lastTransitionTime": "2026-12-11T12:39:23Z",
+                "message": "Reached expected number of succeeded pods",
+                "reason": "CompletionsReached",
+                "status": "True",
+                "type": "SuccessCriteriaMet"
+            },
+            {
+                "lastProbeTime": "2026-12-11T12:39:23Z",
+                "lastTransitionTime": "2026-12-11T12:39:23Z",
+                "message": "Reached expected number of succeeded pods",
+                "reason": "CompletionsReached",
+                "status": "True",
+                "type": "Complete"
+            }
+        ],
+        "ready": 0,
+        "startTime": "2026-12-11T12:37:19Z",
+        "succeeded": 1,
+        "terminating": 0,
+        "uncountedTerminatedPods": {}
+    }
+}
