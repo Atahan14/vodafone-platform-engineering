@@ -1,0 +1,196 @@
+Fri Dec 11 11:57:44 AM UTC 2026
+NAME                        CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+vf-platform-control-plane   272m         6%       2372Mi          30%
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-7f65d8d585-t6q4l   4m           163Mi
+web-portal-7857cb78c5-5shz5   2m           47Mi
+error: metrics not available yet
+Fri Dec 11 11:57:50 AM UTC 2026
+NAME                        CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+vf-platform-control-plane   272m         6%       2372Mi          30%
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-7f65d8d585-t6q4l   4m           163Mi
+web-portal-7857cb78c5-5shz5   2m           47Mi
+error: metrics not available yet
+Fri Dec 11 11:57:55 AM UTC 2026
+NAME                        CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+vf-platform-control-plane   272m         6%       2372Mi          30%
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-7f65d8d585-t6q4l   4m           163Mi
+web-portal-7857cb78c5-5shz5   2m           47Mi
+error: metrics not available yet
+Fri Dec 11 11:58:00 AM UTC 2026
+NAME                        CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+vf-platform-control-plane   463m         11%      2403Mi          30%
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-7f65d8d585-t6q4l   24m          163Mi
+web-portal-7857cb78c5-5shz5   88m          54Mi
+NAME                           CPU(cores)   MEMORY(bytes)
+task03-7rps-1796990264-l2gds   35m          22Mi
+Fri Dec 11 11:58:05 AM UTC 2026
+NAME                        CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+vf-platform-control-plane   463m         11%      2403Mi          30%
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-7f65d8d585-t6q4l   24m          163Mi
+web-portal-7857cb78c5-5shz5   88m          54Mi
+NAME                           CPU(cores)   MEMORY(bytes)
+task03-7rps-1796990264-l2gds   35m          22Mi
+Fri Dec 11 11:58:11 AM UTC 2026
+NAME                        CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+vf-platform-control-plane   463m         11%      2403Mi          30%
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-7f65d8d585-t6q4l   24m          163Mi
+web-portal-7857cb78c5-5shz5   88m          54Mi
+NAME                           CPU(cores)   MEMORY(bytes)
+task03-7rps-1796990264-l2gds   35m          22Mi
+Fri Dec 11 11:58:16 AM UTC 2026
+NAME                        CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+vf-platform-control-plane   588m         14%      2431Mi          30%
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-7f65d8d585-t6q4l   172m         164Mi
+web-portal-7857cb78c5-5shz5   145m         59Mi
+NAME                           CPU(cores)   MEMORY(bytes)
+task03-7rps-1796990264-l2gds   35m          22Mi
+Fri Dec 11 11:58:21 AM UTC 2026
+NAME                        CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+vf-platform-control-plane   588m         14%      2431Mi          30%
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-7f65d8d585-t6q4l   172m         164Mi
+web-portal-7857cb78c5-5shz5   145m         59Mi
+NAME                           CPU(cores)   MEMORY(bytes)
+task03-7rps-1796990264-l2gds   35m          22Mi
+Fri Dec 11 11:58:26 AM UTC 2026
+NAME                        CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+vf-platform-control-plane   588m         14%      2431Mi          30%
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-7f65d8d585-t6q4l   172m         164Mi
+web-portal-7857cb78c5-5shz5   145m         59Mi
+NAME                           CPU(cores)   MEMORY(bytes)
+task03-7rps-1796990264-l2gds   35m          22Mi
+Fri Dec 11 11:58:32 AM UTC 2026
+NAME                        CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+vf-platform-control-plane   578m         14%      2439Mi          30%
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-7f65d8d585-t6q4l   184m         172Mi
+web-portal-7857cb78c5-5shz5   134m         61Mi
+NAME                           CPU(cores)   MEMORY(bytes)
+task03-7rps-1796990264-l2gds   25m          24Mi
+Fri Dec 11 11:58:37 AM UTC 2026
+NAME                        CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+vf-platform-control-plane   578m         14%      2439Mi          30%
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-7f65d8d585-t6q4l   184m         172Mi
+web-portal-7857cb78c5-5shz5   134m         61Mi
+NAME                           CPU(cores)   MEMORY(bytes)
+task03-7rps-1796990264-l2gds   25m          24Mi
+Fri Dec 11 11:58:42 AM UTC 2026
+NAME                        CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+vf-platform-control-plane   572m         14%      2432Mi          30%
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-7f65d8d585-t6q4l   177m         168Mi
+web-portal-7857cb78c5-5shz5   135m         61Mi
+NAME                           CPU(cores)   MEMORY(bytes)
+task03-7rps-1796990264-l2gds   24m          26Mi
+Fri Dec 11 11:58:47 AM UTC 2026
+NAME                        CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+vf-platform-control-plane   572m         14%      2432Mi          30%
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-7f65d8d585-t6q4l   177m         168Mi
+web-portal-7857cb78c5-5shz5   135m         61Mi
+NAME                           CPU(cores)   MEMORY(bytes)
+task03-7rps-1796990264-l2gds   24m          26Mi
+Fri Dec 11 11:58:53 AM UTC 2026
+NAME                        CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+vf-platform-control-plane   572m         14%      2432Mi          30%
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-7f65d8d585-t6q4l   177m         168Mi
+web-portal-7857cb78c5-5shz5   135m         61Mi
+NAME                           CPU(cores)   MEMORY(bytes)
+task03-7rps-1796990264-l2gds   24m          26Mi
+Fri Dec 11 11:58:58 AM UTC 2026
+NAME                        CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+vf-platform-control-plane   576m         14%      2428Mi          30%
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-7f65d8d585-t6q4l   151m         168Mi
+web-portal-7857cb78c5-5shz5   132m         63Mi
+NAME                           CPU(cores)   MEMORY(bytes)
+task03-7rps-1796990264-l2gds   25m          27Mi
+Fri Dec 11 11:59:03 AM UTC 2026
+NAME                        CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+vf-platform-control-plane   576m         14%      2428Mi          30%
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-7f65d8d585-t6q4l   151m         168Mi
+web-portal-7857cb78c5-5shz5   132m         63Mi
+NAME                           CPU(cores)   MEMORY(bytes)
+task03-7rps-1796990264-l2gds   25m          27Mi
+Fri Dec 11 11:59:09 AM UTC 2026
+NAME                        CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+vf-platform-control-plane   576m         14%      2428Mi          30%
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-7f65d8d585-t6q4l   151m         168Mi
+web-portal-7857cb78c5-5shz5   132m         63Mi
+NAME                           CPU(cores)   MEMORY(bytes)
+task03-7rps-1796990264-l2gds   25m          27Mi
+Fri Dec 11 11:59:14 AM UTC 2026
+NAME                        CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+vf-platform-control-plane   569m         14%      2468Mi          31%
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-7f65d8d585-t6q4l   153m         168Mi
+web-portal-7857cb78c5-5shz5   132m         63Mi
+NAME                           CPU(cores)   MEMORY(bytes)
+task03-7rps-1796990264-l2gds   26m          27Mi
+Fri Dec 11 11:59:19 AM UTC 2026
+NAME                        CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+vf-platform-control-plane   569m         14%      2468Mi          31%
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-7f65d8d585-t6q4l   153m         168Mi
+web-portal-7857cb78c5-5shz5   132m         63Mi
+NAME                           CPU(cores)   MEMORY(bytes)
+task03-7rps-1796990264-l2gds   26m          27Mi
+Fri Dec 11 11:59:24 AM UTC 2026
+NAME                        CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+vf-platform-control-plane   569m         14%      2468Mi          31%
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-7f65d8d585-t6q4l   153m         168Mi
+web-portal-7857cb78c5-5shz5   132m         63Mi
+NAME                           CPU(cores)   MEMORY(bytes)
+task03-7rps-1796990264-l2gds   26m          27Mi
+Fri Dec 11 11:59:30 AM UTC 2026
+NAME                        CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+vf-platform-control-plane   543m         13%      2464Mi          31%
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-7f65d8d585-t6q4l   148m         168Mi
+web-portal-7857cb78c5-5shz5   126m         63Mi
+NAME                           CPU(cores)   MEMORY(bytes)
+task03-7rps-1796990264-l2gds   25m          27Mi
+Fri Dec 11 11:59:35 AM UTC 2026
+NAME                        CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+vf-platform-control-plane   543m         13%      2464Mi          31%
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-7f65d8d585-t6q4l   148m         168Mi
+web-portal-7857cb78c5-5shz5   126m         63Mi
+NAME                           CPU(cores)   MEMORY(bytes)
+task03-7rps-1796990264-l2gds   25m          27Mi
+Fri Dec 11 11:59:40 AM UTC 2026
+NAME                        CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+vf-platform-control-plane   543m         13%      2464Mi          31%
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-7f65d8d585-t6q4l   148m         168Mi
+web-portal-7857cb78c5-5shz5   126m         63Mi
+NAME                           CPU(cores)   MEMORY(bytes)
+task03-7rps-1796990264-l2gds   25m          27Mi
+Fri Dec 11 11:59:45 AM UTC 2026
+NAME                        CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+vf-platform-control-plane   569m         14%      2470Mi          31%
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-7f65d8d585-t6q4l   154m         168Mi
+web-portal-7857cb78c5-5shz5   138m         64Mi
+NAME                           CPU(cores)   MEMORY(bytes)
+task03-7rps-1796990264-l2gds   26m          27Mi
+Fri Dec 11 11:59:51 AM UTC 2026
+NAME                        CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+vf-platform-control-plane   569m         14%      2470Mi          31%
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-7f65d8d585-t6q4l   154m         168Mi
+web-portal-7857cb78c5-5shz5   138m         64Mi
+error: Metrics not available for pod loadtest/task03-7rps-1796990264-l2gds, age: 2m7.255358681s

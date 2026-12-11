@@ -1,0 +1,115 @@
+{
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "metadata": {
+        "creationTimestamp": "2026-12-11T11:57:44Z",
+        "generation": 1,
+        "labels": {
+            "batch.kubernetes.io/controller-uid": "b783b840-7aaf-4f0f-a7dc-8ea739478ccf",
+            "batch.kubernetes.io/job-name": "task03-7rps-1796990264",
+            "controller-uid": "b783b840-7aaf-4f0f-a7dc-8ea739478ccf",
+            "job-name": "task03-7rps-1796990264"
+        },
+        "name": "task03-7rps-1796990264",
+        "namespace": "loadtest",
+        "resourceVersion": "18403",
+        "uid": "b783b840-7aaf-4f0f-a7dc-8ea739478ccf"
+    },
+    "spec": {
+        "activeDeadlineSeconds": 210,
+        "backoffLimit": 0,
+        "completionMode": "NonIndexed",
+        "completions": 1,
+        "manualSelector": false,
+        "parallelism": 1,
+        "podReplacementPolicy": "TerminatingOrFailed",
+        "selector": {
+            "matchLabels": {
+                "batch.kubernetes.io/controller-uid": "b783b840-7aaf-4f0f-a7dc-8ea739478ccf"
+            }
+        },
+        "suspend": false,
+        "template": {
+            "metadata": {
+                "labels": {
+                    "batch.kubernetes.io/controller-uid": "b783b840-7aaf-4f0f-a7dc-8ea739478ccf",
+                    "batch.kubernetes.io/job-name": "task03-7rps-1796990264",
+                    "controller-uid": "b783b840-7aaf-4f0f-a7dc-8ea739478ccf",
+                    "job-name": "task03-7rps-1796990264"
+                }
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "args": [
+                            "run",
+                            "/scripts/load.js"
+                        ],
+                        "env": [
+                            {
+                                "name": "RPS",
+                                "value": "7"
+                            },
+                            {
+                                "name": "DURATION",
+                                "value": "2m"
+                            }
+                        ],
+                        "image": "grafana/k6@sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e",
+                        "imagePullPolicy": "IfNotPresent",
+                        "name": "k6",
+                        "resources": {},
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/scripts",
+                                "name": "scripts",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "restartPolicy": "Never",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "terminationGracePeriodSeconds": 30,
+                "volumes": [
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "task03-k6-validated"
+                        },
+                        "name": "scripts"
+                    }
+                ]
+            }
+        }
+    },
+    "status": {
+        "conditions": [
+            {
+                "lastProbeTime": "2026-12-11T11:59:49Z",
+                "lastTransitionTime": "2026-12-11T11:59:49Z",
+                "message": "Job has reached the specified backoff limit",
+                "reason": "BackoffLimitExceeded",
+                "status": "True",
+                "type": "FailureTarget"
+            },
+            {
+                "lastProbeTime": "2026-12-11T11:59:49Z",
+                "lastTransitionTime": "2026-12-11T11:59:49Z",
+                "message": "Job has reached the specified backoff limit",
+                "reason": "BackoffLimitExceeded",
+                "status": "True",
+                "type": "Failed"
+            }
+        ],
+        "failed": 1,
+        "ready": 0,
+        "startTime": "2026-12-11T11:57:44Z",
+        "terminating": 0,
+        "uncountedTerminatedPods": {}
+    }
+}
