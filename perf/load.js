@@ -23,17 +23,24 @@ export const options = {
     http_req_duration: ['p(95)<500'],
     http_req_failed: ['rate<0.01'],
     business_success: ['rate>=0.99'],
+    failed_order_pages: ['count==0'],
     dropped_iterations: ['count==0'],
   },
 };
 
 export default function () {
   const res = http.get(URL + '/', { redirects: 0 });
-  const rows = res.html().find('table tbody tr');
+  let ok = false;
 
-  const ok = res.status === 200 &&
-    rows.size() === 10 &&
-    rows.first().find('td').first().text().trim() === 'ORD-1001';
+  if (res.status === 200 && res.body) {
+    try {
+      const rows = res.html().find('table tbody tr');
+      ok = rows.size() === 10 &&
+        rows.first().find('td').first().text().trim() === 'ORD-1001';
+    } catch (_) {
+      ok = false;
+    }
+  }
 
   success.add(ok);
   failures.add(ok ? 0 : 1);

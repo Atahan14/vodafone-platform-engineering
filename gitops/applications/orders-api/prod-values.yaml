@@ -43,3 +43,10 @@ resources:
   limits:
     cpu: 750m
     memory: 512Mi
+
+minReadySeconds: 10
+terminationGracePeriodSeconds: 60
+lifecycle:
+  preStop:
+    exec:
+      command: ["/bin/sh", "-c", "sleep 10"]
