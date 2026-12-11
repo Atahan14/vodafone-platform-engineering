@@ -1,0 +1,77 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  creationTimestamp: "2026-12-11T12:44:25Z"
+  generation: 1
+  labels:
+    batch.kubernetes.io/controller-uid: 8502bad9-e985-440a-8771-d405eb75bfc1
+    batch.kubernetes.io/job-name: task03-hpa-spike
+    controller-uid: 8502bad9-e985-440a-8771-d405eb75bfc1
+    job-name: task03-hpa-spike
+  name: task03-hpa-spike
+  namespace: loadtest
+  resourceVersion: "23084"
+  uid: 8502bad9-e985-440a-8771-d405eb75bfc1
+spec:
+  activeDeadlineSeconds: 300
+  backoffLimit: 0
+  completionMode: NonIndexed
+  completions: 1
+  manualSelector: false
+  parallelism: 1
+  podReplacementPolicy: TerminatingOrFailed
+  selector:
+    matchLabels:
+      batch.kubernetes.io/controller-uid: 8502bad9-e985-440a-8771-d405eb75bfc1
+  suspend: false
+  template:
+    metadata:
+      labels:
+        batch.kubernetes.io/controller-uid: 8502bad9-e985-440a-8771-d405eb75bfc1
+        batch.kubernetes.io/job-name: task03-hpa-spike
+        controller-uid: 8502bad9-e985-440a-8771-d405eb75bfc1
+        job-name: task03-hpa-spike
+    spec:
+      containers:
+      - args:
+        - run
+        - /scripts/spike.js
+        image: grafana/k6@sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e
+        imagePullPolicy: IfNotPresent
+        name: k6
+        resources: {}
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /scripts
+          name: scripts
+          readOnly: true
+      dnsPolicy: ClusterFirst
+      restartPolicy: Never
+      schedulerName: default-scheduler
+      securityContext: {}
+      terminationGracePeriodSeconds: 30
+      volumes:
+      - configMap:
+          defaultMode: 420
+          name: task03-spike-scripts
+        name: scripts
+status:
+  conditions:
+  - lastProbeTime: "2026-12-11T12:47:40Z"
+    lastTransitionTime: "2026-12-11T12:47:40Z"
+    message: Job has reached the specified backoff limit
+    reason: BackoffLimitExceeded
+    status: "True"
+    type: FailureTarget
+  - lastProbeTime: "2026-12-11T12:47:40Z"
+    lastTransitionTime: "2026-12-11T12:47:40Z"
+    message: Job has reached the specified backoff limit
+    reason: BackoffLimitExceeded
+    status: "True"
+    type: Failed
+  failed: 1
+  ready: 0
+  startTime: "2026-12-11T12:44:26Z"
+  terminating: 0
+  uncountedTerminatedPods: {}

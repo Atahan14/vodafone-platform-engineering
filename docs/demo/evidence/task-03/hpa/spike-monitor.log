@@ -1,0 +1,559 @@
+Fri Dec 11 12:44:29 PM UTC 2026
+NAME         REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 1%/60%   1         2         1          76s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          36m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          76s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   3m           189Mi
+web-portal-746fd6866c-lh4wh   5m           36Mi
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   41h
+Fri Dec 11 12:44:35 PM UTC 2026
+NAME         REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 1%/60%   1         2         1          82s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          36m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          82s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   3m           189Mi
+web-portal-746fd6866c-lh4wh   5m           36Mi
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   41h
+Fri Dec 11 12:44:40 PM UTC 2026
+NAME         REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 1%/60%   1         2         1          87s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          36m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          87s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   3m           189Mi
+web-portal-746fd6866c-lh4wh   5m           36Mi
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   41h
+Fri Dec 11 12:44:45 PM UTC 2026
+NAME         REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 4%/60%   1         2         1          92s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          36m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          92s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   85m          189Mi
+web-portal-746fd6866c-lh4wh   22m          56Mi
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   41h
+Fri Dec 11 12:44:50 PM UTC 2026
+NAME         REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 4%/60%   1         2         1          97s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          36m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          97s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   85m          189Mi
+web-portal-746fd6866c-lh4wh   22m          56Mi
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   41h
+Fri Dec 11 12:44:56 PM UTC 2026
+NAME         REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 4%/60%   1         2         1          103s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          36m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          103s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   85m          189Mi
+web-portal-746fd6866c-lh4wh   22m          56Mi
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 12:45:01 PM UTC 2026
+NAME         REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 22%/60%   1         2         1          108s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          36m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          108s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   90m          189Mi
+web-portal-746fd6866c-lh4wh   112m         51Mi
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 12:45:06 PM UTC 2026
+NAME         REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 22%/60%   1         2         1          113s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          37m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          113s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   90m          189Mi
+web-portal-746fd6866c-lh4wh   112m         51Mi
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 12:45:11 PM UTC 2026
+NAME         REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 22%/60%   1         2         1          118s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          37m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          118s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   90m          189Mi
+web-portal-746fd6866c-lh4wh   112m         51Mi
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 12:45:17 PM UTC 2026
+NAME         REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 38%/60%   1         2         1          2m4s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          37m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          2m4s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   90m          189Mi
+web-portal-746fd6866c-lh4wh   192m         56Mi
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 12:45:22 PM UTC 2026
+NAME         REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 38%/60%   1         2         1          2m9s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          37m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          2m9s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   90m          189Mi
+web-portal-746fd6866c-lh4wh   192m         56Mi
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 12:45:27 PM UTC 2026
+NAME         REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 38%/60%   1         2         1          2m14s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          37m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          2m14s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   419m         189Mi
+web-portal-746fd6866c-lh4wh   446m         66Mi
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   42h
+Fri Dec 11 12:45:32 PM UTC 2026
+NAME         REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 89%/60%   1         2         1          2m19s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          37m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          2m19s
+web-portal-746fd6866c-lzmgd   1/1     Running   0          3s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   419m         189Mi
+web-portal-746fd6866c-lh4wh   446m         66Mi
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 12:45:38 PM UTC 2026
+NAME         REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 89%/60%   1         2         1          2m25s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          37m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          2m25s
+web-portal-746fd6866c-lzmgd   1/1     Running   0          9s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   419m         189Mi
+web-portal-746fd6866c-lh4wh   446m         66Mi
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 12:45:43 PM UTC 2026
+NAME         REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 89%/60%   1         2         1          2m30s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          37m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          2m30s
+web-portal-746fd6866c-lzmgd   1/1     Running   0          14s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   451m         189Mi
+web-portal-746fd6866c-lh4wh   403m         69Mi
+web-portal-746fd6866c-lzmgd   69m          33Mi
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 12:45:48 PM UTC 2026
+NAME         REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 80%/60%   1         2         2          2m35s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          37m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          2m35s
+web-portal-746fd6866c-lzmgd   1/1     Running   0          19s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   451m         189Mi
+web-portal-746fd6866c-lh4wh   403m         69Mi
+web-portal-746fd6866c-lzmgd   69m          33Mi
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 12:45:53 PM UTC 2026
+NAME         REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 80%/60%   1         2         2          2m40s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          37m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          2m41s
+web-portal-746fd6866c-lzmgd   1/1     Running   0          25s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   451m         189Mi
+web-portal-746fd6866c-lh4wh   403m         69Mi
+web-portal-746fd6866c-lzmgd   69m          33Mi
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 12:45:59 PM UTC 2026
+NAME         REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 76%/60%   1         2         2          2m46s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          37m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          2m46s
+web-portal-746fd6866c-lzmgd   1/1     Running   0          30s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   450m         189Mi
+web-portal-746fd6866c-lh4wh   380m         72Mi
+web-portal-746fd6866c-lzmgd   59m          33Mi
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 12:46:04 PM UTC 2026
+NAME         REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 76%/60%   1         2         2          2m51s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          38m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          2m51s
+web-portal-746fd6866c-lzmgd   1/1     Running   0          35s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   450m         189Mi
+web-portal-746fd6866c-lh4wh   380m         72Mi
+web-portal-746fd6866c-lzmgd   59m          33Mi
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 12:46:09 PM UTC 2026
+NAME         REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 76%/60%   1         2         2          2m56s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          38m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          2m56s
+web-portal-746fd6866c-lzmgd   1/1     Running   0          40s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   450m         189Mi
+web-portal-746fd6866c-lh4wh   380m         72Mi
+web-portal-746fd6866c-lzmgd   59m          33Mi
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 12:46:14 PM UTC 2026
+NAME         REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 40%/60%   1         2         2          3m2s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          38m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          3m2s
+web-portal-746fd6866c-lzmgd   1/1     Running   0          46s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   487m         189Mi
+web-portal-746fd6866c-lh4wh   399m         84Mi
+web-portal-746fd6866c-lzmgd   3m           35Mi
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 12:46:20 PM UTC 2026
+NAME         REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 40%/60%   1         2         2          3m7s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          38m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          3m7s
+web-portal-746fd6866c-lzmgd   1/1     Running   0          51s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   487m         189Mi
+web-portal-746fd6866c-lh4wh   399m         84Mi
+web-portal-746fd6866c-lzmgd   3m           35Mi
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 12:46:25 PM UTC 2026
+NAME         REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 40%/60%   1         2         2          3m12s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          38m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          3m12s
+web-portal-746fd6866c-lzmgd   1/1     Running   0          56s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   487m         189Mi
+web-portal-746fd6866c-lh4wh   399m         84Mi
+web-portal-746fd6866c-lzmgd   3m           35Mi
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 12:46:30 PM UTC 2026
+NAME         REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 36%/60%   1         2         2          3m17s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          38m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          3m17s
+web-portal-746fd6866c-lzmgd   1/1     Running   0          61s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   471m         189Mi
+web-portal-746fd6866c-lh4wh   357m         89Mi
+web-portal-746fd6866c-lzmgd   4m           36Mi
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 12:46:35 PM UTC 2026
+NAME         REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 36%/60%   1         2         2          3m23s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          38m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          3m23s
+web-portal-746fd6866c-lzmgd   1/1     Running   0          67s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   471m         189Mi
+web-portal-746fd6866c-lh4wh   357m         89Mi
+web-portal-746fd6866c-lzmgd   4m           36Mi
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 12:46:41 PM UTC 2026
+NAME         REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 36%/60%   1         2         2          3m28s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          38m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          3m28s
+web-portal-746fd6866c-lzmgd   1/1     Running   0          72s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   471m         189Mi
+web-portal-746fd6866c-lh4wh   357m         89Mi
+web-portal-746fd6866c-lzmgd   4m           36Mi
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 12:46:46 PM UTC 2026
+NAME         REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 42%/60%   1         2         2          3m33s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          38m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          3m33s
+web-portal-746fd6866c-lzmgd   1/1     Running   0          77s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   470m         189Mi
+web-portal-746fd6866c-lh4wh   419m         91Mi
+web-portal-746fd6866c-lzmgd   3m           36Mi
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 12:46:51 PM UTC 2026
+NAME         REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 42%/60%   1         2         2          3m38s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          38m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          3m38s
+web-portal-746fd6866c-lzmgd   1/1     Running   0          82s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   470m         189Mi
+web-portal-746fd6866c-lh4wh   419m         91Mi
+web-portal-746fd6866c-lzmgd   3m           36Mi
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 12:46:57 PM UTC 2026
+NAME         REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 42%/60%   1         2         2          3m44s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          38m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          3m44s
+web-portal-746fd6866c-lzmgd   1/1     Running   0          88s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   470m         189Mi
+web-portal-746fd6866c-lh4wh   419m         91Mi
+web-portal-746fd6866c-lzmgd   3m           36Mi
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 12:47:02 PM UTC 2026
+NAME         REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 42%/60%   1         2         2          3m49s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          38m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          3m49s
+web-portal-746fd6866c-lzmgd   1/1     Running   0          93s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   476m         189Mi
+web-portal-746fd6866c-lh4wh   419m         91Mi
+web-portal-746fd6866c-lzmgd   3m           36Mi
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 12:47:07 PM UTC 2026
+NAME         REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 42%/60%   1         2         2          3m54s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          39m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          3m54s
+web-portal-746fd6866c-lzmgd   1/1     Running   0          98s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   476m         189Mi
+web-portal-746fd6866c-lh4wh   419m         91Mi
+web-portal-746fd6866c-lzmgd   3m           36Mi
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 12:47:12 PM UTC 2026
+NAME         REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 42%/60%   1         2         2          3m59s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          39m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          4m
+web-portal-746fd6866c-lzmgd   1/1     Running   0          104s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   450m         189Mi
+web-portal-746fd6866c-lh4wh   317m         92Mi
+web-portal-746fd6866c-lzmgd   2m           36Mi
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 12:47:18 PM UTC 2026
+NAME         REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 31%/60%   1         2         2          4m5s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          39m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          4m5s
+web-portal-746fd6866c-lzmgd   1/1     Running   0          109s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   450m         189Mi
+web-portal-746fd6866c-lh4wh   317m         92Mi
+web-portal-746fd6866c-lzmgd   2m           36Mi
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 12:47:23 PM UTC 2026
+NAME         REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 31%/60%   1         2         2          4m10s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          39m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          4m10s
+web-portal-746fd6866c-lzmgd   1/1     Running   0          114s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   450m         189Mi
+web-portal-746fd6866c-lh4wh   317m         92Mi
+web-portal-746fd6866c-lzmgd   2m           36Mi
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 12:47:28 PM UTC 2026
+NAME         REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 31%/60%   1         2         2          4m15s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          39m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          4m15s
+web-portal-746fd6866c-lzmgd   1/1     Running   0          119s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   94m          189Mi
+web-portal-746fd6866c-lh4wh   317m         92Mi
+web-portal-746fd6866c-lzmgd   74m          45Mi
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 12:47:33 PM UTC 2026
+NAME         REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 39%/60%   1         2         2          4m20s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          39m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          4m20s
+web-portal-746fd6866c-lzmgd   1/1     Running   0          2m4s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   94m          189Mi
+web-portal-746fd6866c-lh4wh   317m         92Mi
+web-portal-746fd6866c-lzmgd   74m          45Mi
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 12:47:39 PM UTC 2026
+NAME         REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 39%/60%   1         2         2          4m26s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          39m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          4m26s
+web-portal-746fd6866c-lzmgd   1/1     Running   0          2m10s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   94m          189Mi
+web-portal-746fd6866c-lh4wh   317m         92Mi
+web-portal-746fd6866c-lzmgd   74m          45Mi
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 12:47:44 PM UTC 2026
+NAME         REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 9%/60%   1         2         2          4m31s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          39m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          4m31s
+web-portal-746fd6866c-lzmgd   1/1     Running   0          2m15s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   79m          189Mi
+web-portal-746fd6866c-lh4wh   52m          91Mi
+web-portal-746fd6866c-lzmgd   44m          50Mi
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 12:47:49 PM UTC 2026
+NAME         REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 9%/60%   1         2         2          4m36s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          39m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          4m36s
+web-portal-746fd6866c-lzmgd   1/1     Running   0          2m20s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   79m          189Mi
+web-portal-746fd6866c-lh4wh   52m          91Mi
+web-portal-746fd6866c-lzmgd   44m          50Mi
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 12:47:54 PM UTC 2026
+NAME         REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 9%/60%   1         2         2          4m41s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          39m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          4m42s
+web-portal-746fd6866c-lzmgd   1/1     Running   0          2m26s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   79m          189Mi
+web-portal-746fd6866c-lh4wh   52m          91Mi
+web-portal-746fd6866c-lzmgd   44m          50Mi
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 12:48:00 PM UTC 2026
+NAME         REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 5%/60%   1         2         2          4m47s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          39m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          4m47s
+web-portal-746fd6866c-lzmgd   1/1     Running   0          2m31s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   2m           189Mi
+web-portal-746fd6866c-lh4wh   42m          62Mi
+web-portal-746fd6866c-lzmgd   8m           51Mi
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 12:48:05 PM UTC 2026
+NAME         REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 5%/60%   1         2         2          4m52s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          40m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          4m52s
+web-portal-746fd6866c-lzmgd   1/1     Running   0          2m36s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   2m           189Mi
+web-portal-746fd6866c-lh4wh   42m          62Mi
+web-portal-746fd6866c-lzmgd   8m           51Mi
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 12:48:10 PM UTC 2026
+NAME         REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 5%/60%   1         2         2          4m57s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          40m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          4m57s
+web-portal-746fd6866c-lzmgd   1/1     Running   0          2m41s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   2m           189Mi
+web-portal-746fd6866c-lh4wh   42m          62Mi
+web-portal-746fd6866c-lzmgd   8m           51Mi
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 12:48:15 PM UTC 2026
+NAME         REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 0%/60%   1         2         2          5m2s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          40m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          5m3s
+web-portal-746fd6866c-lzmgd   1/1     Running   0          2m47s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   3m           189Mi
+web-portal-746fd6866c-lh4wh   2m           64Mi
+web-portal-746fd6866c-lzmgd   2m           51Mi
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
+Fri Dec 11 12:48:21 PM UTC 2026
+NAME         REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 0%/60%   1         2         2          5m8s
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-54cb8c7589-88fqc   1/1     Running   0          40m
+web-portal-746fd6866c-lh4wh   1/1     Running   0          5m8s
+web-portal-746fd6866c-lzmgd   1/1     Running   0          2m52s
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-54cb8c7589-88fqc   3m           189Mi
+web-portal-746fd6866c-lh4wh   2m           64Mi
+web-portal-746fd6866c-lzmgd   2m           51Mi
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   42h
