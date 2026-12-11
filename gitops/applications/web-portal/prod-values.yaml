@@ -1,17 +1,15 @@
 image:
-  repository: docker.io/library/vf-web-portal
-  tag: "1.0.0-v2"
-
+  repository: ghcr.io/atahan14/web-portal
+  tag: "sha-3090d37a5bb35b694e970aeff9c01071f7140e1b"
+  digest: sha256:2026784809172d4289f03d52ab032e87014228a8b945639c0cad2cab4b54afc0
 app:
   type: nextjs
   environment: prod
-
 env:
   - name: ROLLOUT_REVISION
     value: "task03-v2"
   - name: ORDERS_API_URL
     value: http://orders-api:8080
-
 writablePaths:
   - name: tmp
     mountPath: /tmp
@@ -19,7 +17,6 @@ writablePaths:
   - name: next-cache
     mountPath: /app/.next/cache
     sizeLimit: 64Mi
-
 probes:
   startup:
     path: /api/health
@@ -29,13 +26,11 @@ probes:
     path: /api/health
   liveness:
     path: /api/health
-
 exposure:
   enabled: true
   type: ingress
   className: traefik
   host: prod.vf-platform.test
-
 networkPolicy:
   enabled: true
   ingress:
@@ -56,7 +51,6 @@ networkPolicy:
       ports:
         - protocol: TCP
           port: 8080
-
 resources:
   requests:
     cpu: 500m
@@ -64,16 +58,16 @@ resources:
   limits:
     cpu: 500m
     memory: 512Mi
-
 autoscaling:
   enabled: true
   minReplicas: 1
   maxReplicas: 2
   targetCPUUtilizationPercentage: 35
-
 minReadySeconds: 10
 terminationGracePeriodSeconds: 60
 lifecycle:
   preStop:
     exec:
       command: ["/bin/sh", "-c", "sleep 10"]
+imagePullSecrets:
+  - name: ghcr-pull
