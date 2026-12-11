@@ -33,3 +33,11 @@ networkPolicy:
       ports:
         - protocol: TCP
           port: 8080
+
+resources:
+  requests:
+    cpu: 750m
+    memory: 256Mi
+  limits:
+    cpu: 750m
+    memory: 512Mi
