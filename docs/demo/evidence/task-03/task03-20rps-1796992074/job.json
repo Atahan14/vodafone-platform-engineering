@@ -1,0 +1,61 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "name": "task03-20rps-1796992074",
+    "namespace": "loadtest"
+  },
+  "spec": {
+    "backoffLimit": 0,
+    "activeDeadlineSeconds": 210,
+    "template": {
+      "spec": {
+        "containers": [
+          {
+            "args": [
+              "run",
+              "/scripts/load.js"
+            ],
+            "env": [
+              {
+                "name": "RPS",
+                "value": "20"
+              },
+              {
+                "name": "DURATION",
+                "value": "2m"
+              }
+            ],
+            "image": "grafana/k6@sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "k6",
+            "resources": {},
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/scripts",
+                "name": "scripts",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "restartPolicy": "Never",
+        "schedulerName": "default-scheduler",
+        "securityContext": {},
+        "terminationGracePeriodSeconds": 30,
+        "volumes": [
+          {
+            "configMap": {
+              "defaultMode": 420,
+              "name": "task03-k6-validated"
+            },
+            "name": "scripts"
+          }
+        ]
+      }
+    }
+  }
+}
