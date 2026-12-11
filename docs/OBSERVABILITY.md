@@ -186,10 +186,7 @@ uygulamalar arasında tutarlı izleme sağlar.
 
 ## 8. Sonuç
 
-Prometheus ve Grafana entegrasyonu gerçekleştirilmiş,
-uygulama ve Kubernetes metrikleri merkezi olarak
-izlenebilir hale getirilmiştir.
-
-Gerçek trafik altında metrik toplama doğrulanmış,
-operasyonel kaynak problemi analiz edilerek çözülmüş
-ve monitoring kaynakları GitOps yönetimine alınmıştır.
+Prometheus ve Grafana entegrasyonu tamamlanmıştır.
+Gerçek trafik altında metrik toplama doğrulanmıştır.
+Operasyonel CPU rezervasyonu problemi çözülmüştür.
+Monitoring kaynakları GitOps yönetimine alınmıştır.
