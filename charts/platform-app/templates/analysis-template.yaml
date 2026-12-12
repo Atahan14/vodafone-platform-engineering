@@ -1,0 +1,27 @@
+{{- if .Values.analysis.enabled }}
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: {{ .Release.Name }}-canary-health
+spec:
+  args:
+    - name: canary-hash
+  metrics:
+    - name: canary-availability
+      interval: 15s
+      initialDelay: 30s
+      count: 3
+      failureLimit: 0
+      consecutiveErrorLimit: 0
+      successCondition: 'len(result) == 1 && result[0] >= {{ .Values.analysis.minimumAvailability }}'
+      failureCondition: 'len(result) != 1 || result[0] < {{ .Values.analysis.minimumAvailability }}'
+      provider:
+        prometheus:
+          address: {{ .Values.analysis.prometheusAddress }}
+          query: |
+            min(up{
+              namespace="{{ .Release.Namespace }}",
+              service="{{ .Release.Name }}",
+              pod=~"{{ .Release.Name }}-{{ "{{args.canary-hash}}" }}-.*"
+            }) or vector(0)
+{{- end }}

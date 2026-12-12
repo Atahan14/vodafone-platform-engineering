@@ -10,6 +10,8 @@ env:
     value: /app/cache
   - name: MANAGEMENT_METRICS_DISTRIBUTION_PERCENTILESHISTOGRAM_HTTP_SERVER_REQUESTS
     value: "true"
+  - name: CANARY_REVISION
+    value: bonus06-success-v1
 secretEnv:
   - name: ORDERS_DB_PASSWORD
     secretName: orders-db
@@ -36,4 +38,19 @@ imagePullSecrets:
 rollout:
   migration:
     enabled: false
+  enabled: true
+  canary:
+    steps:
+      - setWeight: 50
+      - pause:
+          duration: 30s
+      - analysis:
+          templates:
+            - templateName: orders-api-canary-health
+          args:
+            - name: canary-hash
+              valueFrom:
+                podTemplateHashValue: Latest
+      - setWeight: 100
+analysis:
   enabled: true

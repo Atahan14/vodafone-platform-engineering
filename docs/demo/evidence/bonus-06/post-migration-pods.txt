@@ -1,0 +1,4 @@
+NAME                          READY   STATUS    RESTARTS   AGE     IP             NODE                        NOMINATED NODE   READINESS GATES
+demo-app-6f647d7b96-wwzq6     1/1     Running   0          18h     10.244.0.77    vf-platform-control-plane   <none>           <none>
+orders-api-6cbc786f55-68zbp   1/1     Running   0          6m11s   10.244.0.104   vf-platform-control-plane   <none>           <none>
+web-portal-668bb6769f-f9hnk   1/1     Running   0          22h     10.244.0.72    vf-platform-control-plane   <none>           <none>

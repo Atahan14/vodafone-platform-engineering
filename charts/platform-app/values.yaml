@@ -109,3 +109,8 @@ rollout:
       - setWeight: 50
       - pause: {}
       - setWeight: 100
+
+analysis:
+  enabled: false
+  prometheusAddress: http://monitoring-kube-prometheus-prometheus.monitoring.svc.cluster.local:9090
+  minimumAvailability: "1"
