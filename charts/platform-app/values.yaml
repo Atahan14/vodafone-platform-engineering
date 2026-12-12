@@ -98,3 +98,4 @@ postDeploySmoke:
   namespace: loadtest
   baseUrl: http://web-portal.dev.svc.cluster.local:8080
   image: grafana/k6@sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e
+  p95LimitMs: 500

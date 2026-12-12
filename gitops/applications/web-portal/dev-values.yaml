@@ -53,3 +53,4 @@ imagePullSecrets:
   - name: ghcr-pull
 postDeploySmoke:
   enabled: true
+  p95LimitMs: 1

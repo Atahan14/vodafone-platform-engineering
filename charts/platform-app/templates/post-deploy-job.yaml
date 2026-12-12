@@ -30,6 +30,8 @@ spec:
           image: {{ .Values.postDeploySmoke.image | quote }}
           args: ["run", "/scripts/smoke.js"]
           env:
+            - name: P95_LIMIT_MS
+              value: {{ .Values.postDeploySmoke.p95LimitMs | quote }}
             - name: BASE_URL
               value: {{ .Values.postDeploySmoke.baseUrl | quote }}
             - name: HOME

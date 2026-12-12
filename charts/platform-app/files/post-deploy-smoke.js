@@ -16,7 +16,7 @@ export const options = {
     },
   },
   thresholds: {
-    http_req_duration: ['p(95)<500'],
+    http_req_duration: ['p(95)<' + (__ENV.P95_LIMIT_MS || '500')],
     http_req_failed: ['rate<0.01'],
     business_success: ['rate>=0.99'],
     dropped_iterations: ['count==0'],
