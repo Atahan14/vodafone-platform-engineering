@@ -11,7 +11,7 @@ env:
   - name: MANAGEMENT_METRICS_DISTRIBUTION_PERCENTILESHISTOGRAM_HTTP_SERVER_REQUESTS
     value: "true"
   - name: CANARY_REVISION
-    value: bonus06-failure-v2
+    value: bonus06-success-v1
 secretEnv:
   - name: ORDERS_DB_PASSWORD
     secretName: orders-db
@@ -54,4 +54,3 @@ rollout:
       - setWeight: 100
 analysis:
   enabled: true
-  minimumAvailability: "2"
