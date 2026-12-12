@@ -1,0 +1,89 @@
+
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
+
+
+     execution: local
+        script: /scripts/network-check.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 10m30s max duration (incl. graceful stop):
+              * default: 1 iterations shared among 1 VUs (maxDuration: 10m0s, gracefulStop: 30s)
+
+time="2026-12-12T13:15:15Z" level=info msg="10.244.0.76:8080 status=200" source=console
+
+running (00m01.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m01.0s/10m0s  0/1 shared iters
+
+running (00m02.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m02.0s/10m0s  0/1 shared iters
+
+running (00m03.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m03.0s/10m0s  0/1 shared iters
+
+running (00m04.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m04.0s/10m0s  0/1 shared iters
+
+running (00m05.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m05.0s/10m0s  0/1 shared iters
+time="2026-12-12T13:15:20Z" level=warning msg="Request Failed" error="Get \"http://orders-api.prod.svc.cluster.local:8080\": request timeout"
+time="2026-12-12T13:15:20Z" level=info msg="orders-api.prod.svc.cluster.local:8080 status=0" source=console
+
+running (00m06.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m06.0s/10m0s  0/1 shared iters
+
+running (00m07.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m07.0s/10m0s  0/1 shared iters
+
+running (00m08.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m08.0s/10m0s  0/1 shared iters
+
+running (00m09.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m09.0s/10m0s  0/1 shared iters
+
+running (00m10.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m10.0s/10m0s  0/1 shared iters
+time="2026-12-12T13:15:25Z" level=warning msg="Request Failed" error="Get \"http://1.1.1.1:80\": request timeout"
+time="2026-12-12T13:15:25Z" level=info msg="1.1.1.1:80 status=0" source=console
+
+
+  █ THRESHOLDS
+
+    checks
+    ✓ 'rate==1' rate=100.00%
+
+
+  █ TOTAL RESULTS
+
+    checks_total.......: 3       0.2931/s
+    checks_succeeded...: 100.00% 3 out of 3
+    checks_failed......: 0.00%   0 out of 3
+
+    ✓ 10.244.0.76:8080
+    ✓ orders-api.prod.svc.cluster.local:8080
+    ✓ 1.1.1.1:80
+
+    HTTP
+    http_req_duration..............: avg=77.19ms  min=0s       med=0s       max=231.59ms p(90)=185.27ms p(95)=208.43ms
+      { expected_response:true }...: avg=231.59ms min=231.59ms med=231.59ms max=231.59ms p(90)=231.59ms p(95)=231.59ms
+    http_req_failed................: 66.66% 2 out of 3
+    http_reqs......................: 3      0.2931/s
+
+    EXECUTION
+    iteration_duration.............: avg=10.23s   min=10.23s   med=10.23s   max=10.23s   p(90)=10.23s   p(95)=10.23s
+    iterations.....................: 1      0.0977/s
+    vus............................: 1      min=1                 max=1
+    vus_max........................: 1      min=1                 max=1
+
+    NETWORK
+    data_received..................: 9.5 kB 926 B/s
+    data_sent......................: 72 B   7.034393891828972 B/s
+
+
+
+
+running (00m10.2s), 0/1 VUs, 1 complete and 0 interrupted iterations
+default ✓ [ 100% ] 1 VUs  00m10.2s/10m0s  1/1 shared iters

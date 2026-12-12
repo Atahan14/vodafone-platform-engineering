@@ -1,0 +1,106 @@
+
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
+
+
+     execution: local
+        script: /scripts/network-check.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 10m30s max duration (incl. graceful stop):
+              * default: 1 iterations shared among 1 VUs (maxDuration: 10m0s, gracefulStop: 30s)
+
+
+running (00m01.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m01.0s/10m0s  0/1 shared iters
+
+running (00m02.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m02.0s/10m0s  0/1 shared iters
+
+running (00m03.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m03.0s/10m0s  0/1 shared iters
+
+running (00m04.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m04.0s/10m0s  0/1 shared iters
+
+running (00m05.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m05.0s/10m0s  0/1 shared iters
+time="2026-12-12T13:10:38Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080\": request timeout"
+time="2026-12-12T13:10:38Z" level=info msg="web-portal.prod.svc.cluster.local:8080 status=0" source=console
+
+running (00m06.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m06.0s/10m0s  0/1 shared iters
+
+running (00m07.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m07.0s/10m0s  0/1 shared iters
+
+running (00m08.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m08.0s/10m0s  0/1 shared iters
+
+running (00m09.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m09.0s/10m0s  0/1 shared iters
+
+running (00m10.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m10.0s/10m0s  0/1 shared iters
+time="2026-12-12T13:10:43Z" level=warning msg="Request Failed" error="Get \"http://orders-api.prod.svc.cluster.local:8080\": request timeout"
+time="2026-12-12T13:10:43Z" level=info msg="orders-api.prod.svc.cluster.local:8080 status=0" source=console
+
+running (00m11.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m11.0s/10m0s  0/1 shared iters
+
+running (00m12.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m12.0s/10m0s  0/1 shared iters
+
+running (00m13.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m13.0s/10m0s  0/1 shared iters
+
+running (00m14.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m14.0s/10m0s  0/1 shared iters
+
+running (00m15.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m15.0s/10m0s  0/1 shared iters
+time="2026-12-12T13:10:48Z" level=warning msg="Request Failed" error="Get \"http://1.1.1.1:80\": request timeout"
+time="2026-12-12T13:10:48Z" level=info msg="1.1.1.1:80 status=0" source=console
+
+
+  █ THRESHOLDS
+
+    checks
+    ✗ 'rate==1' rate=66.66%
+
+
+  █ TOTAL RESULTS
+
+    checks_total.......: 3      0.199917/s
+    checks_succeeded...: 66.66% 2 out of 3
+    checks_failed......: 33.33% 1 out of 3
+
+    ✗ web-portal.prod.svc.cluster.local:8080
+      ↳  0% — ✓ 0 / ✗ 1
+    ✓ orders-api.prod.svc.cluster.local:8080
+    ✓ 1.1.1.1:80
+
+    HTTP
+    http_req_duration....: avg=0s  min=0s  med=0s  max=0s  p(90)=0s  p(95)=0s
+    http_req_failed......: 100.00% 3 out of 3
+    http_reqs............: 3       0.199917/s
+
+    EXECUTION
+    iteration_duration...: avg=15s min=15s med=15s max=15s p(90)=15s p(95)=15s
+    iterations...........: 1       0.066639/s
+    vus..................: 1       min=1      max=1
+    vus_max..............: 1       min=1      max=1
+
+    NETWORK
+    data_received........: 0 B     0 B/s
+    data_sent............: 0 B     0 B/s
+
+
+
+
+running (00m15.0s), 0/1 VUs, 1 complete and 0 interrupted iterations
+default ✓ [ 100% ] 1 VUs  00m15.0s/10m0s  1/1 shared iters
+time="2026-12-12T13:10:51Z" level=error msg="thresholds on metrics 'checks' have been crossed"

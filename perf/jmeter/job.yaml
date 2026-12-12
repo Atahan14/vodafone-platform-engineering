@@ -1,0 +1,70 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: bonus07-jmeter-5rps
+  namespace: loadtest
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 240
+  template:
+    metadata:
+      labels:
+        app: jmeter
+    spec:
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      securityContext:
+        runAsUser: 1000750000
+        runAsGroup: 0
+        runAsNonRoot: true
+        fsGroup: 0
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: jmeter
+          image: vf-jmeter:5.6.3
+          imagePullPolicy: Never
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          env:
+            - name: HOME
+              value: /tmp
+            - name: JVM_ARGS
+              value: "-Duser.home=/tmp"
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              jmeter -n -t /scripts/benchmark.jmx \
+                -Jrps=5 -Jduration=120 \
+                -j /tmp/jmeter.log \
+                -l /tmp/results.csv
+              RC=$?
+              echo "JMETER_EXIT_CODE=$RC"
+              echo "========== RESULTS CSV =========="
+              cat /tmp/results.csv
+              echo "========== JMETER LOG =========="
+              tail -30 /tmp/jmeter.log
+              exit "$RC"
+          volumeMounts:
+            - name: scripts
+              mountPath: /scripts
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: scripts
+          configMap:
+            name: bonus07-jmeter-plan
+        - name: tmp
+          emptyDir:
+            sizeLimit: 128Mi

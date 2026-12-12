@@ -1,0 +1,52 @@
+2026-12-12T17:21:02+03:00
+NAME                       STATUS     COMPLETIONS   DURATION   AGE
+bonus01-observability      Complete   1/1           64s        19h
+bonus07-jmeter-15rps       Complete   1/1           3m13s      12m
+bonus07-jmeter-5rps        Complete   1/1           3m11s      62m
+bonus07-k6-15rps           Failed     0/1           3m25s      3m25s
+bonus07-k6-5rps            Complete   1/1           2m6s       6m10s
+bonus07-network-check      Failed     0/1           70m        70m
+bonus07-network-check-v2   Complete   1/1           16s        65m
+bonus07-network-check-v3   Complete   1/1           17s        64m
+task03-10rps-1796991159    Failed     0/1           26h        26h
+task03-10rps-1796991554    Complete   1/1           2m4s       26h
+task03-15rps-1796991739    Complete   1/1           2m4s       25h
+task03-1rps-1796992638     Complete   1/1           2m4s       25h
+task03-20rps-1796992074    Complete   1/1           2m4s       25h
+task03-25rps-1796992210    Complete   1/1           2m4s       25h
+task03-30rps-1796992343    Failed     0/1           25h        25h
+task03-30rps-1796992770    Complete   1/1           2m4s       25h
+task03-5rps-1796989946     Complete   1/1           2m5s       26h
+task03-6rps-1796990682     Failed     0/1           26h        26h
+task03-6rps-1796991026     Complete   1/1           2m4s       26h
+task03-7rps-1796990264     Failed     0/1           26h        26h
+task03-hpa-spike           Failed     0/1           25h        25h
+task03-hpa-spike-v2        Failed     0/1           25h        25h
+task03-k6-10rps            Failed     0/1           41h        41h
+task03-k6-load             Complete   1/1           2m3s       41h
+task03-k6-smoke            Complete   1/1           11s        41h
+task03-k6-validate         Failed     0/1           26h        26h
+task03-rollout             Failed     0/1           25h        25h
+task03-rollout-v2          Failed     0/1           25h        25h
+task03-warmup              Complete   1/1           64s        26h
+task03-warmup-750m         Complete   1/1           64s        26h
+task03-warmup-web500       Complete   1/1           64s        26h
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-7547c79bb5-qqm5q   1/1     Running   0          20h
+web-portal-64dc6b7459-58qbl   1/1     Running   0          24h
+web-portal-64dc6b7459-mthn2   1/1     Running   0          2m41s
+NAME         REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 0%/35%   1         2         2          25h
+NAME                        CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+vf-platform-control-plane   610m         15%      4967Mi          62%
+NAME                REQUEST   LIMIT                                            AGE
+production-budget             limits.cpu: 1750m/2, limits.memory: 1536Mi/4Gi   2d19h
+NAME                  SYNC STATUS   HEALTH STATUS
+demo-app-dev          Synced        Healthy
+orders-api-dev        Synced        Healthy
+orders-api-prod       Synced        Healthy
+platform-kyverno      Synced        Healthy
+platform-monitoring   Synced        Healthy
+platform-security     Synced        Healthy
+web-portal-dev        Synced        Healthy
+web-portal-prod       Synced        Healthy

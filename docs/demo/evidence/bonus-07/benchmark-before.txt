@@ -1,0 +1,13 @@
+2026-12-12T16:17:14+03:00
+NAME                        CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+vf-platform-control-plane   470m         11%      4922Mi          62%
+NAME                          CPU(cores)   MEMORY(bytes)
+orders-api-7547c79bb5-qqm5q   3m           170Mi
+web-portal-64dc6b7459-58qbl   1m           64Mi
+NAME         REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+web-portal   Deployment/web-portal   cpu: 0%/35%   1         2         1          24h
+NAME                          READY   STATUS    RESTARTS   AGE   IP            NODE                        NOMINATED NODE   READINESS GATES
+orders-api-7547c79bb5-qqm5q   1/1     Running   0          18h   10.244.0.91   vf-platform-control-plane   <none>           <none>
+web-portal-64dc6b7459-58qbl   1/1     Running   0          22h   10.244.0.76   vf-platform-control-plane   <none>           <none>
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   2d18h

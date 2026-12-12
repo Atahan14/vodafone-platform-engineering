@@ -704,3 +704,22 @@ recovery gerçek controller çıktılarıyla doğrulanmıştır.
 
 Sentetik threshold ihlali gerçek uygulama arızası
 olarak raporlanmamıştır.
+
+## B7 - JMeter ve k6 Karşılaştırması
+
+AI, JMX test planı, Groovy assertion,
+Kubernetes Job ve CSV analizinde kullanıldı.
+
+İlk NetworkPolicy denemesinde Service FQDN
+erişimi başarısız oldu. Pod IP testi başarılıydı.
+Service ClusterIP /32 kuralı erişimi düzeltti.
+
+Java 17 ve Java 21 JMeter image denemeleri
+güvenlik bulgularını ortadan kaldırmadı.
+Image değiştirme yaklaşımı sonlandırıldı.
+
+Her iki araçta 15 RPS latency gate başarısız oldu.
+Başarısız sonuçlar değiştirilmeden raporlandı.
+
+k6 seçimi yalnızca performans ölçümlerine değil,
+CI/CD entegrasyonu ve bakım kolaylığına dayandı.

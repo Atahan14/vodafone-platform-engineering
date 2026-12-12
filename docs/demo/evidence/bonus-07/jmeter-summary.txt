@@ -1,0 +1,20 @@
+
+========== JMETER 5 RPS ==========
+Requests: 600
+Successful: 600
+Failed: 0
+Business success: 100.00%
+Average: 52.48 ms
+P95: 106 ms
+Max: 711 ms
+Gate: PASS
+
+========== JMETER 15 RPS ==========
+Requests: 1800
+Successful: 1800
+Failed: 0
+Business success: 100.00%
+Average: 238.83 ms
+P95: 1850 ms
+Max: 3656 ms
+Gate: FAIL
