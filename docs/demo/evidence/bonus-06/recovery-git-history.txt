@@ -1,0 +1,6 @@
+9548ff7 Revert "test(rollouts): trigger controlled canary analysis failure"
+aceab44 test(rollouts): record automatic canary abort evidence
+62c4e02 test(rollouts): trigger controlled canary analysis failure
+69cab3d test(rollouts): record successful automatic canary promotion
+fc235fa feat(gitops): enable Prometheus-driven canary promotion
+08c9c84 feat(gitops): finalize standalone DEV rollout migration

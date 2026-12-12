@@ -1,0 +1,4 @@
+NAME                          READY   STATUS    RESTARTS   AGE
+demo-app-6f647d7b96-wwzq6     1/1     Running   0          18h
+orders-api-65b49856b9-xzlbb   1/1     Running   0          7m12s
+web-portal-668bb6769f-f9hnk   1/1     Running   0          22h

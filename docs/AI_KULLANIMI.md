@@ -681,3 +681,26 @@ Publish stage'leri main branch ile sinirlandirilmistir.
 Sekiz shell syntax kontrolu basarili olmustur.
 Jenkins runtime ve Declarative Pipeline dogrulamasi
 yapilmamistir. Bu sinir dokumante edilmistir.
+
+## Bonus 06 — Argo Rollouts
+
+AI, Deployment migration stratejisi, Helm Chart
+entegrasyonu ve Prometheus AnalysisTemplate
+tasarımında kullanılmıştır.
+
+Gerçek doğrulamalar Kubernetes ve Prometheus
+üzerinde gerçekleştirilmiştir.
+
+AI tarafından önerilen birden fazla resource type
+ile kubectl watch komutu başarısız olmuştur.
+Komut watch -n 5 kullanılarak düzeltilmiştir.
+
+GitHub Actions bot commit'leri nedeniyle oluşan
+non-fast-forward push hatası git rebase ile çözülmüştür.
+Force push kullanılmamıştır.
+
+Automatic promotion, automatic abort ve GitOps
+recovery gerçek controller çıktılarıyla doğrulanmıştır.
+
+Sentetik threshold ihlali gerçek uygulama arızası
+olarak raporlanmamıştır.
