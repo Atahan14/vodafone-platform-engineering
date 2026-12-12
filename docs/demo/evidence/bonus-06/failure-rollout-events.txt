@@ -1,0 +1,202 @@
+Name:         orders-api
+Namespace:    dev
+Labels:       app.kubernetes.io/managed-by=Helm
+              app.kubernetes.io/name=orders-api
+Annotations:  argocd.argoproj.io/tracking-id: orders-api-dev:argoproj.io/Rollout:dev/orders-api
+              rollout.argoproj.io/revision: 3
+API Version:  argoproj.io/v1alpha1
+Kind:         Rollout
+Metadata:
+  Creation Timestamp:  2026-12-12T12:07:49Z
+  Generation:          8
+  Resource Version:    56405
+  UID:                 c66873a9-c276-4c5c-830d-1d58613d2cb7
+Spec:
+  Min Ready Seconds:  0
+  Replicas:           1
+  Selector:
+    Match Labels:
+      app.kubernetes.io/name:  orders-api
+  Strategy:
+    Canary:
+      Max Surge:        1
+      Max Unavailable:  0
+      Steps:
+        Set Weight:  50
+        Pause:
+          Duration:  30s
+        Analysis:
+          Args:
+            Name:  canary-hash
+            Value From:
+              Pod Template Hash Value:  Latest
+          Templates:
+            Template Name:  orders-api-canary-health
+        Set Weight:         100
+  Template:
+    Metadata:
+      Labels:
+        app.kubernetes.io/component:    java
+        app.kubernetes.io/environment:  dev
+        app.kubernetes.io/name:         orders-api
+    Spec:
+      Automount Service Account Token:  false
+      Containers:
+        Env:
+          Name:   APP_ENV
+          Value:  dev
+          Name:   CACHE_DIR
+          Value:  /app/cache
+          Name:   MANAGEMENT_METRICS_DISTRIBUTION_PERCENTILESHISTOGRAM_HTTP_SERVER_REQUESTS
+          Value:  true
+          Name:   CANARY_REVISION
+          Value:  bonus06-failure-v2
+          Name:   ORDERS_DB_PASSWORD
+          Value From:
+            Secret Key Ref:
+              Key:          password
+              Name:         orders-db
+        Image:              ghcr.io/atahan14/orders-api@sha256:de7b8ba43eb6c20b6d0046f76a47190952be72ebddcfa3d561bb2f6c1237e81e
+        Image Pull Policy:  IfNotPresent
+        Liveness Probe:
+          Failure Threshold:  3
+          Http Get:
+            Path:           /actuator/health/liveness
+            Port:           http
+          Period Seconds:   10
+          Timeout Seconds:  2
+        Name:               orders-api
+        Ports:
+          Container Port:  8080
+          Name:            http
+          Protocol:        TCP
+        Readiness Probe:
+          Failure Threshold:  3
+          Http Get:
+            Path:           /actuator/health/readiness
+            Port:           http
+          Period Seconds:   5
+          Timeout Seconds:  2
+        Resources:
+          Limits:
+            Cpu:     250m
+            Memory:  512Mi
+          Requests:
+            Cpu:     250m
+            Memory:  256Mi
+        Security Context:
+          Allow Privilege Escalation:  false
+          Capabilities:
+            Drop:
+              ALL
+          Read Only Root Filesystem:  true
+          Run As Non Root:            true
+        Startup Probe:
+          Failure Threshold:  60
+          Http Get:
+            Path:           /actuator/health/liveness
+            Port:           http
+          Period Seconds:   5
+          Timeout Seconds:  2
+        Volume Mounts:
+          Mount Path:  /tmp
+          Name:        tmp
+          Mount Path:  /app/cache
+          Name:        cache
+      Image Pull Secrets:
+        Name:  ghcr-pull
+      Security Context:
+        Fs Group:         0
+        Run As Group:     0
+        Run As Non Root:  true
+        Run As User:      1000750000
+        Seccomp Profile:
+          Type:                          RuntimeDefault
+      Termination Grace Period Seconds:  30
+      Volumes:
+        Empty Dir:
+          Size Limit:  64Mi
+        Name:          tmp
+        Empty Dir:
+          Size Limit:  32Mi
+        Name:          cache
+Status:
+  HPAReplicas:         1
+  Abort:               true
+  Aborted At:          2026-12-12T12:22:19Z
+  Available Replicas:  1
+  Blue Green:
+  Canary:
+  Conditions:
+    Last Transition Time:  2026-12-12T12:08:36Z
+    Last Update Time:      2026-12-12T12:08:36Z
+    Message:               Rollout has minimum availability
+    Reason:                AvailableReason
+    Status:                True
+    Type:                  Available
+    Last Transition Time:  2026-12-12T12:20:32Z
+    Last Update Time:      2026-12-12T12:20:32Z
+    Message:               Rollout is not healthy
+    Reason:                RolloutHealthy
+    Status:                False
+    Type:                  Healthy
+    Last Transition Time:  2026-12-12T12:20:32Z
+    Last Update Time:      2026-12-12T12:20:32Z
+    Message:               RolloutCompleted
+    Reason:                RolloutCompleted
+    Status:                False
+    Type:                  Completed
+    Last Transition Time:  2026-12-12T12:21:49Z
+    Last Update Time:      2026-12-12T12:21:49Z
+    Message:               Rollout is paused
+    Reason:                RolloutPaused
+    Status:                False
+    Type:                  Paused
+    Last Transition Time:  2026-12-12T12:22:19Z
+    Last Update Time:      2026-12-12T12:22:19Z
+    Message:               Rollout aborted update to revision 3: Step-based analysis phase error/failed: Metric "canary-availability" assessed Failed due to failed (1) > failureLimit (0)
+    Reason:                RolloutAborted
+    Status:                False
+    Type:                  Progressing
+  Current Pod Hash:        5d79b48cdc
+  Current Step Hash:       895f77bc8
+  Current Step Index:      0
+  Duration:
+    Completion Status:   Aborted
+    Finished At:         2026-12-12T12:22:19Z
+    Rollout Started At:  2026-12-12T12:20:32Z
+  Message:               RolloutAborted: Rollout aborted update to revision 3: Step-based analysis phase error/failed: Metric "canary-availability" assessed Failed due to failed (1) > failureLimit (0)
+  Observed Generation:   8
+  Phase:                 Degraded
+  Ready Replicas:        1
+  Replicas:              1
+  Selector:              app.kubernetes.io/name=orders-api
+  Stable RS:             65b49856b9
+Events:
+  Type     Reason                  Age                   From                 Message
+  ----     ------                  ----                  ----                 -------
+  Normal   RolloutUpdated          15m                   rollouts-controller  Rollout updated to revision 1
+  Normal   RolloutNotCompleted     15m                   rollouts-controller  Rollout not completed, started update to revision 1 (6cbc786f55)
+  Normal   ScalingReplicaSet       15m                   rollouts-controller  Scaled up ReplicaSet orders-api-6cbc786f55 (revision 1) from 0 to 1
+  Normal   RolloutCompleted        15m                   rollouts-controller  Rollout completed update to revision 1 (6cbc786f55): Initial deploy
+  Normal   RolloutAddedToInformer  15m                   rollouts-controller  Rollout resource added to informer: dev/orders-api
+  Normal   RolloutUpdated          6m15s                 rollouts-controller  Rollout updated to revision 2
+  Normal   NewReplicaSetCreated    6m15s                 rollouts-controller  Created ReplicaSet orders-api-65b49856b9 (revision 2)
+  Normal   RolloutNotCompleted     6m15s                 rollouts-controller  Rollout not completed, started update to revision 2 (65b49856b9)
+  Normal   ScalingReplicaSet       6m15s                 rollouts-controller  Scaled up ReplicaSet orders-api-65b49856b9 (revision 2) from 0 to 1
+  Normal   AnalysisRunRunning      4m59s                 rollouts-controller  Step Analysis Run 'orders-api-65b49856b9-2-2' Status New: 'Running' Previous: ''
+  Normal   RolloutCompleted        3m59s                 rollouts-controller  Rollout completed update to revision 2 (65b49856b9): Completed all 4 canary steps
+  Normal   RolloutStepCompleted    3m59s                 rollouts-controller  Rollout step 4/4 completed (setWeight: 100)
+  Normal   ScalingReplicaSet       3m59s                 rollouts-controller  Scaled down ReplicaSet orders-api-6cbc786f55 (revision 1) from 1 to 0
+  Normal   RolloutStepCompleted    3m59s                 rollouts-controller  Rollout step 3/4 completed (analysis)
+  Normal   AnalysisRunSuccessful   3m59s                 rollouts-controller  Step Analysis Run 'orders-api-65b49856b9-2-2' Status New: 'Successful' Previous: 'Running'
+  Normal   RolloutUpdated          2m39s                 rollouts-controller  Rollout updated to revision 3
+  Normal   NewReplicaSetCreated    2m39s                 rollouts-controller  Created ReplicaSet orders-api-5d79b48cdc (revision 3)
+  Normal   RolloutNotCompleted     2m39s                 rollouts-controller  Rollout not completed, started update to revision 3 (5d79b48cdc)
+  Normal   ScalingReplicaSet       2m39s                 rollouts-controller  Scaled up ReplicaSet orders-api-5d79b48cdc (revision 3) from 0 to 1
+  Normal   RolloutPaused           112s (x2 over 5m29s)  rollouts-controller  Rollout is paused (CanaryPauseStep)
+  Normal   RolloutStepCompleted    112s (x2 over 5m29s)  rollouts-controller  Rollout step 1/4 completed (setWeight: 50)
+  Normal   RolloutResumed          82s (x2 over 4m59s)   rollouts-controller  Rollout is resumed
+  Normal   RolloutStepCompleted    82s (x2 over 4m59s)   rollouts-controller  Rollout step 2/4 completed (pause: 30s)
+  Warning  AnalysisRunFailed       52s                   rollouts-controller  Step Analysis Run 'orders-api-5d79b48cdc-3-2' Status New: 'Failed' Previous: 'Running'
+  Warning  RolloutAborted          52s                   rollouts-controller  Rollout aborted update to revision 3: Step-based analysis phase error/failed: Metric "canary-availability" assessed Failed due to failed (1) > failureLimit (0)

@@ -1,0 +1,270 @@
+{
+    "apiVersion": "argoproj.io/v1alpha1",
+    "kind": "Rollout",
+    "metadata": {
+        "annotations": {
+            "argocd.argoproj.io/tracking-id": "orders-api-dev:argoproj.io/Rollout:dev/orders-api",
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"argoproj.io/v1alpha1\",\"kind\":\"Rollout\",\"metadata\":{\"annotations\":{\"argocd.argoproj.io/tracking-id\":\"orders-api-dev:argoproj.io/Rollout:dev/orders-api\"},\"labels\":{\"app.kubernetes.io/managed-by\":\"Helm\",\"app.kubernetes.io/name\":\"orders-api\"},\"name\":\"orders-api\",\"namespace\":\"dev\"},\"spec\":{\"minReadySeconds\":0,\"replicas\":1,\"selector\":{\"matchLabels\":{\"app.kubernetes.io/name\":\"orders-api\"}},\"strategy\":{\"canary\":{\"maxSurge\":1,\"maxUnavailable\":0,\"steps\":[{\"setWeight\":50},{\"pause\":{\"duration\":\"30s\"}},{\"analysis\":{\"args\":[{\"name\":\"canary-hash\",\"valueFrom\":{\"podTemplateHashValue\":\"Latest\"}}],\"templates\":[{\"templateName\":\"orders-api-canary-health\"}]}},{\"setWeight\":100}]}},\"template\":{\"metadata\":{\"labels\":{\"app.kubernetes.io/component\":\"java\",\"app.kubernetes.io/environment\":\"dev\",\"app.kubernetes.io/name\":\"orders-api\"}},\"spec\":{\"automountServiceAccountToken\":false,\"containers\":[{\"env\":[{\"name\":\"APP_ENV\",\"value\":\"dev\"},{\"name\":\"CACHE_DIR\",\"value\":\"/app/cache\"},{\"name\":\"MANAGEMENT_METRICS_DISTRIBUTION_PERCENTILESHISTOGRAM_HTTP_SERVER_REQUESTS\",\"value\":\"true\"},{\"name\":\"CANARY_REVISION\",\"value\":\"bonus06-failure-v2\"},{\"name\":\"ORDERS_DB_PASSWORD\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"password\",\"name\":\"orders-db\"}}}],\"image\":\"ghcr.io/atahan14/orders-api@sha256:de7b8ba43eb6c20b6d0046f76a47190952be72ebddcfa3d561bb2f6c1237e81e\",\"imagePullPolicy\":\"IfNotPresent\",\"livenessProbe\":{\"failureThreshold\":3,\"httpGet\":{\"path\":\"/actuator/health/liveness\",\"port\":\"http\"},\"periodSeconds\":10,\"timeoutSeconds\":2},\"name\":\"orders-api\",\"ports\":[{\"containerPort\":8080,\"name\":\"http\",\"protocol\":\"TCP\"}],\"readinessProbe\":{\"failureThreshold\":3,\"httpGet\":{\"path\":\"/actuator/health/readiness\",\"port\":\"http\"},\"periodSeconds\":5,\"timeoutSeconds\":2},\"resources\":{\"limits\":{\"cpu\":\"250m\",\"memory\":\"512Mi\"},\"requests\":{\"cpu\":\"250m\",\"memory\":\"256Mi\"}},\"securityContext\":{\"allowPrivilegeEscalation\":false,\"capabilities\":{\"drop\":[\"ALL\"]},\"readOnlyRootFilesystem\":true,\"runAsNonRoot\":true},\"startupProbe\":{\"failureThreshold\":60,\"httpGet\":{\"path\":\"/actuator/health/liveness\",\"port\":\"http\"},\"periodSeconds\":5,\"timeoutSeconds\":2},\"volumeMounts\":[{\"mountPath\":\"/tmp\",\"name\":\"tmp\"},{\"mountPath\":\"/app/cache\",\"name\":\"cache\"}]}],\"imagePullSecrets\":[{\"name\":\"ghcr-pull\"}],\"securityContext\":{\"fsGroup\":0,\"runAsGroup\":0,\"runAsNonRoot\":true,\"runAsUser\":1000750000,\"seccompProfile\":{\"type\":\"RuntimeDefault\"}},\"terminationGracePeriodSeconds\":30,\"volumes\":[{\"emptyDir\":{\"sizeLimit\":\"64Mi\"},\"name\":\"tmp\"},{\"emptyDir\":{\"sizeLimit\":\"32Mi\"},\"name\":\"cache\"}]}}}}\n",
+            "rollout.argoproj.io/revision": "3"
+        },
+        "creationTimestamp": "2026-12-12T12:07:49Z",
+        "generation": 8,
+        "labels": {
+            "app.kubernetes.io/managed-by": "Helm",
+            "app.kubernetes.io/name": "orders-api"
+        },
+        "name": "orders-api",
+        "namespace": "dev",
+        "resourceVersion": "56405",
+        "uid": "c66873a9-c276-4c5c-830d-1d58613d2cb7"
+    },
+    "spec": {
+        "minReadySeconds": 0,
+        "replicas": 1,
+        "selector": {
+            "matchLabels": {
+                "app.kubernetes.io/name": "orders-api"
+            }
+        },
+        "strategy": {
+            "canary": {
+                "maxSurge": 1,
+                "maxUnavailable": 0,
+                "steps": [
+                    {
+                        "setWeight": 50
+                    },
+                    {
+                        "pause": {
+                            "duration": "30s"
+                        }
+                    },
+                    {
+                        "analysis": {
+                            "args": [
+                                {
+                                    "name": "canary-hash",
+                                    "valueFrom": {
+                                        "podTemplateHashValue": "Latest"
+                                    }
+                                }
+                            ],
+                            "templates": [
+                                {
+                                    "templateName": "orders-api-canary-health"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "setWeight": 100
+                    }
+                ]
+            }
+        },
+        "template": {
+            "metadata": {
+                "labels": {
+                    "app.kubernetes.io/component": "java",
+                    "app.kubernetes.io/environment": "dev",
+                    "app.kubernetes.io/name": "orders-api"
+                }
+            },
+            "spec": {
+                "automountServiceAccountToken": false,
+                "containers": [
+                    {
+                        "env": [
+                            {
+                                "name": "APP_ENV",
+                                "value": "dev"
+                            },
+                            {
+                                "name": "CACHE_DIR",
+                                "value": "/app/cache"
+                            },
+                            {
+                                "name": "MANAGEMENT_METRICS_DISTRIBUTION_PERCENTILESHISTOGRAM_HTTP_SERVER_REQUESTS",
+                                "value": "true"
+                            },
+                            {
+                                "name": "CANARY_REVISION",
+                                "value": "bonus06-failure-v2"
+                            },
+                            {
+                                "name": "ORDERS_DB_PASSWORD",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "password",
+                                        "name": "orders-db"
+                                    }
+                                }
+                            }
+                        ],
+                        "image": "ghcr.io/atahan14/orders-api@sha256:de7b8ba43eb6c20b6d0046f76a47190952be72ebddcfa3d561bb2f6c1237e81e",
+                        "imagePullPolicy": "IfNotPresent",
+                        "livenessProbe": {
+                            "failureThreshold": 3,
+                            "httpGet": {
+                                "path": "/actuator/health/liveness",
+                                "port": "http"
+                            },
+                            "periodSeconds": 10,
+                            "timeoutSeconds": 2
+                        },
+                        "name": "orders-api",
+                        "ports": [
+                            {
+                                "containerPort": 8080,
+                                "name": "http",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "httpGet": {
+                                "path": "/actuator/health/readiness",
+                                "port": "http"
+                            },
+                            "periodSeconds": 5,
+                            "timeoutSeconds": 2
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "250m",
+                                "memory": "512Mi"
+                            },
+                            "requests": {
+                                "cpu": "250m",
+                                "memory": "256Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true,
+                            "runAsNonRoot": true
+                        },
+                        "startupProbe": {
+                            "failureThreshold": 60,
+                            "httpGet": {
+                                "path": "/actuator/health/liveness",
+                                "port": "http"
+                            },
+                            "periodSeconds": 5,
+                            "timeoutSeconds": 2
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/tmp",
+                                "name": "tmp"
+                            },
+                            {
+                                "mountPath": "/app/cache",
+                                "name": "cache"
+                            }
+                        ]
+                    }
+                ],
+                "imagePullSecrets": [
+                    {
+                        "name": "ghcr-pull"
+                    }
+                ],
+                "securityContext": {
+                    "fsGroup": 0,
+                    "runAsGroup": 0,
+                    "runAsNonRoot": true,
+                    "runAsUser": 1000750000,
+                    "seccompProfile": {
+                        "type": "RuntimeDefault"
+                    }
+                },
+                "terminationGracePeriodSeconds": 30,
+                "volumes": [
+                    {
+                        "emptyDir": {
+                            "sizeLimit": "64Mi"
+                        },
+                        "name": "tmp"
+                    },
+                    {
+                        "emptyDir": {
+                            "sizeLimit": "32Mi"
+                        },
+                        "name": "cache"
+                    }
+                ]
+            }
+        }
+    },
+    "status": {
+        "HPAReplicas": 1,
+        "abort": true,
+        "abortedAt": "2026-12-12T12:22:19Z",
+        "availableReplicas": 1,
+        "blueGreen": {},
+        "canary": {},
+        "conditions": [
+            {
+                "lastTransitionTime": "2026-12-12T12:08:36Z",
+                "lastUpdateTime": "2026-12-12T12:08:36Z",
+                "message": "Rollout has minimum availability",
+                "reason": "AvailableReason",
+                "status": "True",
+                "type": "Available"
+            },
+            {
+                "lastTransitionTime": "2026-12-12T12:20:32Z",
+                "lastUpdateTime": "2026-12-12T12:20:32Z",
+                "message": "Rollout is not healthy",
+                "reason": "RolloutHealthy",
+                "status": "False",
+                "type": "Healthy"
+            },
+            {
+                "lastTransitionTime": "2026-12-12T12:20:32Z",
+                "lastUpdateTime": "2026-12-12T12:20:32Z",
+                "message": "RolloutCompleted",
+                "reason": "RolloutCompleted",
+                "status": "False",
+                "type": "Completed"
+            },
+            {
+                "lastTransitionTime": "2026-12-12T12:21:49Z",
+                "lastUpdateTime": "2026-12-12T12:21:49Z",
+                "message": "Rollout is paused",
+                "reason": "RolloutPaused",
+                "status": "False",
+                "type": "Paused"
+            },
+            {
+                "lastTransitionTime": "2026-12-12T12:22:19Z",
+                "lastUpdateTime": "2026-12-12T12:22:19Z",
+                "message": "Rollout aborted update to revision 3: Step-based analysis phase error/failed: Metric \"canary-availability\" assessed Failed due to failed (1) \u003e failureLimit (0)",
+                "reason": "RolloutAborted",
+                "status": "False",
+                "type": "Progressing"
+            }
+        ],
+        "currentPodHash": "5d79b48cdc",
+        "currentStepHash": "895f77bc8",
+        "currentStepIndex": 0,
+        "duration": {
+            "completionStatus": "Aborted",
+            "finishedAt": "2026-12-12T12:22:19Z",
+            "rolloutStartedAt": "2026-12-12T12:20:32Z"
+        },
+        "message": "RolloutAborted: Rollout aborted update to revision 3: Step-based analysis phase error/failed: Metric \"canary-availability\" assessed Failed due to failed (1) \u003e failureLimit (0)",
+        "observedGeneration": "8",
+        "phase": "Degraded",
+        "readyReplicas": 1,
+        "replicas": 1,
+        "selector": "app.kubernetes.io/name=orders-api",
+        "stableRS": "65b49856b9"
+    }
+}
