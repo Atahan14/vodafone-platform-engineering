@@ -1,0 +1,116 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  annotations:
+    argocd.argoproj.io/hook: PostSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+    argocd.argoproj.io/tracking-id: orders-api-dev:batch/Job:loadtest/orders-api-post-deploy-smoke
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"batch/v1","kind":"Job","metadata":{"annotations":{"argocd.argoproj.io/hook":"PostSync","argocd.argoproj.io/hook-delete-policy":"BeforeHookCreation","argocd.argoproj.io/tracking-id":"orders-api-dev:batch/Job:loadtest/orders-api-post-deploy-smoke","platform.example.com/application":"orders-api","platform.example.com/image-digest":"sha256:de7b8ba43eb6c20b6d0046f76a47190952be72ebddcfa3d561bb2f6c1237e81e"},"finalizers":["argocd.argoproj.io/hook-finalizer"],"name":"orders-api-post-deploy-smoke","namespace":"loadtest"},"spec":{"activeDeadlineSeconds":180,"backoffLimit":0,"template":{"metadata":{"labels":{"app":"post-deploy-smoke"}},"spec":{"automountServiceAccountToken":false,"containers":[{"args":["run","/scripts/smoke.js"],"env":[{"name":"BASE_URL","value":"http://web-portal.dev.svc.cluster.local:8080"},{"name":"HOME","value":"/tmp"}],"image":"grafana/k6@sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e","name":"k6","resources":{"limits":{"cpu":"500m","memory":"256Mi"},"requests":{"cpu":"100m","memory":"128Mi"}},"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true},"volumeMounts":[{"mountPath":"/scripts","name":"script","readOnly":true},{"mountPath":"/tmp","name":"tmp"}]}],"restartPolicy":"Never","securityContext":{"runAsGroup":0,"runAsNonRoot":true,"runAsUser":1000750000,"seccompProfile":{"type":"RuntimeDefault"}},"volumes":[{"configMap":{"name":"orders-api-post-deploy-smoke"},"name":"script"},{"emptyDir":{"sizeLimit":"64Mi"},"name":"tmp"}]}}}}
+    platform.example.com/application: orders-api
+    platform.example.com/image-digest: sha256:de7b8ba43eb6c20b6d0046f76a47190952be72ebddcfa3d561bb2f6c1237e81e
+  creationTimestamp: "2026-12-12T19:26:41Z"
+  generation: 1
+  labels:
+    app: post-deploy-smoke
+    batch.kubernetes.io/controller-uid: 30edd7a1-4ff3-4b01-afcf-c374e87260c1
+    batch.kubernetes.io/job-name: orders-api-post-deploy-smoke
+    controller-uid: 30edd7a1-4ff3-4b01-afcf-c374e87260c1
+    job-name: orders-api-post-deploy-smoke
+  name: orders-api-post-deploy-smoke
+  namespace: loadtest
+  resourceVersion: "82375"
+  uid: 30edd7a1-4ff3-4b01-afcf-c374e87260c1
+spec:
+  activeDeadlineSeconds: 180
+  backoffLimit: 0
+  completionMode: NonIndexed
+  completions: 1
+  manualSelector: false
+  parallelism: 1
+  podReplacementPolicy: TerminatingOrFailed
+  selector:
+    matchLabels:
+      batch.kubernetes.io/controller-uid: 30edd7a1-4ff3-4b01-afcf-c374e87260c1
+  suspend: false
+  template:
+    metadata:
+      labels:
+        app: post-deploy-smoke
+        batch.kubernetes.io/controller-uid: 30edd7a1-4ff3-4b01-afcf-c374e87260c1
+        batch.kubernetes.io/job-name: orders-api-post-deploy-smoke
+        controller-uid: 30edd7a1-4ff3-4b01-afcf-c374e87260c1
+        job-name: orders-api-post-deploy-smoke
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - args:
+        - run
+        - /scripts/smoke.js
+        env:
+        - name: BASE_URL
+          value: http://web-portal.dev.svc.cluster.local:8080
+        - name: HOME
+          value: /tmp
+        image: grafana/k6@sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e
+        imagePullPolicy: IfNotPresent
+        name: k6
+        resources:
+          limits:
+            cpu: 500m
+            memory: 256Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /scripts
+          name: script
+          readOnly: true
+        - mountPath: /tmp
+          name: tmp
+      dnsPolicy: ClusterFirst
+      restartPolicy: Never
+      schedulerName: default-scheduler
+      securityContext:
+        runAsGroup: 0
+        runAsNonRoot: true
+        runAsUser: 1000750000
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 30
+      volumes:
+      - configMap:
+          defaultMode: 420
+          name: orders-api-post-deploy-smoke
+        name: script
+      - emptyDir:
+          sizeLimit: 64Mi
+        name: tmp
+status:
+  completionTime: "2026-12-12T19:27:18Z"
+  conditions:
+  - lastProbeTime: "2026-12-12T19:27:18Z"
+    lastTransitionTime: "2026-12-12T19:27:18Z"
+    message: Reached expected number of succeeded pods
+    reason: CompletionsReached
+    status: "True"
+    type: SuccessCriteriaMet
+  - lastProbeTime: "2026-12-12T19:27:18Z"
+    lastTransitionTime: "2026-12-12T19:27:18Z"
+    message: Reached expected number of succeeded pods
+    reason: CompletionsReached
+    status: "True"
+    type: Complete
+  ready: 0
+  startTime: "2026-12-12T19:26:41Z"
+  succeeded: 1
+  terminating: 0
+  uncountedTerminatedPods: {}

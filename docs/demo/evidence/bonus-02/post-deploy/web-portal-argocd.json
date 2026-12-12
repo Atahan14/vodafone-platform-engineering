@@ -1,0 +1,366 @@
+{
+    "apiVersion": "argoproj.io/v1alpha1",
+    "kind": "Application",
+    "metadata": {
+        "creationTimestamp": "2026-12-09T18:45:43Z",
+        "finalizers": [
+            "resources-finalizer.argocd.argoproj.io"
+        ],
+        "generation": 217,
+        "name": "web-portal-dev",
+        "namespace": "argocd",
+        "ownerReferences": [
+            {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "blockOwnerDeletion": true,
+                "controller": true,
+                "kind": "ApplicationSet",
+                "name": "platform-dev",
+                "uid": "ac9c2ca4-c5d9-4c3f-b7a2-86d4d50511a6"
+            }
+        ],
+        "resourceVersion": "82639",
+        "uid": "90d4938f-9531-4be7-b25d-bcb3a8404500"
+    },
+    "spec": {
+        "destination": {
+            "namespace": "dev",
+            "server": "https://kubernetes.default.svc"
+        },
+        "project": "default",
+        "source": {
+            "helm": {
+                "releaseName": "web-portal",
+                "valueFiles": [
+                    "../../gitops/applications/web-portal/dev-values.yaml"
+                ]
+            },
+            "path": "charts/platform-app",
+            "repoURL": "git@github.com:Atahan14/vodafone-platform-engineering.git",
+            "targetRevision": "main"
+        },
+        "syncPolicy": {
+            "automated": {
+                "prune": true,
+                "selfHeal": true
+            },
+            "syncOptions": [
+                "CreateNamespace=true",
+                "PruneLast=true"
+            ]
+        }
+    },
+    "status": {
+        "controllerNamespace": "argocd",
+        "health": {
+            "lastTransitionTime": "2026-12-11T14:07:31Z",
+            "status": "Healthy"
+        },
+        "history": [
+            {
+                "deployStartedAt": "2026-12-09T18:45:45Z",
+                "deployedAt": "2026-12-09T18:45:46Z",
+                "id": 0,
+                "initiatedBy": {
+                    "automated": true
+                },
+                "revision": "f0d36a3e3d67388857e962dd0b7480a84917f67b",
+                "source": {
+                    "helm": {
+                        "releaseName": "web-portal",
+                        "valueFiles": [
+                            "../../gitops/applications/web-portal/dev-values.yaml"
+                        ]
+                    },
+                    "path": "charts/platform-app",
+                    "repoURL": "git@github.com:Atahan14/vodafone-platform-engineering.git",
+                    "targetRevision": "main"
+                }
+            },
+            {
+                "deployStartedAt": "2026-12-11T13:51:55Z",
+                "deployedAt": "2026-12-11T13:51:55Z",
+                "id": 1,
+                "initiatedBy": {
+                    "automated": true
+                },
+                "revision": "e2e71a033ff1355510c787bfb6cf2208a752bfbe",
+                "source": {
+                    "helm": {
+                        "releaseName": "web-portal",
+                        "valueFiles": [
+                            "../../gitops/applications/web-portal/dev-values.yaml"
+                        ]
+                    },
+                    "path": "charts/platform-app",
+                    "repoURL": "git@github.com:Atahan14/vodafone-platform-engineering.git",
+                    "targetRevision": "main"
+                }
+            },
+            {
+                "deployStartedAt": "2026-12-11T14:07:08Z",
+                "deployedAt": "2026-12-11T14:07:09Z",
+                "id": 2,
+                "initiatedBy": {
+                    "automated": true
+                },
+                "revision": "114faff02ec1b05bbe1daf7765f42793617544f9",
+                "source": {
+                    "helm": {
+                        "releaseName": "web-portal",
+                        "valueFiles": [
+                            "../../gitops/applications/web-portal/dev-values.yaml"
+                        ]
+                    },
+                    "path": "charts/platform-app",
+                    "repoURL": "git@github.com:Atahan14/vodafone-platform-engineering.git",
+                    "targetRevision": "main"
+                }
+            },
+            {
+                "deployStartedAt": "2026-12-12T19:27:33Z",
+                "deployedAt": "2026-12-12T19:28:16Z",
+                "id": 3,
+                "initiatedBy": {
+                    "automated": true
+                },
+                "revision": "546a25015d0e1fbc2b4524788c403bcbd0259a12",
+                "source": {
+                    "helm": {
+                        "releaseName": "web-portal",
+                        "valueFiles": [
+                            "../../gitops/applications/web-portal/dev-values.yaml"
+                        ]
+                    },
+                    "path": "charts/platform-app",
+                    "repoURL": "git@github.com:Atahan14/vodafone-platform-engineering.git",
+                    "targetRevision": "main"
+                }
+            }
+        ],
+        "operationState": {
+            "finishedAt": "2026-12-12T19:28:16Z",
+            "message": "successfully synced (no more tasks)",
+            "operation": {
+                "initiatedBy": {
+                    "automated": true
+                },
+                "retry": {
+                    "limit": 5
+                },
+                "sync": {
+                    "prune": true,
+                    "revision": "546a25015d0e1fbc2b4524788c403bcbd0259a12",
+                    "source": {
+                        "helm": {
+                            "releaseName": "web-portal",
+                            "valueFiles": [
+                                "../../gitops/applications/web-portal/dev-values.yaml"
+                            ]
+                        },
+                        "path": "charts/platform-app",
+                        "repoURL": "git@github.com:Atahan14/vodafone-platform-engineering.git",
+                        "targetRevision": "main"
+                    },
+                    "syncOptions": [
+                        "CreateNamespace=true",
+                        "PruneLast=true"
+                    ]
+                }
+            },
+            "phase": "Succeeded",
+            "startedAt": "2026-12-12T19:27:33Z",
+            "syncResult": {
+                "resources": [
+                    {
+                        "group": "networking.k8s.io",
+                        "hookPhase": "Succeeded",
+                        "kind": "NetworkPolicy",
+                        "message": "networkpolicy.networking.k8s.io/web-portal-post-deploy-isolation created",
+                        "name": "web-portal-post-deploy-isolation",
+                        "namespace": "loadtest",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "networking.k8s.io",
+                        "hookPhase": "Succeeded",
+                        "kind": "NetworkPolicy",
+                        "message": "networkpolicy.networking.k8s.io/web-portal-ingress unchanged",
+                        "name": "web-portal-ingress",
+                        "namespace": "dev",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "",
+                        "hookPhase": "Succeeded",
+                        "kind": "ConfigMap",
+                        "message": "configmap/web-portal-post-deploy-smoke created",
+                        "name": "web-portal-post-deploy-smoke",
+                        "namespace": "loadtest",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "",
+                        "hookPhase": "Succeeded",
+                        "kind": "Service",
+                        "message": "service/web-portal unchanged",
+                        "name": "web-portal",
+                        "namespace": "dev",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "apps",
+                        "hookPhase": "Succeeded",
+                        "images": [
+                            "ghcr.io/atahan14/web-portal@sha256:2026784809172d4289f03d52ab032e87014228a8b945639c0cad2cab4b54afc0"
+                        ],
+                        "kind": "Deployment",
+                        "message": "deployment.apps/web-portal configured",
+                        "name": "web-portal",
+                        "namespace": "dev",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "networking.k8s.io",
+                        "hookPhase": "Succeeded",
+                        "kind": "Ingress",
+                        "message": "ingress.networking.k8s.io/web-portal unchanged",
+                        "name": "web-portal",
+                        "namespace": "dev",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "batch",
+                        "hookPhase": "Succeeded",
+                        "hookType": "PostSync",
+                        "images": [
+                            "grafana/k6@sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e"
+                        ],
+                        "kind": "Job",
+                        "message": "Reached expected number of succeeded pods",
+                        "name": "web-portal-post-deploy-smoke",
+                        "namespace": "loadtest",
+                        "status": "Synced",
+                        "syncPhase": "PostSync",
+                        "version": "v1"
+                    }
+                ],
+                "revision": "546a25015d0e1fbc2b4524788c403bcbd0259a12",
+                "source": {
+                    "helm": {
+                        "releaseName": "web-portal",
+                        "valueFiles": [
+                            "../../gitops/applications/web-portal/dev-values.yaml"
+                        ]
+                    },
+                    "path": "charts/platform-app",
+                    "repoURL": "git@github.com:Atahan14/vodafone-platform-engineering.git",
+                    "targetRevision": "main"
+                }
+            }
+        },
+        "reconciledAt": "2026-12-12T19:28:16Z",
+        "resourceHealthSource": "appTree",
+        "resources": [
+            {
+                "kind": "ConfigMap",
+                "name": "web-portal-post-deploy-smoke",
+                "namespace": "loadtest",
+                "status": "Synced",
+                "version": "v1"
+            },
+            {
+                "kind": "Service",
+                "name": "web-portal",
+                "namespace": "dev",
+                "status": "Synced",
+                "version": "v1"
+            },
+            {
+                "group": "apps",
+                "kind": "Deployment",
+                "name": "web-portal",
+                "namespace": "dev",
+                "status": "Synced",
+                "version": "v1"
+            },
+            {
+                "group": "batch",
+                "hook": true,
+                "kind": "Job",
+                "name": "web-portal-post-deploy-smoke",
+                "namespace": "loadtest",
+                "requiresPruning": true,
+                "version": "v1"
+            },
+            {
+                "group": "networking.k8s.io",
+                "kind": "Ingress",
+                "name": "web-portal",
+                "namespace": "dev",
+                "status": "Synced",
+                "version": "v1"
+            },
+            {
+                "group": "networking.k8s.io",
+                "kind": "NetworkPolicy",
+                "name": "web-portal-ingress",
+                "namespace": "dev",
+                "status": "Synced",
+                "version": "v1"
+            },
+            {
+                "group": "networking.k8s.io",
+                "kind": "NetworkPolicy",
+                "name": "web-portal-post-deploy-isolation",
+                "namespace": "loadtest",
+                "status": "Synced",
+                "version": "v1"
+            }
+        ],
+        "sourceHydrator": {},
+        "sourceType": "Helm",
+        "summary": {
+            "externalURLs": [
+                "http://dev.vf-platform.test/"
+            ],
+            "images": [
+                "ghcr.io/atahan14/web-portal@sha256:2026784809172d4289f03d52ab032e87014228a8b945639c0cad2cab4b54afc0",
+                "grafana/k6@sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e"
+            ]
+        },
+        "sync": {
+            "comparedTo": {
+                "destination": {
+                    "namespace": "dev",
+                    "server": "https://kubernetes.default.svc"
+                },
+                "source": {
+                    "helm": {
+                        "releaseName": "web-portal",
+                        "valueFiles": [
+                            "../../gitops/applications/web-portal/dev-values.yaml"
+                        ]
+                    },
+                    "path": "charts/platform-app",
+                    "repoURL": "git@github.com:Atahan14/vodafone-platform-engineering.git",
+                    "targetRevision": "main"
+                }
+            },
+            "revision": "546a25015d0e1fbc2b4524788c403bcbd0259a12",
+            "status": "Synced"
+        }
+    }
+}

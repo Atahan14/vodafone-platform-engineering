@@ -1,0 +1,483 @@
+{
+    "apiVersion": "argoproj.io/v1alpha1",
+    "kind": "Application",
+    "metadata": {
+        "creationTimestamp": "2026-12-09T18:45:43Z",
+        "finalizers": [
+            "resources-finalizer.argocd.argoproj.io"
+        ],
+        "generation": 347,
+        "name": "orders-api-dev",
+        "namespace": "argocd",
+        "ownerReferences": [
+            {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "blockOwnerDeletion": true,
+                "controller": true,
+                "kind": "ApplicationSet",
+                "name": "platform-dev",
+                "uid": "ac9c2ca4-c5d9-4c3f-b7a2-86d4d50511a6"
+            }
+        ],
+        "resourceVersion": "82379",
+        "uid": "05efdf06-a292-4115-9562-15a45d64898e"
+    },
+    "spec": {
+        "destination": {
+            "namespace": "dev",
+            "server": "https://kubernetes.default.svc"
+        },
+        "project": "default",
+        "source": {
+            "helm": {
+                "releaseName": "orders-api",
+                "valueFiles": [
+                    "../../gitops/applications/orders-api/dev-values.yaml"
+                ]
+            },
+            "path": "charts/platform-app",
+            "repoURL": "git@github.com:Atahan14/vodafone-platform-engineering.git",
+            "targetRevision": "main"
+        },
+        "syncPolicy": {
+            "automated": {
+                "prune": true,
+                "selfHeal": true
+            },
+            "syncOptions": [
+                "CreateNamespace=true",
+                "PruneLast=true"
+            ]
+        }
+    },
+    "status": {
+        "controllerNamespace": "argocd",
+        "health": {
+            "lastTransitionTime": "2026-12-12T12:23:46Z",
+            "status": "Healthy"
+        },
+        "history": [
+            {
+                "deployStartedAt": "2026-12-10T20:32:09Z",
+                "deployedAt": "2026-12-10T20:32:10Z",
+                "id": 4,
+                "initiatedBy": {
+                    "automated": true
+                },
+                "revision": "9138f2697dc9f8822f6cd7638297968207934a9a",
+                "source": {
+                    "helm": {
+                        "releaseName": "orders-api",
+                        "valueFiles": [
+                            "../../gitops/applications/orders-api/dev-values.yaml"
+                        ]
+                    },
+                    "path": "charts/platform-app",
+                    "repoURL": "git@github.com:Atahan14/vodafone-platform-engineering.git",
+                    "targetRevision": "main"
+                }
+            },
+            {
+                "deployStartedAt": "2026-12-11T13:50:37Z",
+                "deployedAt": "2026-12-11T13:50:38Z",
+                "id": 5,
+                "initiatedBy": {
+                    "automated": true
+                },
+                "revision": "e2e71a033ff1355510c787bfb6cf2208a752bfbe",
+                "source": {
+                    "helm": {
+                        "releaseName": "orders-api",
+                        "valueFiles": [
+                            "../../gitops/applications/orders-api/dev-values.yaml"
+                        ]
+                    },
+                    "path": "charts/platform-app",
+                    "repoURL": "git@github.com:Atahan14/vodafone-platform-engineering.git",
+                    "targetRevision": "main"
+                }
+            },
+            {
+                "deployStartedAt": "2026-12-11T14:07:02Z",
+                "deployedAt": "2026-12-11T14:07:03Z",
+                "id": 6,
+                "initiatedBy": {
+                    "automated": true
+                },
+                "revision": "114faff02ec1b05bbe1daf7765f42793617544f9",
+                "source": {
+                    "helm": {
+                        "releaseName": "orders-api",
+                        "valueFiles": [
+                            "../../gitops/applications/orders-api/dev-values.yaml"
+                        ]
+                    },
+                    "path": "charts/platform-app",
+                    "repoURL": "git@github.com:Atahan14/vodafone-platform-engineering.git",
+                    "targetRevision": "main"
+                }
+            },
+            {
+                "deployStartedAt": "2026-12-11T18:19:13Z",
+                "deployedAt": "2026-12-11T18:19:13Z",
+                "id": 7,
+                "initiatedBy": {
+                    "automated": true
+                },
+                "revision": "4ae5d941fc3ec83122a60f27039c8d682e082c8c",
+                "source": {
+                    "helm": {
+                        "releaseName": "orders-api",
+                        "valueFiles": [
+                            "../../gitops/applications/orders-api/dev-values.yaml"
+                        ]
+                    },
+                    "path": "charts/platform-app",
+                    "repoURL": "git@github.com:Atahan14/vodafone-platform-engineering.git",
+                    "targetRevision": "main"
+                }
+            },
+            {
+                "deployStartedAt": "2026-12-12T12:07:48Z",
+                "deployedAt": "2026-12-12T12:07:49Z",
+                "id": 8,
+                "initiatedBy": {
+                    "automated": true
+                },
+                "revision": "b9978babd25ce0df91ded0292abeed782b221cb4",
+                "source": {
+                    "helm": {
+                        "releaseName": "orders-api",
+                        "valueFiles": [
+                            "../../gitops/applications/orders-api/dev-values.yaml"
+                        ]
+                    },
+                    "path": "charts/platform-app",
+                    "repoURL": "git@github.com:Atahan14/vodafone-platform-engineering.git",
+                    "targetRevision": "main"
+                }
+            },
+            {
+                "deployStartedAt": "2026-12-12T12:13:13Z",
+                "deployedAt": "2026-12-12T12:13:16Z",
+                "id": 9,
+                "initiatedBy": {
+                    "automated": true
+                },
+                "revision": "08c9c845df385f4f46683ca5e52e08b98b313be5",
+                "source": {
+                    "helm": {
+                        "releaseName": "orders-api",
+                        "valueFiles": [
+                            "../../gitops/applications/orders-api/dev-values.yaml"
+                        ]
+                    },
+                    "path": "charts/platform-app",
+                    "repoURL": "git@github.com:Atahan14/vodafone-platform-engineering.git",
+                    "targetRevision": "main"
+                }
+            },
+            {
+                "deployStartedAt": "2026-12-12T12:16:56Z",
+                "deployedAt": "2026-12-12T12:16:56Z",
+                "id": 10,
+                "initiatedBy": {
+                    "automated": true
+                },
+                "revision": "fc235fa98a3208df9f2dc46688d03bbd1337e7a9",
+                "source": {
+                    "helm": {
+                        "releaseName": "orders-api",
+                        "valueFiles": [
+                            "../../gitops/applications/orders-api/dev-values.yaml"
+                        ]
+                    },
+                    "path": "charts/platform-app",
+                    "repoURL": "git@github.com:Atahan14/vodafone-platform-engineering.git",
+                    "targetRevision": "main"
+                }
+            },
+            {
+                "deployStartedAt": "2026-12-12T12:20:31Z",
+                "deployedAt": "2026-12-12T12:20:32Z",
+                "id": 11,
+                "initiatedBy": {
+                    "automated": true
+                },
+                "revision": "62c4e025dfc3014c3346b8479c2cd35e4e3ef130",
+                "source": {
+                    "helm": {
+                        "releaseName": "orders-api",
+                        "valueFiles": [
+                            "../../gitops/applications/orders-api/dev-values.yaml"
+                        ]
+                    },
+                    "path": "charts/platform-app",
+                    "repoURL": "git@github.com:Atahan14/vodafone-platform-engineering.git",
+                    "targetRevision": "main"
+                }
+            },
+            {
+                "deployStartedAt": "2026-12-12T12:23:45Z",
+                "deployedAt": "2026-12-12T12:23:46Z",
+                "id": 12,
+                "initiatedBy": {
+                    "automated": true
+                },
+                "revision": "9548ff701562c0485bc9b3eff5ea520277b0f6e5",
+                "source": {
+                    "helm": {
+                        "releaseName": "orders-api",
+                        "valueFiles": [
+                            "../../gitops/applications/orders-api/dev-values.yaml"
+                        ]
+                    },
+                    "path": "charts/platform-app",
+                    "repoURL": "git@github.com:Atahan14/vodafone-platform-engineering.git",
+                    "targetRevision": "main"
+                }
+            },
+            {
+                "deployStartedAt": "2026-12-12T19:26:38Z",
+                "deployedAt": "2026-12-12T19:27:23Z",
+                "id": 13,
+                "initiatedBy": {
+                    "automated": true
+                },
+                "revision": "546a25015d0e1fbc2b4524788c403bcbd0259a12",
+                "source": {
+                    "helm": {
+                        "releaseName": "orders-api",
+                        "valueFiles": [
+                            "../../gitops/applications/orders-api/dev-values.yaml"
+                        ]
+                    },
+                    "path": "charts/platform-app",
+                    "repoURL": "git@github.com:Atahan14/vodafone-platform-engineering.git",
+                    "targetRevision": "main"
+                }
+            }
+        ],
+        "operationState": {
+            "finishedAt": "2026-12-12T19:27:23Z",
+            "message": "successfully synced (no more tasks)",
+            "operation": {
+                "initiatedBy": {
+                    "automated": true
+                },
+                "retry": {
+                    "limit": 5
+                },
+                "sync": {
+                    "prune": true,
+                    "revision": "546a25015d0e1fbc2b4524788c403bcbd0259a12",
+                    "source": {
+                        "helm": {
+                            "releaseName": "orders-api",
+                            "valueFiles": [
+                                "../../gitops/applications/orders-api/dev-values.yaml"
+                            ]
+                        },
+                        "path": "charts/platform-app",
+                        "repoURL": "git@github.com:Atahan14/vodafone-platform-engineering.git",
+                        "targetRevision": "main"
+                    },
+                    "syncOptions": [
+                        "CreateNamespace=true",
+                        "PruneLast=true"
+                    ]
+                }
+            },
+            "phase": "Succeeded",
+            "startedAt": "2026-12-12T19:26:38Z",
+            "syncResult": {
+                "resources": [
+                    {
+                        "group": "networking.k8s.io",
+                        "hookPhase": "Succeeded",
+                        "kind": "NetworkPolicy",
+                        "message": "networkpolicy.networking.k8s.io/orders-api-post-deploy-isolation created",
+                        "name": "orders-api-post-deploy-isolation",
+                        "namespace": "loadtest",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "networking.k8s.io",
+                        "hookPhase": "Succeeded",
+                        "kind": "NetworkPolicy",
+                        "message": "networkpolicy.networking.k8s.io/orders-api-ingress unchanged",
+                        "name": "orders-api-ingress",
+                        "namespace": "dev",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "",
+                        "hookPhase": "Succeeded",
+                        "kind": "ConfigMap",
+                        "message": "configmap/orders-api-post-deploy-smoke created",
+                        "name": "orders-api-post-deploy-smoke",
+                        "namespace": "loadtest",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "",
+                        "hookPhase": "Succeeded",
+                        "kind": "Service",
+                        "message": "service/orders-api unchanged",
+                        "name": "orders-api",
+                        "namespace": "dev",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "argoproj.io",
+                        "hookPhase": "Succeeded",
+                        "images": [
+                            "ghcr.io/atahan14/orders-api@sha256:de7b8ba43eb6c20b6d0046f76a47190952be72ebddcfa3d561bb2f6c1237e81e"
+                        ],
+                        "kind": "Rollout",
+                        "message": "rollout.argoproj.io/orders-api unchanged",
+                        "name": "orders-api",
+                        "namespace": "dev",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1alpha1"
+                    },
+                    {
+                        "group": "argoproj.io",
+                        "hookPhase": "Succeeded",
+                        "kind": "AnalysisTemplate",
+                        "message": "analysistemplate.argoproj.io/orders-api-canary-health unchanged",
+                        "name": "orders-api-canary-health",
+                        "namespace": "dev",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1alpha1"
+                    },
+                    {
+                        "group": "batch",
+                        "hookPhase": "Succeeded",
+                        "hookType": "PostSync",
+                        "images": [
+                            "grafana/k6@sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e"
+                        ],
+                        "kind": "Job",
+                        "message": "Reached expected number of succeeded pods",
+                        "name": "orders-api-post-deploy-smoke",
+                        "namespace": "loadtest",
+                        "status": "Synced",
+                        "syncPhase": "PostSync",
+                        "version": "v1"
+                    }
+                ],
+                "revision": "546a25015d0e1fbc2b4524788c403bcbd0259a12",
+                "source": {
+                    "helm": {
+                        "releaseName": "orders-api",
+                        "valueFiles": [
+                            "../../gitops/applications/orders-api/dev-values.yaml"
+                        ]
+                    },
+                    "path": "charts/platform-app",
+                    "repoURL": "git@github.com:Atahan14/vodafone-platform-engineering.git",
+                    "targetRevision": "main"
+                }
+            }
+        },
+        "reconciledAt": "2026-12-12T19:27:23Z",
+        "resourceHealthSource": "appTree",
+        "resources": [
+            {
+                "kind": "ConfigMap",
+                "name": "orders-api-post-deploy-smoke",
+                "namespace": "loadtest",
+                "status": "Synced",
+                "version": "v1"
+            },
+            {
+                "kind": "Service",
+                "name": "orders-api",
+                "namespace": "dev",
+                "status": "Synced",
+                "version": "v1"
+            },
+            {
+                "group": "argoproj.io",
+                "kind": "AnalysisTemplate",
+                "name": "orders-api-canary-health",
+                "namespace": "dev",
+                "status": "Synced",
+                "version": "v1alpha1"
+            },
+            {
+                "group": "argoproj.io",
+                "kind": "Rollout",
+                "name": "orders-api",
+                "namespace": "dev",
+                "status": "Synced",
+                "version": "v1alpha1"
+            },
+            {
+                "group": "batch",
+                "hook": true,
+                "kind": "Job",
+                "name": "orders-api-post-deploy-smoke",
+                "namespace": "loadtest",
+                "requiresPruning": true,
+                "version": "v1"
+            },
+            {
+                "group": "networking.k8s.io",
+                "kind": "NetworkPolicy",
+                "name": "orders-api-ingress",
+                "namespace": "dev",
+                "status": "Synced",
+                "version": "v1"
+            },
+            {
+                "group": "networking.k8s.io",
+                "kind": "NetworkPolicy",
+                "name": "orders-api-post-deploy-isolation",
+                "namespace": "loadtest",
+                "status": "Synced",
+                "version": "v1"
+            }
+        ],
+        "sourceHydrator": {},
+        "sourceType": "Helm",
+        "summary": {
+            "images": [
+                "ghcr.io/atahan14/orders-api@sha256:de7b8ba43eb6c20b6d0046f76a47190952be72ebddcfa3d561bb2f6c1237e81e",
+                "grafana/k6@sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e"
+            ]
+        },
+        "sync": {
+            "comparedTo": {
+                "destination": {
+                    "namespace": "dev",
+                    "server": "https://kubernetes.default.svc"
+                },
+                "source": {
+                    "helm": {
+                        "releaseName": "orders-api",
+                        "valueFiles": [
+                            "../../gitops/applications/orders-api/dev-values.yaml"
+                        ]
+                    },
+                    "path": "charts/platform-app",
+                    "repoURL": "git@github.com:Atahan14/vodafone-platform-engineering.git",
+                    "targetRevision": "main"
+                }
+            },
+            "revision": "546a25015d0e1fbc2b4524788c403bcbd0259a12",
+            "status": "Synced"
+        }
+    }
+}
