@@ -1,0 +1,32 @@
+name: PROD Promotion Guard
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  statuses: read
+
+jobs:
+  promotion-guard:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Validate production candidates
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          for APP in orders-api web-portal; do
+            FILE="gitops/applications/$APP/prod-values.yaml"
+            if ! git diff --quiet origin/main HEAD -- "$FILE"; then
+              REV=$(cat "gitops/promotions/$APP.txt")
+              bash scripts/ci/promotion-guard.sh "$APP" "$REV"
+            fi
+          done
