@@ -35,4 +35,5 @@ imagePullSecrets:
   - name: ghcr-pull
 rollout:
   migration:
-    enabled: true
+    enabled: false
+  enabled: true

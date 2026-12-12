@@ -1,0 +1,2 @@
+NAME               ADDRESSTYPE   PORTS   ENDPOINTS                  AGE
+orders-api-mrxxb   IPv4          8080    10.244.0.88,10.244.0.104   2d17h
