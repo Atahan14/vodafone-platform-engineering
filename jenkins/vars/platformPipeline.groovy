@@ -128,7 +128,7 @@ set -euo pipefail
                               --set-string image.repository="$IMAGE_REPO" \
                               --set-string image.tag="$IMAGE_TAG" \
                               --set-string image.digest="" |
-                            kubeconform -strict -summary -
+                            kubeconform -strict -summary -schema-location default -schema-location 'infrastructure/argo-rollouts/schemas/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json' -
                         done
                     '''
                 }

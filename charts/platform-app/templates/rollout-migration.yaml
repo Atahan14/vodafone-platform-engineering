@@ -1,0 +1,19 @@
+{{- if .Values.rollout.migration.enabled }}
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ .Release.Name }}
+  workloadRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: {{ .Release.Name }}
+    scaleDown: never
+  strategy:
+    canary:
+      {{- toYaml .Values.rollout.canary | nindent 6 }}
+{{- end }}

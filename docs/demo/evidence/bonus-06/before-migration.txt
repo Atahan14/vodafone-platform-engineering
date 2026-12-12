@@ -1,0 +1,12 @@
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES                                                                                                SELECTOR
+deployment.apps/orders-api   1/1     1            1           2d17h   orders-api   ghcr.io/atahan14/orders-api@sha256:de7b8ba43eb6c20b6d0046f76a47190952be72ebddcfa3d561bb2f6c1237e81e   app.kubernetes.io/name=orders-api
+
+NAME                                    DESIRED   CURRENT   READY   AGE     CONTAINERS   IMAGES                                                                                                SELECTOR
+replicaset.apps/orders-api-5667b4895f   0         0         0       21h     orders-api   ghcr.io/atahan14/orders-api@sha256:de7b8ba43eb6c20b6d0046f76a47190952be72ebddcfa3d561bb2f6c1237e81e   app.kubernetes.io/name=orders-api,pod-template-hash=5667b4895f
+replicaset.apps/orders-api-576ddd7c9c   0         0         0       2d17h   orders-api   docker.io/library/vf-orders-api:1.0.0-v3                                                              app.kubernetes.io/name=orders-api,pod-template-hash=576ddd7c9c
+replicaset.apps/orders-api-65498c46c5   0         0         0       22h     orders-api   docker.io/library/vf-orders-api:1.0.0-v3                                                              app.kubernetes.io/name=orders-api,pod-template-hash=65498c46c5
+replicaset.apps/orders-api-6cb45fdc9c   0         0         0       39h     orders-api   docker.io/library/vf-orders-api:1.0.0-v3-cache-test                                                   app.kubernetes.io/name=orders-api,pod-template-hash=6cb45fdc9c
+replicaset.apps/orders-api-79dccc855f   1         1         1       17h     orders-api   ghcr.io/atahan14/orders-api@sha256:de7b8ba43eb6c20b6d0046f76a47190952be72ebddcfa3d561bb2f6c1237e81e   app.kubernetes.io/name=orders-api,pod-template-hash=79dccc855f
+
+NAME                              READY   STATUS    RESTARTS   AGE   IP            NODE                        NOMINATED NODE   READINESS GATES
+pod/orders-api-79dccc855f-ztqdg   1/1     Running   0          17h   10.244.0.88   vf-platform-control-plane   <none>           <none>

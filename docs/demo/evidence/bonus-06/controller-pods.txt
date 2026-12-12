@@ -1,0 +1,2 @@
+NAME                            READY   STATUS    RESTARTS   AGE    IP             NODE                        NOMINATED NODE   READINESS GATES
+argo-rollouts-bd5b8d5fb-w5mc4   1/1     Running   0          5m4s   10.244.0.103   vf-platform-control-plane   <none>           <none>

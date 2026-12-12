@@ -1,0 +1,2 @@
+NAME         	NAMESPACE    	REVISION	UPDATED                                	STATUS  	CHART               	APP VERSION
+argo-rollouts	argo-rollouts	1       	2026-12-12 14:57:01.612521304 +0300 +03	deployed	argo-rollouts-2.44.0	v1.11.0

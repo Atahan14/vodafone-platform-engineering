@@ -33,3 +33,6 @@ networkPolicy:
           port: 8080
 imagePullSecrets:
   - name: ghcr-pull
+rollout:
+  migration:
+    enabled: true

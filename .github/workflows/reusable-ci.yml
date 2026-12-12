@@ -144,7 +144,7 @@ jobs:
               --set-string image.repository="${{ steps.image.outputs.repository }}" \
               --set-string image.tag="${{ steps.image.outputs.tag }}" \
               --set-string image.digest="" \
-              | kubeconform -strict -summary
+              | kubeconform -strict -summary -schema-location default -schema-location 'infrastructure/argo-rollouts/schemas/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json'
           done
 
       - name: Export validated image

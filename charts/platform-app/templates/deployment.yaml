@@ -1,5 +1,10 @@
+{{- if .Values.rollout.enabled }}
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+{{- else }}
 apiVersion: apps/v1
 kind: Deployment
+{{- end }}
 metadata:
   name: {{ .Release.Name }}
   labels:
@@ -11,7 +16,12 @@ spec:
   replicas: {{ .Values.replicaCount }}
   {{- end }}
   strategy:
+    {{- if .Values.rollout.enabled }}
+    canary:
+      {{- toYaml .Values.rollout.canary | nindent 6 }}
+    {{- else }}
     {{- toYaml .Values.strategy | nindent 4 }}
+    {{- end }}
   selector:
     matchLabels:
       app.kubernetes.io/name: {{ .Release.Name }}
