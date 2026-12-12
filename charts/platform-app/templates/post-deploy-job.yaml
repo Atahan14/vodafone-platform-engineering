@@ -2,15 +2,15 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: {{ .Release.Name }}-post-deploy-smoke
+  generateName: {{ .Release.Name }}-post-deploy-smoke-
   namespace: {{ .Values.postDeploySmoke.namespace }}
   annotations:
     platform.example.com/image-digest: {{ .Values.image.digest | quote }}
     platform.example.com/application: {{ .Release.Name | quote }}
     argocd.argoproj.io/hook: PostSync
-    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
 spec:
   backoffLimit: 0
+  ttlSecondsAfterFinished: 86400
   activeDeadlineSeconds: 180
   template:
     metadata:
