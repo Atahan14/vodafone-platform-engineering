@@ -51,3 +51,5 @@ networkPolicy:
           port: 8080
 imagePullSecrets:
   - name: ghcr-pull
+postDeploySmoke:
+  enabled: true

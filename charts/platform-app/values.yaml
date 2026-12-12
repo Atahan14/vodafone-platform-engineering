@@ -1,23 +1,17 @@
 replicaCount: 1
-
 image:
   repository: ""
   tag: ""
   digest: ""
   pullPolicy: IfNotPresent
-
 imagePullSecrets: []
-
 app:
   type: java
   environment: dev
-
 containerPort: 8080
-
 service:
   type: ClusterIP
   port: 8080
-
 resources:
   requests:
     cpu: 250m
@@ -25,7 +19,6 @@ resources:
   limits:
     cpu: 250m
     memory: 512Mi
-
 podSecurityContext:
   runAsNonRoot: true
   runAsUser: 1000750000
@@ -33,7 +26,6 @@ podSecurityContext:
   fsGroup: 0
   seccompProfile:
     type: RuntimeDefault
-
 securityContext:
   runAsNonRoot: true
   readOnlyRootFilesystem: true
@@ -41,18 +33,13 @@ securityContext:
   capabilities:
     drop:
       - ALL
-
 automountServiceAccountToken: false
-
 env: []
-
 secretEnv: []
-
 writablePaths:
   - name: tmp
     mountPath: /tmp
     sizeLimit: 64Mi
-
 probes:
   startup:
     enabled: true
@@ -69,35 +56,28 @@ probes:
     periodSeconds: 10
     timeoutSeconds: 2
     failureThreshold: 3
-
 terminationGracePeriodSeconds: 30
-
 strategy:
   type: RollingUpdate
   rollingUpdate:
     maxSurge: 1
     maxUnavailable: 0
-
 exposure:
   enabled: false
   type: ingress
   className: traefik
   host: ""
   tls: false
-
 networkPolicy:
   enabled: true
   ingress: []
-
 autoscaling:
   enabled: false
   minReplicas: 1
   maxReplicas: 3
   targetCPUUtilizationPercentage: 70
-
 minReadySeconds: 0
 lifecycle: {}
-
 rollout:
   enabled: false
   migration:
@@ -109,8 +89,12 @@ rollout:
       - setWeight: 50
       - pause: {}
       - setWeight: 100
-
 analysis:
   enabled: false
   prometheusAddress: http://monitoring-kube-prometheus-prometheus.monitoring.svc.cluster.local:9090
   minimumAvailability: "1"
+postDeploySmoke:
+  enabled: false
+  namespace: loadtest
+  baseUrl: http://web-portal.dev.svc.cluster.local:8080
+  image: grafana/k6@sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e

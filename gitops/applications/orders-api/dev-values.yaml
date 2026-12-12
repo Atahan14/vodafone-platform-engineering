@@ -54,3 +54,5 @@ rollout:
       - setWeight: 100
 analysis:
   enabled: true
+postDeploySmoke:
+  enabled: true

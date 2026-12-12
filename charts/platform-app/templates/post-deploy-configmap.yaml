@@ -1,0 +1,10 @@
+{{- if and .Values.postDeploySmoke.enabled (eq .Release.Namespace "dev") }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-post-deploy-smoke
+  namespace: {{ .Values.postDeploySmoke.namespace }}
+data:
+  smoke.js: |
+{{ .Files.Get "files/post-deploy-smoke.js" | indent 4 }}
+{{- end }}
