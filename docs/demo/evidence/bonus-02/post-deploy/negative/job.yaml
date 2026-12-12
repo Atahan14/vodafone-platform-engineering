@@ -1,0 +1,117 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  annotations:
+    argocd.argoproj.io/hook: PostSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+    argocd.argoproj.io/tracking-id: web-portal-dev:batch/Job:loadtest/web-portal-post-deploy-smoke
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"batch/v1","kind":"Job","metadata":{"annotations":{"argocd.argoproj.io/hook":"PostSync","argocd.argoproj.io/hook-delete-policy":"BeforeHookCreation","argocd.argoproj.io/tracking-id":"web-portal-dev:batch/Job:loadtest/web-portal-post-deploy-smoke","platform.example.com/application":"web-portal","platform.example.com/image-digest":"sha256:2026784809172d4289f03d52ab032e87014228a8b945639c0cad2cab4b54afc0"},"finalizers":["argocd.argoproj.io/hook-finalizer"],"name":"web-portal-post-deploy-smoke","namespace":"loadtest"},"spec":{"activeDeadlineSeconds":180,"backoffLimit":0,"template":{"metadata":{"labels":{"app":"post-deploy-smoke"}},"spec":{"automountServiceAccountToken":false,"containers":[{"args":["run","/scripts/smoke.js"],"env":[{"name":"P95_LIMIT_MS","value":"1"},{"name":"BASE_URL","value":"http://web-portal.dev.svc.cluster.local:8080"},{"name":"HOME","value":"/tmp"}],"image":"grafana/k6@sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e","name":"k6","resources":{"limits":{"cpu":"500m","memory":"256Mi"},"requests":{"cpu":"100m","memory":"128Mi"}},"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true},"volumeMounts":[{"mountPath":"/scripts","name":"script","readOnly":true},{"mountPath":"/tmp","name":"tmp"}]}],"restartPolicy":"Never","securityContext":{"runAsGroup":0,"runAsNonRoot":true,"runAsUser":1000750000,"seccompProfile":{"type":"RuntimeDefault"}},"volumes":[{"configMap":{"name":"web-portal-post-deploy-smoke"},"name":"script"},{"emptyDir":{"sizeLimit":"64Mi"},"name":"tmp"}]}}}}
+    platform.example.com/application: web-portal
+    platform.example.com/image-digest: sha256:2026784809172d4289f03d52ab032e87014228a8b945639c0cad2cab4b54afc0
+  creationTimestamp: "2026-12-12T19:33:39Z"
+  generation: 1
+  labels:
+    app: post-deploy-smoke
+    batch.kubernetes.io/controller-uid: 37d25950-597d-400b-b608-132e8b8e31ea
+    batch.kubernetes.io/job-name: web-portal-post-deploy-smoke
+    controller-uid: 37d25950-597d-400b-b608-132e8b8e31ea
+    job-name: web-portal-post-deploy-smoke
+  name: web-portal-post-deploy-smoke
+  namespace: loadtest
+  resourceVersion: "84272"
+  uid: 37d25950-597d-400b-b608-132e8b8e31ea
+spec:
+  activeDeadlineSeconds: 180
+  backoffLimit: 0
+  completionMode: NonIndexed
+  completions: 1
+  manualSelector: false
+  parallelism: 1
+  podReplacementPolicy: TerminatingOrFailed
+  selector:
+    matchLabels:
+      batch.kubernetes.io/controller-uid: 37d25950-597d-400b-b608-132e8b8e31ea
+  suspend: false
+  template:
+    metadata:
+      labels:
+        app: post-deploy-smoke
+        batch.kubernetes.io/controller-uid: 37d25950-597d-400b-b608-132e8b8e31ea
+        batch.kubernetes.io/job-name: web-portal-post-deploy-smoke
+        controller-uid: 37d25950-597d-400b-b608-132e8b8e31ea
+        job-name: web-portal-post-deploy-smoke
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - args:
+        - run
+        - /scripts/smoke.js
+        env:
+        - name: P95_LIMIT_MS
+          value: "1"
+        - name: BASE_URL
+          value: http://web-portal.dev.svc.cluster.local:8080
+        - name: HOME
+          value: /tmp
+        image: grafana/k6@sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e
+        imagePullPolicy: IfNotPresent
+        name: k6
+        resources:
+          limits:
+            cpu: 500m
+            memory: 256Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /scripts
+          name: script
+          readOnly: true
+        - mountPath: /tmp
+          name: tmp
+      dnsPolicy: ClusterFirst
+      restartPolicy: Never
+      schedulerName: default-scheduler
+      securityContext:
+        runAsGroup: 0
+        runAsNonRoot: true
+        runAsUser: 1000750000
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 30
+      volumes:
+      - configMap:
+          defaultMode: 420
+          name: web-portal-post-deploy-smoke
+        name: script
+      - emptyDir:
+          sizeLimit: 64Mi
+        name: tmp
+status:
+  conditions:
+  - lastProbeTime: "2026-12-12T19:34:16Z"
+    lastTransitionTime: "2026-12-12T19:34:16Z"
+    message: Job has reached the specified backoff limit
+    reason: BackoffLimitExceeded
+    status: "True"
+    type: FailureTarget
+  - lastProbeTime: "2026-12-12T19:34:16Z"
+    lastTransitionTime: "2026-12-12T19:34:16Z"
+    message: Job has reached the specified backoff limit
+    reason: BackoffLimitExceeded
+    status: "True"
+    type: Failed
+  failed: 1
+  ready: 0
+  startTime: "2026-12-12T19:33:39Z"
+  terminating: 0
+  uncountedTerminatedPods: {}
