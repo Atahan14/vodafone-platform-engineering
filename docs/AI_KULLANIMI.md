@@ -665,3 +665,19 @@ yetkisi verilmeden problem cozulmustur.
 
 Sonuc: 8 policy Ready, 14/14 admission testi PASS
 ve 8/8 ArgoCD Application Synced ve Healthy.
+
+## Bonus 05 - Jenkins Shared Library
+
+AI, GitHub Actions reusable pipeline mimarisinin
+Jenkins Shared Library karsiliginin tasarlanmasinda
+kullanilmistir.
+
+GitHub Actions ortam degiskenlerine bagimli GitOps
+scripti yerine Jenkins uyumlu script hazirlanmistir.
+
+Shell hata propagasyonu icin pipefail eklenmistir.
+Publish stage'leri main branch ile sinirlandirilmistir.
+
+Sekiz shell syntax kontrolu basarili olmustur.
+Jenkins runtime ve Declarative Pipeline dogrulamasi
+yapilmamistir. Bu sinir dokumante edilmistir.

@@ -1,0 +1,4 @@
+jenkins/examples/orders-api.Jenkinsfile
+jenkins/examples/web-portal.Jenkinsfile
+jenkins/scripts/update-dev.sh
+jenkins/vars/platformPipeline.groovy

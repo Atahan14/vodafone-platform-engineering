@@ -1,0 +1,17 @@
+139:                    allOf {
+140-                        branch 'main'
+141-                        not { changeRequest() }
+142-                    }
+143-                }
+--
+170:                    allOf {
+171-                        branch 'main'
+172-                        not { changeRequest() }
+173-                    }
+174-                }
+--
+198:                    allOf {
+199-                        branch 'main'
+200-                        not { changeRequest() }
+201-                    }
+202-                }
