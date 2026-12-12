@@ -1,7 +1,7 @@
 image:
   repository: ghcr.io/atahan14/web-portal
   tag: "promotion-guard-validation"
-  digest: sha256:2026784809172d4289f03d52ab032e87014228a8b945639c0cad2cab4b54afc0
+  digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
 app:
   type: nextjs
   environment: prod
