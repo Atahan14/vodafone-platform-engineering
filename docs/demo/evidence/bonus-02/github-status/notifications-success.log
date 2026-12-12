@@ -1,0 +1,77 @@
+{"level":"info","msg":"Start processing","resource":"argocd/web-portal-dev","time":"2026-12-12T19:45:13Z"}
+{"level":"info","msg":"Processing completed","resource":"argocd/web-portal-dev","time":"2026-12-12T19:45:13Z"}
+{"level":"info","msg":"Start processing","resource":"argocd/web-portal-dev","time":"2026-12-12T19:46:13Z"}
+{"level":"info","msg":"Processing completed","resource":"argocd/web-portal-dev","time":"2026-12-12T19:46:13Z"}
+{"level":"info","msg":"Start processing","resource":"argocd/web-portal-dev","time":"2026-12-12T19:46:59Z"}
+{"level":"info","msg":"Processing completed","resource":"argocd/web-portal-dev","time":"2026-12-12T19:46:59Z"}
+{"level":"info","msg":"Start processing","resource":"argocd/web-portal-dev","time":"2026-12-12T19:47:13Z"}
+{"level":"info","msg":"Processing completed","resource":"argocd/web-portal-dev","time":"2026-12-12T19:47:13Z"}
+{"level":"info","msg":"Start processing","resource":"argocd/web-portal-dev","time":"2026-12-12T19:47:13Z"}
+{"level":"info","msg":"Processing completed","resource":"argocd/web-portal-dev","time":"2026-12-12T19:47:13Z"}
+{"level":"info","msg":"Start processing","resource":"argocd/web-portal-dev","time":"2026-12-12T19:47:15Z"}
+{"level":"info","msg":"Processing completed","resource":"argocd/web-portal-dev","time":"2026-12-12T19:47:15Z"}
+{"level":"info","msg":"Start processing","resource":"argocd/web-portal-dev","time":"2026-12-12T19:47:15Z"}
+{"level":"info","msg":"Processing completed","resource":"argocd/web-portal-dev","time":"2026-12-12T19:47:15Z"}
+{"level":"info","msg":"Start processing","resource":"argocd/web-portal-dev","time":"2026-12-12T19:48:13Z"}
+{"level":"info","msg":"Processing completed","resource":"argocd/web-portal-dev","time":"2026-12-12T19:48:13Z"}
+{"level":"info","msg":"Start processing","resource":"argocd/web-portal-dev","time":"2026-12-12T19:49:13Z"}
+{"level":"info","msg":"Processing completed","resource":"argocd/web-portal-dev","time":"2026-12-12T19:49:13Z"}
+{"level":"info","msg":"Start processing","resource":"argocd/web-portal-dev","time":"2026-12-12T19:50:13Z"}
+{"level":"info","msg":"Processing completed","resource":"argocd/web-portal-dev","time":"2026-12-12T19:50:13Z"}
+{"level":"info","msg":"Start processing","resource":"argocd/web-portal-dev","time":"2026-12-12T19:50:31Z"}
+{"level":"info","msg":"Processing completed","resource":"argocd/web-portal-dev","time":"2026-12-12T19:50:31Z"}
+{"level":"info","msg":"Start processing","resource":"argocd/web-portal-dev","time":"2026-12-12T19:50:36Z"}
+{"level":"info","msg":"Processing completed","resource":"argocd/web-portal-dev","time":"2026-12-12T19:50:36Z"}
+{"level":"info","msg":"Start processing","resource":"argocd/web-portal-dev","time":"2026-12-12T19:50:36Z"}
+{"level":"info","msg":"Processing completed","resource":"argocd/web-portal-dev","time":"2026-12-12T19:50:36Z"}
+{"level":"info","msg":"Start processing","resource":"argocd/web-portal-dev","time":"2026-12-12T19:51:13Z"}
+{"level":"info","msg":"Processing completed","resource":"argocd/web-portal-dev","time":"2026-12-12T19:51:13Z"}
+{"level":"info","msg":"Start processing","resource":"argocd/web-portal-dev","time":"2026-12-12T19:51:14Z"}
+{"level":"info","msg":"Processing completed","resource":"argocd/web-portal-dev","time":"2026-12-12T19:51:14Z"}
+{"level":"info","msg":"Start processing","resource":"argocd/web-portal-dev","time":"2026-12-12T19:51:14Z"}
+{"level":"info","msg":"Processing completed","resource":"argocd/web-portal-dev","time":"2026-12-12T19:51:14Z"}
+{"level":"info","msg":"Start processing","resource":"argocd/web-portal-dev","time":"2026-12-12T19:51:16Z"}
+{"level":"info","msg":"Processing completed","resource":"argocd/web-portal-dev","time":"2026-12-12T19:51:16Z"}
+{"level":"info","msg":"Start processing","resource":"argocd/web-portal-dev","time":"2026-12-12T19:51:16Z"}
+{"level":"info","msg":"Processing completed","resource":"argocd/web-portal-dev","time":"2026-12-12T19:51:16Z"}
+{"level":"info","msg":"Start processing","resource":"argocd/web-portal-dev","time":"2026-12-12T19:51:17Z"}
+{"level":"info","msg":"Processing completed","resource":"argocd/web-portal-dev","time":"2026-12-12T19:51:17Z"}
+{"level":"info","msg":"Start processing","resource":"argocd/web-portal-dev","time":"2026-12-12T19:51:58Z"}
+{"level":"info","msg":"Processing completed","resource":"argocd/web-portal-dev","time":"2026-12-12T19:51:58Z"}
+{"level":"info","msg":"Start processing","resource":"argocd/web-portal-dev","time":"2026-12-12T19:51:58Z"}
+{"level":"info","msg":"Processing skipped: sync status out of date","resource":"argocd/web-portal-dev","time":"2026-12-12T19:51:58Z"}
+{"level":"info","msg":"Start processing","resource":"argocd/web-portal-dev","time":"2026-12-12T19:52:00Z"}
+{"level":"info","msg":"Processing completed","resource":"argocd/web-portal-dev","time":"2026-12-12T19:52:00Z"}
+{"level":"info","msg":"Start processing","resource":"argocd/web-portal-dev","time":"2026-12-12T19:52:13Z"}
+{"level":"info","msg":"Processing completed","resource":"argocd/web-portal-dev","time":"2026-12-12T19:52:13Z"}
+{"level":"info","msg":"Start processing","resource":"argocd/web-portal-dev","time":"2026-12-12T19:53:13Z"}
+{"level":"info","msg":"Processing completed","resource":"argocd/web-portal-dev","time":"2026-12-12T19:53:13Z"}
+{"level":"info","msg":"Start processing","resource":"argocd/web-portal-dev","time":"2026-12-12T19:54:13Z"}
+{"level":"info","msg":"Processing completed","resource":"argocd/web-portal-dev","time":"2026-12-12T19:54:13Z"}
+{"level":"info","msg":"Start processing","resource":"argocd/web-portal-dev","time":"2026-12-12T19:54:44Z"}
+{"level":"info","msg":"Processing completed","resource":"argocd/web-portal-dev","time":"2026-12-12T19:54:44Z"}
+{"level":"info","msg":"Start processing","resource":"argocd/web-portal-dev","time":"2026-12-12T19:55:13Z"}
+{"level":"info","msg":"Processing completed","resource":"argocd/web-portal-dev","time":"2026-12-12T19:55:13Z"}
+{"level":"info","msg":"Start processing","resource":"argocd/web-portal-dev","time":"2026-12-12T19:56:13Z"}
+{"level":"info","msg":"Processing completed","resource":"argocd/web-portal-dev","time":"2026-12-12T19:56:13Z"}
+{"level":"info","msg":"Start processing","resource":"argocd/web-portal-dev","time":"2026-12-12T19:56:46Z"}
+{"level":"info","msg":"Processing completed","resource":"argocd/web-portal-dev","time":"2026-12-12T19:56:46Z"}
+{"level":"info","msg":"Start processing","resource":"argocd/web-portal-dev","time":"2026-12-12T19:57:13Z"}
+{"level":"info","msg":"Processing completed","resource":"argocd/web-portal-dev","time":"2026-12-12T19:57:13Z"}
+{"level":"info","msg":"Start processing","resource":"argocd/web-portal-dev","time":"2026-12-12T19:58:13Z"}
+{"level":"info","msg":"Processing completed","resource":"argocd/web-portal-dev","time":"2026-12-12T19:58:13Z"}
+{"level":"info","msg":"Start processing","resource":"argocd/web-portal-dev","time":"2026-12-12T19:58:47Z"}
+{"level":"info","msg":"Processing completed","resource":"argocd/web-portal-dev","time":"2026-12-12T19:58:47Z"}
+{"level":"info","msg":"Start processing","resource":"argocd/web-portal-dev","time":"2026-12-12T19:59:12Z"}
+{"level":"info","msg":"Trigger 'on-gate-failure' FAILED | revision:  | templates: [github-status-failure]","resource":"argocd/web-portal-dev","time":"2026-12-12T19:59:12Z"}
+{"level":"info","msg":"Trigger 'on-gate-success' TRIGGERED | revision: 2026-12- | templates: [github-status-success]","resource":"argocd/web-portal-dev","time":"2026-12-12T19:59:12Z"}
+{"level":"info","msg":"Sending notification about condition 'on-gate-success.[0].v1A0rWCJXFbFy-6e_DZgBKGZB44' to '{github-status }' using the configuration in namespace argocd","resource":"argocd/web-portal-dev","time":"2026-12-12T19:59:12Z"}
+2026/12/12 19:59:12 [DEBUG] POST https://api.github.com/repos/Atahan14/vodafone-platform-engineering/statuses/434f1017e9a344a12bce420f0eecd49be69935ff
+{"level":"info","msg":"Processing completed","resource":"argocd/web-portal-dev","time":"2026-12-12T19:59:15Z"}
+{"level":"info","msg":"Start processing","resource":"argocd/web-portal-dev","time":"2026-12-12T19:59:15Z"}
+{"level":"info","msg":"Trigger 'on-gate-failure' FAILED | revision:  | templates: [github-status-failure]","resource":"argocd/web-portal-dev","time":"2026-12-12T19:59:15Z"}
+{"level":"info","msg":"Trigger 'on-gate-success' TRIGGERED | revision: 2026-12- | templates: [github-status-success]","resource":"argocd/web-portal-dev","time":"2026-12-12T19:59:15Z"}
+{"level":"info","msg":"Notification about condition 'on-gate-success.[0].v1A0rWCJXFbFy-6e_DZgBKGZB44' already sent to '{github-status }' using the configuration in namespace argocd","resource":"argocd/web-portal-dev","time":"2026-12-12T19:59:15Z"}
+{"level":"info","msg":"Processing completed","resource":"argocd/web-portal-dev","time":"2026-12-12T19:59:15Z"}
+{"level":"info","msg":"Start processing","resource":"argocd/web-portal-dev","time":"2026-12-12T19:59:15Z"}
+{"level":"info","msg":"Processing completed","resource":"argocd/web-portal-dev","time":"2026-12-12T19:59:15Z"}

@@ -1,0 +1,5 @@
+APP: orders-api
+REVISION: 8b085fc85b99cc217a2295ead83fcab22229121a
+POSTSYNC: success
+IMAGE: ghcr.io/atahan14/orders-api@sha256:de7b8ba43eb6c20b6d0046f76a47190952be72ebddcfa3d561bb2f6c1237e81e
+PASS: Eligible for human promotion approval

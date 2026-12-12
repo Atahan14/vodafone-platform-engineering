@@ -1,0 +1,5 @@
+APP: web-portal
+REVISION: 434f1017e9a344a12bce420f0eecd49be69935ff
+POSTSYNC: success
+IMAGE: ghcr.io/atahan14/web-portal@sha256:2026784809172d4289f03d52ab032e87014228a8b945639c0cad2cab4b54afc0
+PASS: Eligible for human promotion approval

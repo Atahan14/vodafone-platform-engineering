@@ -1,0 +1,45 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-notifications-cm
+  namespace: argocd
+data:
+  service.webhook.github-status: |
+    url: https://api.github.com
+    headers:
+      - name: Authorization
+        value: Bearer $github-token
+      - name: Content-Type
+        value: application/json
+      - name: Accept
+        value: application/vnd.github+json
+  template.github-status-success: |
+    webhook:
+      github-status:
+        method: POST
+        path: /repos/Atahan14/vodafone-platform-engineering/statuses/{{.app.status.operationState.syncResult.revision}}
+        body: |
+          {
+            "state": "success",
+            "context": "argocd/{{.app.metadata.name}}/post-deploy",
+            "description": "DEV deployment and PostSync gate passed"
+          }
+  template.github-status-failure: |
+    webhook:
+      github-status:
+        method: POST
+        path: /repos/Atahan14/vodafone-platform-engineering/statuses/{{.app.status.operationState.syncResult.revision}}
+        body: |
+          {
+            "state": "failure",
+            "context": "argocd/{{.app.metadata.name}}/post-deploy",
+            "description": "DEV synchronization or PostSync gate failed"
+          }
+  trigger.on-gate-success: |
+    - when: app.status.operationState.phase == 'Succeeded' and app.status.health.status == 'Healthy' and app.metadata.name in ['orders-api-dev', 'web-portal-dev'] and any(app.status.operationState.syncResult.resources, {.kind == 'Job' and .hookType == 'PostSync' and .hookPhase == 'Succeeded'})
+      oncePer: app.status.operationState.finishedAt
+      send: [github-status-success]
+  trigger.on-gate-failure: |
+    - when: app.status.operationState.phase in ['Failed', 'Error'] and app.metadata.name in ['orders-api-dev', 'web-portal-dev']
+      oncePer: app.status.operationState.finishedAt
+      send: [github-status-failure]

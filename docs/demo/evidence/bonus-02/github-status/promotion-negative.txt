@@ -1,0 +1,2 @@
+DENIED: PostSync status=missing
+PASS: Promotion rejected

@@ -15,6 +15,9 @@ spec:
   template:
     metadata:
       name: '{{ .name }}-dev'
+      annotations:
+        notifications.argoproj.io/subscribe.on-gate-success.github-status: ""
+        notifications.argoproj.io/subscribe.on-gate-failure.github-status: ""
     spec:
       project: default
       source:
