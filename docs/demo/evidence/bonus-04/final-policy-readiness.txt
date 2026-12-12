@@ -1,0 +1,9 @@
+NAME                            AGE     READY
+disallow-ephemeral-containers   7m20s   true
+disallow-latest-tag             9m10s   true
+protect-network-isolation       8m7s    true
+protect-production-quota        8m7s    true
+require-container-security      10m     true
+require-resource-budget         9m9s    true
+require-runtime-identity        10m     true
+require-seccomp                 10m     true

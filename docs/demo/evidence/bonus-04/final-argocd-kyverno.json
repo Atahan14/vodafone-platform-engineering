@@ -1,0 +1,255 @@
+{
+    "apiVersion": "argoproj.io/v1alpha1",
+    "kind": "Application",
+    "metadata": {
+        "annotations": {
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"argoproj.io/v1alpha1\",\"kind\":\"Application\",\"metadata\":{\"annotations\":{},\"name\":\"platform-kyverno\",\"namespace\":\"argocd\"},\"spec\":{\"destination\":{\"namespace\":\"kyverno\",\"server\":\"https://kubernetes.default.svc\"},\"project\":\"default\",\"source\":{\"path\":\"infrastructure/kyverno/policies\",\"repoURL\":\"git@github.com:Atahan14/vodafone-platform-engineering.git\",\"targetRevision\":\"main\"},\"syncPolicy\":{\"automated\":{\"prune\":true,\"selfHeal\":true}}}}\n"
+        },
+        "creationTimestamp": "2026-12-12T11:45:34Z",
+        "generation": 8,
+        "name": "platform-kyverno",
+        "namespace": "argocd",
+        "resourceVersion": "47275",
+        "uid": "0d0d37ad-2861-4b8c-8d6e-e963595b54bd"
+    },
+    "spec": {
+        "destination": {
+            "namespace": "kyverno",
+            "server": "https://kubernetes.default.svc"
+        },
+        "project": "default",
+        "source": {
+            "path": "infrastructure/kyverno/policies",
+            "repoURL": "git@github.com:Atahan14/vodafone-platform-engineering.git",
+            "targetRevision": "main"
+        },
+        "syncPolicy": {
+            "automated": {
+                "prune": true,
+                "selfHeal": true
+            }
+        }
+    },
+    "status": {
+        "controllerNamespace": "argocd",
+        "health": {
+            "lastTransitionTime": "2026-12-12T11:45:39Z",
+            "status": "Healthy"
+        },
+        "history": [
+            {
+                "deployStartedAt": "2026-12-12T11:45:39Z",
+                "deployedAt": "2026-12-12T11:45:39Z",
+                "id": 0,
+                "initiatedBy": {
+                    "automated": true
+                },
+                "revision": "ba68745e580b343e7f554c80fa23130949df10a0",
+                "source": {
+                    "path": "infrastructure/kyverno/policies",
+                    "repoURL": "git@github.com:Atahan14/vodafone-platform-engineering.git",
+                    "targetRevision": "main"
+                }
+            }
+        ],
+        "operationState": {
+            "finishedAt": "2026-12-12T11:45:39Z",
+            "message": "successfully synced (all tasks run)",
+            "operation": {
+                "initiatedBy": {
+                    "automated": true
+                },
+                "retry": {
+                    "limit": 5
+                },
+                "sync": {
+                    "prune": true,
+                    "revision": "ba68745e580b343e7f554c80fa23130949df10a0",
+                    "source": {
+                        "path": "infrastructure/kyverno/policies",
+                        "repoURL": "git@github.com:Atahan14/vodafone-platform-engineering.git",
+                        "targetRevision": "main"
+                    }
+                }
+            },
+            "phase": "Succeeded",
+            "startedAt": "2026-12-12T11:45:39Z",
+            "syncResult": {
+                "resources": [
+                    {
+                        "group": "policies.kyverno.io",
+                        "hookPhase": "Running",
+                        "kind": "ValidatingPolicy",
+                        "message": "validatingpolicy.policies.kyverno.io/require-container-security configured",
+                        "name": "require-container-security",
+                        "namespace": "kyverno",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "policies.kyverno.io",
+                        "hookPhase": "Running",
+                        "kind": "ValidatingPolicy",
+                        "message": "validatingpolicy.policies.kyverno.io/require-runtime-identity configured",
+                        "name": "require-runtime-identity",
+                        "namespace": "kyverno",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "policies.kyverno.io",
+                        "hookPhase": "Running",
+                        "kind": "ValidatingPolicy",
+                        "message": "validatingpolicy.policies.kyverno.io/protect-production-quota configured",
+                        "name": "protect-production-quota",
+                        "namespace": "kyverno",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "policies.kyverno.io",
+                        "hookPhase": "Running",
+                        "kind": "ValidatingPolicy",
+                        "message": "validatingpolicy.policies.kyverno.io/protect-network-isolation configured",
+                        "name": "protect-network-isolation",
+                        "namespace": "kyverno",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "policies.kyverno.io",
+                        "hookPhase": "Running",
+                        "kind": "ValidatingPolicy",
+                        "message": "validatingpolicy.policies.kyverno.io/disallow-latest-tag configured",
+                        "name": "disallow-latest-tag",
+                        "namespace": "kyverno",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "policies.kyverno.io",
+                        "hookPhase": "Running",
+                        "kind": "ValidatingPolicy",
+                        "message": "validatingpolicy.policies.kyverno.io/disallow-ephemeral-containers configured",
+                        "name": "disallow-ephemeral-containers",
+                        "namespace": "kyverno",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "policies.kyverno.io",
+                        "hookPhase": "Running",
+                        "kind": "ValidatingPolicy",
+                        "message": "validatingpolicy.policies.kyverno.io/require-resource-budget configured",
+                        "name": "require-resource-budget",
+                        "namespace": "kyverno",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "policies.kyverno.io",
+                        "hookPhase": "Running",
+                        "kind": "ValidatingPolicy",
+                        "message": "validatingpolicy.policies.kyverno.io/require-seccomp configured",
+                        "name": "require-seccomp",
+                        "namespace": "kyverno",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    }
+                ],
+                "revision": "ba68745e580b343e7f554c80fa23130949df10a0",
+                "source": {
+                    "path": "infrastructure/kyverno/policies",
+                    "repoURL": "git@github.com:Atahan14/vodafone-platform-engineering.git",
+                    "targetRevision": "main"
+                }
+            }
+        },
+        "reconciledAt": "2026-12-12T11:45:40Z",
+        "resourceHealthSource": "appTree",
+        "resources": [
+            {
+                "group": "policies.kyverno.io",
+                "kind": "ValidatingPolicy",
+                "name": "disallow-ephemeral-containers",
+                "status": "Synced",
+                "version": "v1"
+            },
+            {
+                "group": "policies.kyverno.io",
+                "kind": "ValidatingPolicy",
+                "name": "disallow-latest-tag",
+                "status": "Synced",
+                "version": "v1"
+            },
+            {
+                "group": "policies.kyverno.io",
+                "kind": "ValidatingPolicy",
+                "name": "protect-network-isolation",
+                "status": "Synced",
+                "version": "v1"
+            },
+            {
+                "group": "policies.kyverno.io",
+                "kind": "ValidatingPolicy",
+                "name": "protect-production-quota",
+                "status": "Synced",
+                "version": "v1"
+            },
+            {
+                "group": "policies.kyverno.io",
+                "kind": "ValidatingPolicy",
+                "name": "require-container-security",
+                "status": "Synced",
+                "version": "v1"
+            },
+            {
+                "group": "policies.kyverno.io",
+                "kind": "ValidatingPolicy",
+                "name": "require-resource-budget",
+                "status": "Synced",
+                "version": "v1"
+            },
+            {
+                "group": "policies.kyverno.io",
+                "kind": "ValidatingPolicy",
+                "name": "require-runtime-identity",
+                "status": "Synced",
+                "version": "v1"
+            },
+            {
+                "group": "policies.kyverno.io",
+                "kind": "ValidatingPolicy",
+                "name": "require-seccomp",
+                "status": "Synced",
+                "version": "v1"
+            }
+        ],
+        "sourceHydrator": {},
+        "sourceType": "Directory",
+        "summary": {},
+        "sync": {
+            "comparedTo": {
+                "destination": {
+                    "namespace": "kyverno",
+                    "server": "https://kubernetes.default.svc"
+                },
+                "source": {
+                    "path": "infrastructure/kyverno/policies",
+                    "repoURL": "git@github.com:Atahan14/vodafone-platform-engineering.git",
+                    "targetRevision": "main"
+                }
+            },
+            "revision": "ba68745e580b343e7f554c80fa23130949df10a0",
+            "status": "Synced"
+        }
+    }
+}

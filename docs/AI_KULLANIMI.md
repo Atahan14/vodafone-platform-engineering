@@ -647,3 +647,21 @@ publish ve deployment aşamalarını engellemiştir.
 AI kontrollü Git revert yaklaşımını önermiştir.
 Gerçek pipeline logları incelenerek k6 exit code 99
 ve latency threshold ihlali doğrulanmıştır.
+
+## Bonus 04 - Kyverno Policy Enforcement
+
+AI, CEL policy tasarimi, resource budget kontrolleri
+ve admission testlerinin hazirlanmasinda kullanilmistir.
+
+Ilk kurulumda image pull suresi Job deadline degerini
+asarak Helm kurulumunun basarisiz olmasina neden olmustur.
+
+AI tarafindan onerilen ephemeral container policy,
+background reporting RBAC gereksinimini baslangicta
+hesaba katmamistir.
+
+Background evaluation kapatilarak gereksiz RBAC
+yetkisi verilmeden problem cozulmustur.
+
+Sonuc: 8 policy Ready, 14/14 admission testi PASS
+ve 8/8 ArgoCD Application Synced ve Healthy.
