@@ -205,3 +205,66 @@ Pozitif ve negatif testler gerçek pipeline
 Performans kriterlerini karşılamayan değişikliklerin
 image yayınlama ve deployment aşamalarına ulaşması
 engellenmiştir.
+
+## DEV PostSync Performance Gate
+
+ArgoCD PostSync Job, DEV deployment sonrasinda
+cluster icinden k6 smoke testi calistirir.
+
+- Load generator: loadtest namespace
+- Rate: 1 RPS / 30 saniye
+- p95: 500 ms altinda
+- Business success: en az %99
+- HTTP failure: %1 altinda
+- Dropped iterations: 0
+- Runtime: non-root, read-only filesystem
+- NetworkPolicy: sinirli servis erisimi
+
+Pozitif testler:
+- orders-api: p95 78.95 ms, 30/30 basarili
+- web-portal: p95 85 ms, 31/31 basarili
+
+Negatif test:
+- p95 threshold: 1 ms
+- Olculen p95: 146.34 ms
+- k6 exit code: 99
+- ArgoCD operation: Failed
+
+Recovery:
+- Benzersiz PostSync Job isimlendirmesi
+- p95: 66.32 ms
+- Business success: 31/31
+- ArgoCD: Synced, Healthy, Succeeded
+
+## GitHub Status ve PROD Promotion Guard
+
+ArgoCD Notifications Controller, PostSync sonucunu
+GitOps commit SHA uzerinden GitHub Status API'ye iletir.
+
+Promotion Guard kontrolleri:
+- Revision main gecmisinde bulunmalidir.
+- DEV PostSync status success olmalidir.
+- Test edilen image repository ve digest,
+  guncel DEV ve PROD adayi ile eslesmelidir.
+
+GitHub Actions runtime kanitlari:
+- Pozitif run: 49020646003 - success
+- Negatif run: 49020830116 - failure
+- Negatif neden: Image identity mismatch
+- Test PR: 6
+
+Evidence: docs/demo/evidence/bonus-02/
+
+## Sinirlamalar
+
+- Main branch protection aktif degildir.
+- Guard zorunlu merge bariyeri degildir.
+- Negatif GitHub notification aktarimi test edilmemistir.
+- Guard tum Helm konfigurasyonunu ve bagimliliklari kapsamaz.
+- GitHub commit status, build workflow sonucundan ayridir.
+- PROD promotion insan onayi gerektiren bir surectir;
+  bu onay repository seviyesinde zorunlu kilinmamistir.
+- PostSync recovery sirasindaki eski Job status davranisinin
+  kesin kok nedeni dogrulanmamistir.
+- Notifications ConfigMap Helm upgrade sonrasinda
+  yeniden uygulanabilir veya Helm values ile yonetilebilir.

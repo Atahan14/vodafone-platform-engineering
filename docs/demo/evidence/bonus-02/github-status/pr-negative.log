@@ -1,0 +1,166 @@
+promotion-guard	Set up job	﻿2026-12-12T20:12:45.8060313Z Current runner version: '2.338.2'
+promotion-guard	Set up job	2026-12-12T20:12:45.8091377Z ##[group]Runner Image Provisioner
+promotion-guard	Set up job	2026-12-12T20:12:45.8092303Z Hosted Compute Agent
+promotion-guard	Set up job	2026-12-12T20:12:45.8093016Z Version: 20261111.635
+promotion-guard	Set up job	2026-12-12T20:12:45.8093709Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+promotion-guard	Set up job	2026-12-12T20:12:45.8094548Z Build Date: 2026-11-11T01:49:01Z
+promotion-guard	Set up job	2026-12-12T20:12:45.8095525Z Worker ID: {6f5021fe-3c2a-4f24-b3a9-2ada2394db0e}
+promotion-guard	Set up job	2026-12-12T20:12:45.8096430Z Region: us-east-1
+promotion-guard	Set up job	2026-12-12T20:12:45.8097045Z Cloud: AWS
+promotion-guard	Set up job	2026-12-12T20:12:45.8097604Z ##[endgroup]
+promotion-guard	Set up job	2026-12-12T20:12:45.8099366Z ##[group]Operating System
+promotion-guard	Set up job	2026-12-12T20:12:45.8100039Z Ubuntu
+promotion-guard	Set up job	2026-12-12T20:12:45.8100635Z 26.04.1
+promotion-guard	Set up job	2026-12-12T20:12:45.8101183Z LTS
+promotion-guard	Set up job	2026-12-12T20:12:45.8101748Z ##[endgroup]
+promotion-guard	Set up job	2026-12-12T20:12:45.8102372Z ##[group]Runner Image
+promotion-guard	Set up job	2026-12-12T20:12:45.8102953Z Image: ubuntu-26.04
+promotion-guard	Set up job	2026-12-12T20:12:45.8103572Z Version: 20261129.15.1
+promotion-guard	Set up job	2026-12-12T20:12:45.8104701Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+promotion-guard	Set up job	2026-12-12T20:12:45.8106767Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+promotion-guard	Set up job	2026-12-12T20:12:45.8107823Z ##[endgroup]
+promotion-guard	Set up job	2026-12-12T20:12:45.8109120Z ##[group]GITHUB_TOKEN Permissions
+promotion-guard	Set up job	2026-12-12T20:12:45.8111584Z Contents: read
+promotion-guard	Set up job	2026-12-12T20:12:45.8112281Z Metadata: read
+promotion-guard	Set up job	2026-12-12T20:12:45.8112935Z Statuses: read
+promotion-guard	Set up job	2026-12-12T20:12:45.8113474Z ##[endgroup]
+promotion-guard	Set up job	2026-12-12T20:12:45.8116049Z Secret source: Actions
+promotion-guard	Set up job	2026-12-12T20:12:45.8117125Z Cache mode: write
+promotion-guard	Set up job	2026-12-12T20:12:45.8117868Z Prepare workflow directory
+promotion-guard	Set up job	2026-12-12T20:12:45.8606658Z Prepare all required actions
+promotion-guard	Set up job	2026-12-12T20:12:45.8661155Z Getting action download info
+promotion-guard	Set up job	2026-12-12T20:12:46.0769270Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+promotion-guard	Set up job	2026-12-12T20:12:47.6996492Z Complete job name: promotion-guard
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	﻿2026-12-12T20:12:47.7644941Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:47.7646475Z with:
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:47.7647273Z   fetch-depth: 0
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:47.7647990Z   persist-credentials: true
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:47.7648916Z   repository: Atahan14/vodafone-platform-engineering
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:47.7652539Z   token: ***
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:47.7653204Z   ssh-strict: true
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:47.7653854Z   ssh-user: git
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:47.7654482Z   clean: true
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:47.7655312Z   sparse-checkout-cone-mode: true
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:47.7656085Z   fetch-tags: false
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:47.7656775Z   show-progress: true
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:47.7657450Z   lfs: false
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:47.7658073Z   submodules: false
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:47.7658762Z   set-safe-directory: true
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:47.7659493Z   allow-unsafe-pr-checkout: false
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:47.7660413Z env:
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:47.7663776Z   GH_TOKEN: ***
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:47.7664422Z ##[endgroup]
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:50.5581729Z Syncing repository: Atahan14/vodafone-platform-engineering
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:50.5583234Z ##[group]Getting Git version info
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:50.5585039Z Working directory is '/home/runner/work/vodafone-platform-engineering/vodafone-platform-engineering'
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:50.5586320Z [command]/usr/bin/git version
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:50.5676830Z git version 2.56.1
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:50.5725098Z ##[endgroup]
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:50.5744826Z Temporarily overriding HOME='/home/runner/work/_temp/3f6e27c2-32dc-4e62-b7eb-eaf62c63b841' before making global git config changes
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:50.5746315Z Adding repository directory to the temporary git global config as a safe directory
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:50.5747425Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/vodafone-platform-engineering/vodafone-platform-engineering
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:50.6186494Z Deleting the contents of '/home/runner/work/vodafone-platform-engineering/vodafone-platform-engineering'
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:50.6195546Z ##[group]Initializing the repository
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:50.6198685Z [command]/usr/bin/git init /home/runner/work/vodafone-platform-engineering/vodafone-platform-engineering
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:50.6920050Z hint: Using 'master' as the name for the initial branch. This default branch name
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:50.6921050Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:50.6921546Z hint: to use in all of your new repositories, which will suppress this warning,
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:50.6922555Z hint: call:
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:50.6922919Z hint:
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:50.6923379Z hint: 	git config --global init.defaultBranch <name>
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:50.6923851Z hint:
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:50.6924189Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:50.6924697Z hint: 'development'. The just-created branch can be renamed via this command:
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:50.6925110Z hint:
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:50.6925710Z hint: 	git branch -m <name>
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:50.6925988Z hint:
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:50.6926323Z hint: Disable this message with "git config set advice.defaultBranchName false"
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:50.6938173Z Initialized empty Git repository in /home/runner/work/vodafone-platform-engineering/vodafone-platform-engineering/.git/
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:50.6949515Z [command]/usr/bin/git remote add origin https://github.com/Atahan14/vodafone-platform-engineering
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:50.7007929Z ##[endgroup]
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:50.7008661Z ##[group]Disabling automatic garbage collection
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:50.7009219Z [command]/usr/bin/git config --local gc.auto 0
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:50.7032082Z ##[endgroup]
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:50.7032768Z ##[group]Setting up auth
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:50.7037747Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:50.7061766Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.0589230Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.0660922Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.0880133Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.0954144Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.1093048Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.1124155Z ##[endgroup]
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.1125069Z ##[group]Fetching the repository
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.1136833Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +7b99d6a85e7974759c44cc22af0ce668bcd78cd4:refs/remotes/pull/6/merge
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.6424479Z From https://github.com/Atahan14/vodafone-platform-engineering
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.6425505Z  * [new branch]      main                                     -> origin/main
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.6426514Z  * [new branch]      promotion/orders-api-ghcr                -> origin/promotion/orders-api-ghcr
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.6427644Z  * [new branch]      promotion/web-portal-ghcr                -> origin/promotion/web-portal-ghcr
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.6428785Z  * [new branch]      rollback/web-portal-prod                 -> origin/rollback/web-portal-prod
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.6429939Z  * [new branch]      test/performance-gate-failure            -> origin/test/performance-gate-failure
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.6430752Z  * [new branch]      test/promotion-guard                     -> origin/test/promotion-guard
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.6431554Z  * [new branch]      test/security-gate-failure               -> origin/test/security-gate-failure
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.6432307Z  * [new tag]         baseline-v1                              -> baseline-v1
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.6433564Z  * [new ref]         7b99d6a85e7974759c44cc22af0ce668bcd78cd4 -> pull/6/merge
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.6450428Z ##[endgroup]
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.6466844Z ##[group]Determining the checkout info
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.6468786Z ##[endgroup]
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.6469336Z [command]/usr/bin/git sparse-checkout disable
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.6496041Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.6580658Z ##[group]Checking out the ref
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.6581672Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/6/merge
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.6910171Z Note: switching to 'refs/remotes/pull/6/merge'.
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.6910591Z
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.6911087Z You are in 'detached HEAD' state. You can look around, make experimental
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.6911684Z changes and commit them, and you can discard any commits you make in this
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.6912438Z state without impacting any branches by switching back to a branch.
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.6912786Z
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.6915894Z If you want to create a new branch to retain commits you create, you may
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.6916804Z do so (now or later) by using -c with the switch command. Example:
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.6917884Z
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.6918161Z   git switch -c <new-branch-name>
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.6919186Z
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.6919333Z Or undo this operation with:
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.6919636Z
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.6919778Z   git switch -
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.6919987Z
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.6920263Z Turn off this advice by setting config variable advice.detachedHead to false
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.6920586Z
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.6921095Z HEAD is now at 7b99d6a Merge 6038c7080487211bb14f28310e48dd7f83c7f7ee into 7a095e07c014c337ef7d27f4126269ab1d8ba204
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.6923012Z ##[endgroup]
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.6963654Z [command]/usr/bin/git log -1 --format=%H
+promotion-guard	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:51.6981312Z 7b99d6a85e7974759c44cc22af0ce668bcd78cd4
+promotion-guard	Validate production candidates	﻿2026-12-12T20:12:51.7153060Z ##[group]Run set -euo pipefail
+promotion-guard	Validate production candidates	2026-12-12T20:12:51.7153468Z [36;1mset -euo pipefail[0m
+promotion-guard	Validate production candidates	2026-12-12T20:12:51.7153873Z [36;1mgit fetch origin main[0m
+promotion-guard	Validate production candidates	2026-12-12T20:12:51.7154234Z [36;1mfor APP in orders-api web-portal; do[0m
+promotion-guard	Validate production candidates	2026-12-12T20:12:51.7154588Z [36;1m  FILE="gitops/applications/$APP/prod-values.yaml"[0m
+promotion-guard	Validate production candidates	2026-12-12T20:12:51.7154968Z [36;1m  if ! git diff --quiet origin/main HEAD -- "$FILE"; then[0m
+promotion-guard	Validate production candidates	2026-12-12T20:12:51.7155629Z [36;1m    REV=$(cat "gitops/promotions/$APP.txt")[0m
+promotion-guard	Validate production candidates	2026-12-12T20:12:51.7156016Z [36;1m    bash scripts/ci/promotion-guard.sh "$APP" "$REV"[0m
+promotion-guard	Validate production candidates	2026-12-12T20:12:51.7156318Z [36;1m  fi[0m
+promotion-guard	Validate production candidates	2026-12-12T20:12:51.7156517Z [36;1mdone[0m
+promotion-guard	Validate production candidates	2026-12-12T20:12:51.7177715Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+promotion-guard	Validate production candidates	2026-12-12T20:12:51.7178201Z env:
+promotion-guard	Validate production candidates	2026-12-12T20:12:51.7180094Z   GH_TOKEN: ***
+promotion-guard	Validate production candidates	2026-12-12T20:12:51.7180327Z ##[endgroup]
+promotion-guard	Validate production candidates	2026-12-12T20:12:51.9061842Z From https://github.com/Atahan14/vodafone-platform-engineering
+promotion-guard	Validate production candidates	2026-12-12T20:12:51.9066082Z  * branch            main       -> FETCH_HEAD
+promotion-guard	Validate production candidates	2026-12-12T20:12:55.0180679Z DENIED: Image identity mismatch
+promotion-guard	Validate production candidates	2026-12-12T20:12:55.0195026Z ##[error]Process completed with exit code 1.
+promotion-guard	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	﻿2026-12-12T20:12:55.0303122Z Post job cleanup.
+promotion-guard	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:55.1036312Z [command]/usr/bin/git version
+promotion-guard	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:55.1081606Z git version 2.56.1
+promotion-guard	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:55.1139262Z Temporarily overriding HOME='/home/runner/work/_temp/f7e651ac-f49e-440d-af4c-b116ef8c7d6b' before making global git config changes
+promotion-guard	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:55.1140265Z Adding repository directory to the temporary git global config as a safe directory
+promotion-guard	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:55.1141233Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/vodafone-platform-engineering/vodafone-platform-engineering
+promotion-guard	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:55.1187243Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+promotion-guard	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:55.1236763Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+promotion-guard	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:55.1556357Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+promotion-guard	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:55.1560890Z http.https://github.com/.extraheader
+promotion-guard	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:55.1567322Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+promotion-guard	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:55.1620916Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+promotion-guard	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:55.1961409Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+promotion-guard	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T20:12:55.1998335Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+promotion-guard	Complete job	﻿2026-12-12T20:12:55.2329086Z Cleaning up orphan processes
+promotion-guard	Complete job	2026-12-12T20:12:55.2558741Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
