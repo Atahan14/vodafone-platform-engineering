@@ -228,8 +228,6 @@ Metrics Server kind uyumlu TLS ayarı gerektirir.
 Mevcut ApplicationSet SSH repository erişimi kullanır.
 Public HTTPS erişimine uyarlanabilir.
 
-Performance runner mevcut warmup Job ve ConfigMap
-tanımlarına bağımlıdır.
 
-Temiz ortamda 30 dakikalık uçtan uca kurulum
-süresi doğrulanmamıştır.
+Performance runner mevcut warmup Job ve ConfigMap tanimlarina bagimlidir.
+Temiz ortamda 30 dakikalik kurulum suresi dogrulanmamistir.
