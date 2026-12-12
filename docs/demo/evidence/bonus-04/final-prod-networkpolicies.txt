@@ -1,0 +1,5 @@
+NAME                    POD-SELECTOR                        AGE
+default-deny-ingress    <none>                              2d16h
+orders-api-ingress      app.kubernetes.io/name=orders-api   2d16h
+orders-api-monitoring   app.kubernetes.io/name=orders-api   17h
+web-portal-ingress      app.kubernetes.io/name=web-portal   2d16h

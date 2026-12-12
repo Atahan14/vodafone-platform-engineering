@@ -1,0 +1,30 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: require-container-security
+spec:
+  failurePolicy: Fail
+  validationActions:
+    - Audit
+    - Deny
+  matchConstraints:
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: In
+          values:
+            - dev
+            - prod
+    resourceRules:
+      - apiGroups:
+          - ''
+        apiVersions:
+          - v1
+        operations:
+          - CREATE
+          - UPDATE
+        resources:
+          - pods
+  validations:
+    - expression: "(object.spec.containers + object.spec.?initContainers.orValue([])).all(c,\n  has(c.securityContext) &&\n  c.securityContext.readOnlyRootFilesystem == true &&\n  c.securityContext.allowPrivilegeEscalation == false &&\n  (!has(c.securityContext.privileged) ||\n   c.securityContext.privileged == false) &&\n  has(c.securityContext.capabilities) &&\n  c.securityContext.capabilities.drop.exists(x, x == 'ALL') &&\n  (!has(c.securityContext.capabilities.add) ||\n   size(c.securityContext.capabilities.add) == 0))"
+      message: Container security requirements are mandatory.

@@ -1,0 +1,46 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: require-resource-budget
+spec:
+  failurePolicy: Fail
+  validationActions:
+    - Audit
+    - Deny
+  matchConstraints:
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: In
+          values:
+            - dev
+            - prod
+    resourceRules:
+      - apiGroups:
+          - ''
+        apiVersions:
+          - v1
+        operations:
+          - CREATE
+          - UPDATE
+        resources:
+          - pods
+  validations:
+    - expression: "(object.spec.containers + object.spec.?initContainers.orValue([])).all(c,\n  has(c.resources) &&\n  has(c.resources.requests) &&\n  has(c.resources.limits) &&\n  'cpu' in c.resources.requests &&\n  'memory' in c.resources.requests &&\n  'cpu' in c.resources.limits &&\n  'memory' in c.resources.limits)"
+      message: CPU and memory requests and limits are required.
+    - expression: '(object.spec.containers +
+
+        object.spec.?initContainers.orValue([])).all(c,
+
+        has(c.resources) &&
+
+        has(c.resources.limits) &&
+
+        ''cpu'' in c.resources.limits &&
+
+        ''memory'' in c.resources.limits &&
+
+        quantity(c.resources.limits[''cpu'']).compareTo(quantity(''750m'')) <= 0 &&
+
+        quantity(c.resources.limits[''memory'']).compareTo(quantity(''512Mi'')) <= 0)'
+      message: Container limits must not exceed 750m CPU and 512Mi memory.

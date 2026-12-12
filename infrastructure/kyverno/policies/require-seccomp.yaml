@@ -1,0 +1,40 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: require-seccomp
+spec:
+  failurePolicy: Fail
+  validationActions:
+    - Audit
+    - Deny
+  matchConstraints:
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: In
+          values:
+            - dev
+            - prod
+    resourceRules:
+      - apiGroups:
+          - ''
+        apiVersions:
+          - v1
+        operations:
+          - CREATE
+          - UPDATE
+        resources:
+          - pods
+  validations:
+    - expression: has(object.spec.securityContext) && has(object.spec.securityContext.seccompProfile) && object.spec.securityContext.seccompProfile.type == 'RuntimeDefault'
+      message: Seccomp RuntimeDefault is mandatory.
+    - expression: '(object.spec.containers +
+
+        object.spec.?initContainers.orValue([])).all(c,
+
+        !has(c.securityContext) ||
+
+        !has(c.securityContext.seccompProfile) ||
+
+        c.securityContext.seccompProfile.type == ''RuntimeDefault'')'
+      message: Container seccomp override is forbidden.

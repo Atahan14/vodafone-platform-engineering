@@ -1,0 +1,1184 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "policies.kyverno.io/v1",
+            "kind": "ValidatingPolicy",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"policies.kyverno.io/v1\",\"kind\":\"ValidatingPolicy\",\"metadata\":{\"annotations\":{},\"name\":\"disallow-latest-tag\"},\"spec\":{\"failurePolicy\":\"Fail\",\"matchConstraints\":{\"namespaceSelector\":{\"matchExpressions\":[{\"key\":\"kubernetes.io/metadata.name\",\"operator\":\"In\",\"values\":[\"dev\",\"prod\"]}]},\"resourceRules\":[{\"apiGroups\":[\"\"],\"apiVersions\":[\"v1\"],\"operations\":[\"CREATE\",\"UPDATE\"],\"resources\":[\"pods\"]}]},\"validationActions\":[\"Audit\",\"Warn\"],\"validations\":[{\"expression\":\"object.spec.containers.all(c,\\n  !c.image.matches('.*:latest(@.*)?$') \\u0026\\u0026\\n  (c.image.matches('.*@sha256:[a-f0-9]{64}$') ||\\n   c.image.matches('.*:[^/:@]+$')))\",\"message\":\"Explicit image version or SHA256 digest is required.\"}]}}\n"
+                },
+                "creationTimestamp": "2026-12-12T11:37:07Z",
+                "generation": 1,
+                "name": "disallow-latest-tag",
+                "resourceVersion": "44890",
+                "uid": "3fbcc0fb-15d9-41cf-b1aa-61571b67791e"
+            },
+            "spec": {
+                "failurePolicy": "Fail",
+                "matchConstraints": {
+                    "namespaceSelector": {
+                        "matchExpressions": [
+                            {
+                                "key": "kubernetes.io/metadata.name",
+                                "operator": "In",
+                                "values": [
+                                    "dev",
+                                    "prod"
+                                ]
+                            }
+                        ]
+                    },
+                    "resourceRules": [
+                        {
+                            "apiGroups": [
+                                ""
+                            ],
+                            "apiVersions": [
+                                "v1"
+                            ],
+                            "operations": [
+                                "CREATE",
+                                "UPDATE"
+                            ],
+                            "resources": [
+                                "pods"
+                            ]
+                        }
+                    ]
+                },
+                "validationActions": [
+                    "Audit",
+                    "Warn"
+                ],
+                "validations": [
+                    {
+                        "expression": "object.spec.containers.all(c,\n  !c.image.matches('.*:latest(@.*)?$') \u0026\u0026\n  (c.image.matches('.*@sha256:[a-f0-9]{64}$') ||\n   c.image.matches('.*:[^/:@]+$')))",
+                        "message": "Explicit image version or SHA256 digest is required."
+                    }
+                ]
+            },
+            "status": {
+                "autogen": {
+                    "configs": {
+                        "cronjobs": {
+                            "spec": {
+                                "failurePolicy": "Fail",
+                                "matchConstraints": {
+                                    "namespaceSelector": {
+                                        "matchExpressions": [
+                                            {
+                                                "key": "kubernetes.io/metadata.name",
+                                                "operator": "In",
+                                                "values": [
+                                                    "dev",
+                                                    "prod"
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    "resourceRules": [
+                                        {
+                                            "apiGroups": [
+                                                "batch"
+                                            ],
+                                            "apiVersions": [
+                                                "v1"
+                                            ],
+                                            "operations": [
+                                                "CREATE",
+                                                "UPDATE"
+                                            ],
+                                            "resources": [
+                                                "cronjobs"
+                                            ]
+                                        }
+                                    ]
+                                },
+                                "validationActions": [
+                                    "Audit",
+                                    "Warn"
+                                ],
+                                "validations": [
+                                    {
+                                        "expression": "object.spec.jobTemplate.spec.template.spec.containers.all(c,\n  !c.image.matches('.*:latest(@.*)?$') \u0026\u0026\n  (c.image.matches('.*@sha256:[a-f0-9]{64}$') ||\n   c.image.matches('.*:[^/:@]+$')))",
+                                        "message": "Explicit image version or SHA256 digest is required."
+                                    }
+                                ]
+                            },
+                            "targets": [
+                                {
+                                    "group": "batch",
+                                    "kind": "CronJob",
+                                    "resource": "cronjobs",
+                                    "version": "v1"
+                                }
+                            ]
+                        },
+                        "defaults": {
+                            "spec": {
+                                "failurePolicy": "Fail",
+                                "matchConstraints": {
+                                    "namespaceSelector": {
+                                        "matchExpressions": [
+                                            {
+                                                "key": "kubernetes.io/metadata.name",
+                                                "operator": "In",
+                                                "values": [
+                                                    "dev",
+                                                    "prod"
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    "resourceRules": [
+                                        {
+                                            "apiGroups": [
+                                                "apps"
+                                            ],
+                                            "apiVersions": [
+                                                "v1"
+                                            ],
+                                            "operations": [
+                                                "CREATE",
+                                                "UPDATE"
+                                            ],
+                                            "resources": [
+                                                "daemonsets",
+                                                "deployments",
+                                                "replicasets",
+                                                "statefulsets"
+                                            ]
+                                        },
+                                        {
+                                            "apiGroups": [
+                                                "batch"
+                                            ],
+                                            "apiVersions": [
+                                                "v1"
+                                            ],
+                                            "operations": [
+                                                "CREATE",
+                                                "UPDATE"
+                                            ],
+                                            "resources": [
+                                                "jobs"
+                                            ]
+                                        }
+                                    ]
+                                },
+                                "validationActions": [
+                                    "Audit",
+                                    "Warn"
+                                ],
+                                "validations": [
+                                    {
+                                        "expression": "object.spec.template.spec.containers.all(c,\n  !c.image.matches('.*:latest(@.*)?$') \u0026\u0026\n  (c.image.matches('.*@sha256:[a-f0-9]{64}$') ||\n   c.image.matches('.*:[^/:@]+$')))",
+                                        "message": "Explicit image version or SHA256 digest is required."
+                                    }
+                                ]
+                            },
+                            "targets": [
+                                {
+                                    "group": "apps",
+                                    "kind": "DaemonSet",
+                                    "resource": "daemonsets",
+                                    "version": "v1"
+                                },
+                                {
+                                    "group": "apps",
+                                    "kind": "Deployment",
+                                    "resource": "deployments",
+                                    "version": "v1"
+                                },
+                                {
+                                    "group": "apps",
+                                    "kind": "ReplicaSet",
+                                    "resource": "replicasets",
+                                    "version": "v1"
+                                },
+                                {
+                                    "group": "apps",
+                                    "kind": "StatefulSet",
+                                    "resource": "statefulsets",
+                                    "version": "v1"
+                                },
+                                {
+                                    "group": "batch",
+                                    "kind": "Job",
+                                    "resource": "jobs",
+                                    "version": "v1"
+                                }
+                            ]
+                        }
+                    }
+                },
+                "conditionStatus": {
+                    "conditions": [
+                        {
+                            "lastTransitionTime": "2026-12-12T11:37:07Z",
+                            "message": "Webhook configured.",
+                            "reason": "Succeeded",
+                            "status": "True",
+                            "type": "WebhookConfigured"
+                        },
+                        {
+                            "lastTransitionTime": "2026-12-12T11:37:07Z",
+                            "message": "Policy is ready for reporting.",
+                            "reason": "Succeeded",
+                            "status": "True",
+                            "type": "RBACPermissionsGranted"
+                        }
+                    ],
+                    "message": "skip generating ValidatingAdmissionPolicy: not enabled.",
+                    "ready": true
+                },
+                "generated": false
+            }
+        },
+        {
+            "apiVersion": "policies.kyverno.io/v1",
+            "kind": "ValidatingPolicy",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"policies.kyverno.io/v1\",\"kind\":\"ValidatingPolicy\",\"metadata\":{\"annotations\":{},\"name\":\"require-container-security\"},\"spec\":{\"failurePolicy\":\"Fail\",\"matchConstraints\":{\"namespaceSelector\":{\"matchExpressions\":[{\"key\":\"kubernetes.io/metadata.name\",\"operator\":\"In\",\"values\":[\"dev\",\"prod\"]}]},\"resourceRules\":[{\"apiGroups\":[\"\"],\"apiVersions\":[\"v1\"],\"operations\":[\"CREATE\",\"UPDATE\"],\"resources\":[\"pods\"]}]},\"validationActions\":[\"Audit\",\"Warn\"],\"validations\":[{\"expression\":\"object.spec.containers.all(c,\\n  has(c.securityContext) \\u0026\\u0026\\n  c.securityContext.readOnlyRootFilesystem == true \\u0026\\u0026\\n  c.securityContext.allowPrivilegeEscalation == false \\u0026\\u0026\\n  (!has(c.securityContext.privileged) ||\\n   c.securityContext.privileged == false) \\u0026\\u0026\\n  has(c.securityContext.capabilities) \\u0026\\u0026\\n  c.securityContext.capabilities.drop.exists(x, x == 'ALL') \\u0026\\u0026\\n  (!has(c.securityContext.capabilities.add) ||\\n   size(c.securityContext.capabilities.add) == 0))\",\"message\":\"Container security requirements are mandatory.\"}]}}\n"
+                },
+                "creationTimestamp": "2026-12-12T11:36:03Z",
+                "generation": 1,
+                "name": "require-container-security",
+                "resourceVersion": "44479",
+                "uid": "5f6e63de-14da-4309-84cb-cf741a525be7"
+            },
+            "spec": {
+                "failurePolicy": "Fail",
+                "matchConstraints": {
+                    "namespaceSelector": {
+                        "matchExpressions": [
+                            {
+                                "key": "kubernetes.io/metadata.name",
+                                "operator": "In",
+                                "values": [
+                                    "dev",
+                                    "prod"
+                                ]
+                            }
+                        ]
+                    },
+                    "resourceRules": [
+                        {
+                            "apiGroups": [
+                                ""
+                            ],
+                            "apiVersions": [
+                                "v1"
+                            ],
+                            "operations": [
+                                "CREATE",
+                                "UPDATE"
+                            ],
+                            "resources": [
+                                "pods"
+                            ]
+                        }
+                    ]
+                },
+                "validationActions": [
+                    "Audit",
+                    "Warn"
+                ],
+                "validations": [
+                    {
+                        "expression": "object.spec.containers.all(c,\n  has(c.securityContext) \u0026\u0026\n  c.securityContext.readOnlyRootFilesystem == true \u0026\u0026\n  c.securityContext.allowPrivilegeEscalation == false \u0026\u0026\n  (!has(c.securityContext.privileged) ||\n   c.securityContext.privileged == false) \u0026\u0026\n  has(c.securityContext.capabilities) \u0026\u0026\n  c.securityContext.capabilities.drop.exists(x, x == 'ALL') \u0026\u0026\n  (!has(c.securityContext.capabilities.add) ||\n   size(c.securityContext.capabilities.add) == 0))",
+                        "message": "Container security requirements are mandatory."
+                    }
+                ]
+            },
+            "status": {
+                "autogen": {
+                    "configs": {
+                        "cronjobs": {
+                            "spec": {
+                                "failurePolicy": "Fail",
+                                "matchConstraints": {
+                                    "namespaceSelector": {
+                                        "matchExpressions": [
+                                            {
+                                                "key": "kubernetes.io/metadata.name",
+                                                "operator": "In",
+                                                "values": [
+                                                    "dev",
+                                                    "prod"
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    "resourceRules": [
+                                        {
+                                            "apiGroups": [
+                                                "batch"
+                                            ],
+                                            "apiVersions": [
+                                                "v1"
+                                            ],
+                                            "operations": [
+                                                "CREATE",
+                                                "UPDATE"
+                                            ],
+                                            "resources": [
+                                                "cronjobs"
+                                            ]
+                                        }
+                                    ]
+                                },
+                                "validationActions": [
+                                    "Audit",
+                                    "Warn"
+                                ],
+                                "validations": [
+                                    {
+                                        "expression": "object.spec.jobTemplate.spec.template.spec.containers.all(c,\n  has(c.securityContext) \u0026\u0026\n  c.securityContext.readOnlyRootFilesystem == true \u0026\u0026\n  c.securityContext.allowPrivilegeEscalation == false \u0026\u0026\n  (!has(c.securityContext.privileged) ||\n   c.securityContext.privileged == false) \u0026\u0026\n  has(c.securityContext.capabilities) \u0026\u0026\n  c.securityContext.capabilities.drop.exists(x, x == 'ALL') \u0026\u0026\n  (!has(c.securityContext.capabilities.add) ||\n   size(c.securityContext.capabilities.add) == 0))",
+                                        "message": "Container security requirements are mandatory."
+                                    }
+                                ]
+                            },
+                            "targets": [
+                                {
+                                    "group": "batch",
+                                    "kind": "CronJob",
+                                    "resource": "cronjobs",
+                                    "version": "v1"
+                                }
+                            ]
+                        },
+                        "defaults": {
+                            "spec": {
+                                "failurePolicy": "Fail",
+                                "matchConstraints": {
+                                    "namespaceSelector": {
+                                        "matchExpressions": [
+                                            {
+                                                "key": "kubernetes.io/metadata.name",
+                                                "operator": "In",
+                                                "values": [
+                                                    "dev",
+                                                    "prod"
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    "resourceRules": [
+                                        {
+                                            "apiGroups": [
+                                                "apps"
+                                            ],
+                                            "apiVersions": [
+                                                "v1"
+                                            ],
+                                            "operations": [
+                                                "CREATE",
+                                                "UPDATE"
+                                            ],
+                                            "resources": [
+                                                "daemonsets",
+                                                "deployments",
+                                                "replicasets",
+                                                "statefulsets"
+                                            ]
+                                        },
+                                        {
+                                            "apiGroups": [
+                                                "batch"
+                                            ],
+                                            "apiVersions": [
+                                                "v1"
+                                            ],
+                                            "operations": [
+                                                "CREATE",
+                                                "UPDATE"
+                                            ],
+                                            "resources": [
+                                                "jobs"
+                                            ]
+                                        }
+                                    ]
+                                },
+                                "validationActions": [
+                                    "Audit",
+                                    "Warn"
+                                ],
+                                "validations": [
+                                    {
+                                        "expression": "object.spec.template.spec.containers.all(c,\n  has(c.securityContext) \u0026\u0026\n  c.securityContext.readOnlyRootFilesystem == true \u0026\u0026\n  c.securityContext.allowPrivilegeEscalation == false \u0026\u0026\n  (!has(c.securityContext.privileged) ||\n   c.securityContext.privileged == false) \u0026\u0026\n  has(c.securityContext.capabilities) \u0026\u0026\n  c.securityContext.capabilities.drop.exists(x, x == 'ALL') \u0026\u0026\n  (!has(c.securityContext.capabilities.add) ||\n   size(c.securityContext.capabilities.add) == 0))",
+                                        "message": "Container security requirements are mandatory."
+                                    }
+                                ]
+                            },
+                            "targets": [
+                                {
+                                    "group": "apps",
+                                    "kind": "DaemonSet",
+                                    "resource": "daemonsets",
+                                    "version": "v1"
+                                },
+                                {
+                                    "group": "apps",
+                                    "kind": "Deployment",
+                                    "resource": "deployments",
+                                    "version": "v1"
+                                },
+                                {
+                                    "group": "apps",
+                                    "kind": "ReplicaSet",
+                                    "resource": "replicasets",
+                                    "version": "v1"
+                                },
+                                {
+                                    "group": "apps",
+                                    "kind": "StatefulSet",
+                                    "resource": "statefulsets",
+                                    "version": "v1"
+                                },
+                                {
+                                    "group": "batch",
+                                    "kind": "Job",
+                                    "resource": "jobs",
+                                    "version": "v1"
+                                }
+                            ]
+                        }
+                    }
+                },
+                "conditionStatus": {
+                    "conditions": [
+                        {
+                            "lastTransitionTime": "2026-12-12T11:36:04Z",
+                            "message": "Webhook configured.",
+                            "reason": "Succeeded",
+                            "status": "True",
+                            "type": "WebhookConfigured"
+                        },
+                        {
+                            "lastTransitionTime": "2026-12-12T11:36:04Z",
+                            "message": "Policy is ready for reporting.",
+                            "reason": "Succeeded",
+                            "status": "True",
+                            "type": "RBACPermissionsGranted"
+                        }
+                    ],
+                    "message": "skip generating ValidatingAdmissionPolicy: not enabled.",
+                    "ready": true
+                },
+                "generated": false
+            }
+        },
+        {
+            "apiVersion": "policies.kyverno.io/v1",
+            "kind": "ValidatingPolicy",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"policies.kyverno.io/v1\",\"kind\":\"ValidatingPolicy\",\"metadata\":{\"annotations\":{},\"name\":\"require-resource-budget\"},\"spec\":{\"failurePolicy\":\"Fail\",\"matchConstraints\":{\"namespaceSelector\":{\"matchExpressions\":[{\"key\":\"kubernetes.io/metadata.name\",\"operator\":\"In\",\"values\":[\"dev\",\"prod\"]}]},\"resourceRules\":[{\"apiGroups\":[\"\"],\"apiVersions\":[\"v1\"],\"operations\":[\"CREATE\",\"UPDATE\"],\"resources\":[\"pods\"]}]},\"validationActions\":[\"Audit\",\"Warn\"],\"validations\":[{\"expression\":\"object.spec.containers.all(c,\\n  has(c.resources) \\u0026\\u0026\\n  has(c.resources.requests) \\u0026\\u0026\\n  has(c.resources.limits) \\u0026\\u0026\\n  'cpu' in c.resources.requests \\u0026\\u0026\\n  'memory' in c.resources.requests \\u0026\\u0026\\n  'cpu' in c.resources.limits \\u0026\\u0026\\n  'memory' in c.resources.limits)\",\"message\":\"CPU and memory requests and limits are required.\"}]}}\n"
+                },
+                "creationTimestamp": "2026-12-12T11:37:08Z",
+                "generation": 1,
+                "name": "require-resource-budget",
+                "resourceVersion": "44898",
+                "uid": "452b7f46-b81b-4f81-9348-cc6203ee0ffa"
+            },
+            "spec": {
+                "failurePolicy": "Fail",
+                "matchConstraints": {
+                    "namespaceSelector": {
+                        "matchExpressions": [
+                            {
+                                "key": "kubernetes.io/metadata.name",
+                                "operator": "In",
+                                "values": [
+                                    "dev",
+                                    "prod"
+                                ]
+                            }
+                        ]
+                    },
+                    "resourceRules": [
+                        {
+                            "apiGroups": [
+                                ""
+                            ],
+                            "apiVersions": [
+                                "v1"
+                            ],
+                            "operations": [
+                                "CREATE",
+                                "UPDATE"
+                            ],
+                            "resources": [
+                                "pods"
+                            ]
+                        }
+                    ]
+                },
+                "validationActions": [
+                    "Audit",
+                    "Warn"
+                ],
+                "validations": [
+                    {
+                        "expression": "object.spec.containers.all(c,\n  has(c.resources) \u0026\u0026\n  has(c.resources.requests) \u0026\u0026\n  has(c.resources.limits) \u0026\u0026\n  'cpu' in c.resources.requests \u0026\u0026\n  'memory' in c.resources.requests \u0026\u0026\n  'cpu' in c.resources.limits \u0026\u0026\n  'memory' in c.resources.limits)",
+                        "message": "CPU and memory requests and limits are required."
+                    }
+                ]
+            },
+            "status": {
+                "autogen": {
+                    "configs": {
+                        "cronjobs": {
+                            "spec": {
+                                "failurePolicy": "Fail",
+                                "matchConstraints": {
+                                    "namespaceSelector": {
+                                        "matchExpressions": [
+                                            {
+                                                "key": "kubernetes.io/metadata.name",
+                                                "operator": "In",
+                                                "values": [
+                                                    "dev",
+                                                    "prod"
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    "resourceRules": [
+                                        {
+                                            "apiGroups": [
+                                                "batch"
+                                            ],
+                                            "apiVersions": [
+                                                "v1"
+                                            ],
+                                            "operations": [
+                                                "CREATE",
+                                                "UPDATE"
+                                            ],
+                                            "resources": [
+                                                "cronjobs"
+                                            ]
+                                        }
+                                    ]
+                                },
+                                "validationActions": [
+                                    "Audit",
+                                    "Warn"
+                                ],
+                                "validations": [
+                                    {
+                                        "expression": "object.spec.jobTemplate.spec.template.spec.containers.all(c,\n  has(c.resources) \u0026\u0026\n  has(c.resources.requests) \u0026\u0026\n  has(c.resources.limits) \u0026\u0026\n  'cpu' in c.resources.requests \u0026\u0026\n  'memory' in c.resources.requests \u0026\u0026\n  'cpu' in c.resources.limits \u0026\u0026\n  'memory' in c.resources.limits)",
+                                        "message": "CPU and memory requests and limits are required."
+                                    }
+                                ]
+                            },
+                            "targets": [
+                                {
+                                    "group": "batch",
+                                    "kind": "CronJob",
+                                    "resource": "cronjobs",
+                                    "version": "v1"
+                                }
+                            ]
+                        },
+                        "defaults": {
+                            "spec": {
+                                "failurePolicy": "Fail",
+                                "matchConstraints": {
+                                    "namespaceSelector": {
+                                        "matchExpressions": [
+                                            {
+                                                "key": "kubernetes.io/metadata.name",
+                                                "operator": "In",
+                                                "values": [
+                                                    "dev",
+                                                    "prod"
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    "resourceRules": [
+                                        {
+                                            "apiGroups": [
+                                                "apps"
+                                            ],
+                                            "apiVersions": [
+                                                "v1"
+                                            ],
+                                            "operations": [
+                                                "CREATE",
+                                                "UPDATE"
+                                            ],
+                                            "resources": [
+                                                "daemonsets",
+                                                "deployments",
+                                                "replicasets",
+                                                "statefulsets"
+                                            ]
+                                        },
+                                        {
+                                            "apiGroups": [
+                                                "batch"
+                                            ],
+                                            "apiVersions": [
+                                                "v1"
+                                            ],
+                                            "operations": [
+                                                "CREATE",
+                                                "UPDATE"
+                                            ],
+                                            "resources": [
+                                                "jobs"
+                                            ]
+                                        }
+                                    ]
+                                },
+                                "validationActions": [
+                                    "Audit",
+                                    "Warn"
+                                ],
+                                "validations": [
+                                    {
+                                        "expression": "object.spec.template.spec.containers.all(c,\n  has(c.resources) \u0026\u0026\n  has(c.resources.requests) \u0026\u0026\n  has(c.resources.limits) \u0026\u0026\n  'cpu' in c.resources.requests \u0026\u0026\n  'memory' in c.resources.requests \u0026\u0026\n  'cpu' in c.resources.limits \u0026\u0026\n  'memory' in c.resources.limits)",
+                                        "message": "CPU and memory requests and limits are required."
+                                    }
+                                ]
+                            },
+                            "targets": [
+                                {
+                                    "group": "apps",
+                                    "kind": "DaemonSet",
+                                    "resource": "daemonsets",
+                                    "version": "v1"
+                                },
+                                {
+                                    "group": "apps",
+                                    "kind": "Deployment",
+                                    "resource": "deployments",
+                                    "version": "v1"
+                                },
+                                {
+                                    "group": "apps",
+                                    "kind": "ReplicaSet",
+                                    "resource": "replicasets",
+                                    "version": "v1"
+                                },
+                                {
+                                    "group": "apps",
+                                    "kind": "StatefulSet",
+                                    "resource": "statefulsets",
+                                    "version": "v1"
+                                },
+                                {
+                                    "group": "batch",
+                                    "kind": "Job",
+                                    "resource": "jobs",
+                                    "version": "v1"
+                                }
+                            ]
+                        }
+                    }
+                },
+                "conditionStatus": {
+                    "conditions": [
+                        {
+                            "lastTransitionTime": "2026-12-12T11:37:08Z",
+                            "message": "Webhook configured.",
+                            "reason": "Succeeded",
+                            "status": "True",
+                            "type": "WebhookConfigured"
+                        },
+                        {
+                            "lastTransitionTime": "2026-12-12T11:37:08Z",
+                            "message": "Policy is ready for reporting.",
+                            "reason": "Succeeded",
+                            "status": "True",
+                            "type": "RBACPermissionsGranted"
+                        }
+                    ],
+                    "message": "skip generating ValidatingAdmissionPolicy: not enabled.",
+                    "ready": true
+                },
+                "generated": false
+            }
+        },
+        {
+            "apiVersion": "policies.kyverno.io/v1",
+            "kind": "ValidatingPolicy",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"policies.kyverno.io/v1\",\"kind\":\"ValidatingPolicy\",\"metadata\":{\"annotations\":{},\"name\":\"require-runtime-identity\"},\"spec\":{\"failurePolicy\":\"Fail\",\"matchConstraints\":{\"namespaceSelector\":{\"matchExpressions\":[{\"key\":\"kubernetes.io/metadata.name\",\"operator\":\"In\",\"values\":[\"dev\",\"prod\"]}]},\"resourceRules\":[{\"apiGroups\":[\"\"],\"apiVersions\":[\"v1\"],\"operations\":[\"CREATE\",\"UPDATE\"],\"resources\":[\"pods\"]}]},\"validationActions\":[\"Audit\",\"Warn\"],\"validations\":[{\"expression\":\"has(object.spec.securityContext) \\u0026\\u0026 object.spec.securityContext.runAsNonRoot == true \\u0026\\u0026 object.spec.securityContext.runAsUser == 1000750000 \\u0026\\u0026 object.spec.securityContext.runAsGroup == 0\",\"message\":\"Platform runtime identity is required.\"}]}}\n"
+                },
+                "creationTimestamp": "2026-12-12T11:36:03Z",
+                "generation": 1,
+                "name": "require-runtime-identity",
+                "resourceVersion": "44480",
+                "uid": "75ac24cf-bdcf-4b82-94e0-3b2c74ef2c95"
+            },
+            "spec": {
+                "failurePolicy": "Fail",
+                "matchConstraints": {
+                    "namespaceSelector": {
+                        "matchExpressions": [
+                            {
+                                "key": "kubernetes.io/metadata.name",
+                                "operator": "In",
+                                "values": [
+                                    "dev",
+                                    "prod"
+                                ]
+                            }
+                        ]
+                    },
+                    "resourceRules": [
+                        {
+                            "apiGroups": [
+                                ""
+                            ],
+                            "apiVersions": [
+                                "v1"
+                            ],
+                            "operations": [
+                                "CREATE",
+                                "UPDATE"
+                            ],
+                            "resources": [
+                                "pods"
+                            ]
+                        }
+                    ]
+                },
+                "validationActions": [
+                    "Audit",
+                    "Warn"
+                ],
+                "validations": [
+                    {
+                        "expression": "has(object.spec.securityContext) \u0026\u0026 object.spec.securityContext.runAsNonRoot == true \u0026\u0026 object.spec.securityContext.runAsUser == 1000750000 \u0026\u0026 object.spec.securityContext.runAsGroup == 0",
+                        "message": "Platform runtime identity is required."
+                    }
+                ]
+            },
+            "status": {
+                "autogen": {
+                    "configs": {
+                        "cronjobs": {
+                            "spec": {
+                                "failurePolicy": "Fail",
+                                "matchConstraints": {
+                                    "namespaceSelector": {
+                                        "matchExpressions": [
+                                            {
+                                                "key": "kubernetes.io/metadata.name",
+                                                "operator": "In",
+                                                "values": [
+                                                    "dev",
+                                                    "prod"
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    "resourceRules": [
+                                        {
+                                            "apiGroups": [
+                                                "batch"
+                                            ],
+                                            "apiVersions": [
+                                                "v1"
+                                            ],
+                                            "operations": [
+                                                "CREATE",
+                                                "UPDATE"
+                                            ],
+                                            "resources": [
+                                                "cronjobs"
+                                            ]
+                                        }
+                                    ]
+                                },
+                                "validationActions": [
+                                    "Audit",
+                                    "Warn"
+                                ],
+                                "validations": [
+                                    {
+                                        "expression": "has(object.spec.jobTemplate.spec.template.spec.securityContext) \u0026\u0026 object.spec.jobTemplate.spec.template.spec.securityContext.runAsNonRoot == true \u0026\u0026 object.spec.jobTemplate.spec.template.spec.securityContext.runAsUser == 1000750000 \u0026\u0026 object.spec.jobTemplate.spec.template.spec.securityContext.runAsGroup == 0",
+                                        "message": "Platform runtime identity is required."
+                                    }
+                                ]
+                            },
+                            "targets": [
+                                {
+                                    "group": "batch",
+                                    "kind": "CronJob",
+                                    "resource": "cronjobs",
+                                    "version": "v1"
+                                }
+                            ]
+                        },
+                        "defaults": {
+                            "spec": {
+                                "failurePolicy": "Fail",
+                                "matchConstraints": {
+                                    "namespaceSelector": {
+                                        "matchExpressions": [
+                                            {
+                                                "key": "kubernetes.io/metadata.name",
+                                                "operator": "In",
+                                                "values": [
+                                                    "dev",
+                                                    "prod"
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    "resourceRules": [
+                                        {
+                                            "apiGroups": [
+                                                "apps"
+                                            ],
+                                            "apiVersions": [
+                                                "v1"
+                                            ],
+                                            "operations": [
+                                                "CREATE",
+                                                "UPDATE"
+                                            ],
+                                            "resources": [
+                                                "daemonsets",
+                                                "deployments",
+                                                "replicasets",
+                                                "statefulsets"
+                                            ]
+                                        },
+                                        {
+                                            "apiGroups": [
+                                                "batch"
+                                            ],
+                                            "apiVersions": [
+                                                "v1"
+                                            ],
+                                            "operations": [
+                                                "CREATE",
+                                                "UPDATE"
+                                            ],
+                                            "resources": [
+                                                "jobs"
+                                            ]
+                                        }
+                                    ]
+                                },
+                                "validationActions": [
+                                    "Audit",
+                                    "Warn"
+                                ],
+                                "validations": [
+                                    {
+                                        "expression": "has(object.spec.template.spec.securityContext) \u0026\u0026 object.spec.template.spec.securityContext.runAsNonRoot == true \u0026\u0026 object.spec.template.spec.securityContext.runAsUser == 1000750000 \u0026\u0026 object.spec.template.spec.securityContext.runAsGroup == 0",
+                                        "message": "Platform runtime identity is required."
+                                    }
+                                ]
+                            },
+                            "targets": [
+                                {
+                                    "group": "apps",
+                                    "kind": "DaemonSet",
+                                    "resource": "daemonsets",
+                                    "version": "v1"
+                                },
+                                {
+                                    "group": "apps",
+                                    "kind": "Deployment",
+                                    "resource": "deployments",
+                                    "version": "v1"
+                                },
+                                {
+                                    "group": "apps",
+                                    "kind": "ReplicaSet",
+                                    "resource": "replicasets",
+                                    "version": "v1"
+                                },
+                                {
+                                    "group": "apps",
+                                    "kind": "StatefulSet",
+                                    "resource": "statefulsets",
+                                    "version": "v1"
+                                },
+                                {
+                                    "group": "batch",
+                                    "kind": "Job",
+                                    "resource": "jobs",
+                                    "version": "v1"
+                                }
+                            ]
+                        }
+                    }
+                },
+                "conditionStatus": {
+                    "conditions": [
+                        {
+                            "lastTransitionTime": "2026-12-12T11:36:04Z",
+                            "message": "Webhook configured.",
+                            "reason": "Succeeded",
+                            "status": "True",
+                            "type": "WebhookConfigured"
+                        },
+                        {
+                            "lastTransitionTime": "2026-12-12T11:36:04Z",
+                            "message": "Policy is ready for reporting.",
+                            "reason": "Succeeded",
+                            "status": "True",
+                            "type": "RBACPermissionsGranted"
+                        }
+                    ],
+                    "message": "skip generating ValidatingAdmissionPolicy: not enabled.",
+                    "ready": true
+                },
+                "generated": false
+            }
+        },
+        {
+            "apiVersion": "policies.kyverno.io/v1",
+            "kind": "ValidatingPolicy",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"policies.kyverno.io/v1\",\"kind\":\"ValidatingPolicy\",\"metadata\":{\"annotations\":{},\"name\":\"require-seccomp\"},\"spec\":{\"failurePolicy\":\"Fail\",\"matchConstraints\":{\"namespaceSelector\":{\"matchExpressions\":[{\"key\":\"kubernetes.io/metadata.name\",\"operator\":\"In\",\"values\":[\"dev\",\"prod\"]}]},\"resourceRules\":[{\"apiGroups\":[\"\"],\"apiVersions\":[\"v1\"],\"operations\":[\"CREATE\",\"UPDATE\"],\"resources\":[\"pods\"]}]},\"validationActions\":[\"Audit\",\"Warn\"],\"validations\":[{\"expression\":\"has(object.spec.securityContext) \\u0026\\u0026 has(object.spec.securityContext.seccompProfile) \\u0026\\u0026 object.spec.securityContext.seccompProfile.type == 'RuntimeDefault'\",\"message\":\"Seccomp RuntimeDefault is mandatory.\"}]}}\n"
+                },
+                "creationTimestamp": "2026-12-12T11:36:03Z",
+                "generation": 1,
+                "name": "require-seccomp",
+                "resourceVersion": "44482",
+                "uid": "08ce1283-20e3-452d-85e0-306387a94bdb"
+            },
+            "spec": {
+                "failurePolicy": "Fail",
+                "matchConstraints": {
+                    "namespaceSelector": {
+                        "matchExpressions": [
+                            {
+                                "key": "kubernetes.io/metadata.name",
+                                "operator": "In",
+                                "values": [
+                                    "dev",
+                                    "prod"
+                                ]
+                            }
+                        ]
+                    },
+                    "resourceRules": [
+                        {
+                            "apiGroups": [
+                                ""
+                            ],
+                            "apiVersions": [
+                                "v1"
+                            ],
+                            "operations": [
+                                "CREATE",
+                                "UPDATE"
+                            ],
+                            "resources": [
+                                "pods"
+                            ]
+                        }
+                    ]
+                },
+                "validationActions": [
+                    "Audit",
+                    "Warn"
+                ],
+                "validations": [
+                    {
+                        "expression": "has(object.spec.securityContext) \u0026\u0026 has(object.spec.securityContext.seccompProfile) \u0026\u0026 object.spec.securityContext.seccompProfile.type == 'RuntimeDefault'",
+                        "message": "Seccomp RuntimeDefault is mandatory."
+                    }
+                ]
+            },
+            "status": {
+                "autogen": {
+                    "configs": {
+                        "cronjobs": {
+                            "spec": {
+                                "failurePolicy": "Fail",
+                                "matchConstraints": {
+                                    "namespaceSelector": {
+                                        "matchExpressions": [
+                                            {
+                                                "key": "kubernetes.io/metadata.name",
+                                                "operator": "In",
+                                                "values": [
+                                                    "dev",
+                                                    "prod"
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    "resourceRules": [
+                                        {
+                                            "apiGroups": [
+                                                "batch"
+                                            ],
+                                            "apiVersions": [
+                                                "v1"
+                                            ],
+                                            "operations": [
+                                                "CREATE",
+                                                "UPDATE"
+                                            ],
+                                            "resources": [
+                                                "cronjobs"
+                                            ]
+                                        }
+                                    ]
+                                },
+                                "validationActions": [
+                                    "Audit",
+                                    "Warn"
+                                ],
+                                "validations": [
+                                    {
+                                        "expression": "has(object.spec.jobTemplate.spec.template.spec.securityContext) \u0026\u0026 has(object.spec.jobTemplate.spec.template.spec.securityContext.seccompProfile) \u0026\u0026 object.spec.jobTemplate.spec.template.spec.securityContext.seccompProfile.type == 'RuntimeDefault'",
+                                        "message": "Seccomp RuntimeDefault is mandatory."
+                                    }
+                                ]
+                            },
+                            "targets": [
+                                {
+                                    "group": "batch",
+                                    "kind": "CronJob",
+                                    "resource": "cronjobs",
+                                    "version": "v1"
+                                }
+                            ]
+                        },
+                        "defaults": {
+                            "spec": {
+                                "failurePolicy": "Fail",
+                                "matchConstraints": {
+                                    "namespaceSelector": {
+                                        "matchExpressions": [
+                                            {
+                                                "key": "kubernetes.io/metadata.name",
+                                                "operator": "In",
+                                                "values": [
+                                                    "dev",
+                                                    "prod"
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    "resourceRules": [
+                                        {
+                                            "apiGroups": [
+                                                "apps"
+                                            ],
+                                            "apiVersions": [
+                                                "v1"
+                                            ],
+                                            "operations": [
+                                                "CREATE",
+                                                "UPDATE"
+                                            ],
+                                            "resources": [
+                                                "daemonsets",
+                                                "deployments",
+                                                "replicasets",
+                                                "statefulsets"
+                                            ]
+                                        },
+                                        {
+                                            "apiGroups": [
+                                                "batch"
+                                            ],
+                                            "apiVersions": [
+                                                "v1"
+                                            ],
+                                            "operations": [
+                                                "CREATE",
+                                                "UPDATE"
+                                            ],
+                                            "resources": [
+                                                "jobs"
+                                            ]
+                                        }
+                                    ]
+                                },
+                                "validationActions": [
+                                    "Audit",
+                                    "Warn"
+                                ],
+                                "validations": [
+                                    {
+                                        "expression": "has(object.spec.template.spec.securityContext) \u0026\u0026 has(object.spec.template.spec.securityContext.seccompProfile) \u0026\u0026 object.spec.template.spec.securityContext.seccompProfile.type == 'RuntimeDefault'",
+                                        "message": "Seccomp RuntimeDefault is mandatory."
+                                    }
+                                ]
+                            },
+                            "targets": [
+                                {
+                                    "group": "apps",
+                                    "kind": "DaemonSet",
+                                    "resource": "daemonsets",
+                                    "version": "v1"
+                                },
+                                {
+                                    "group": "apps",
+                                    "kind": "Deployment",
+                                    "resource": "deployments",
+                                    "version": "v1"
+                                },
+                                {
+                                    "group": "apps",
+                                    "kind": "ReplicaSet",
+                                    "resource": "replicasets",
+                                    "version": "v1"
+                                },
+                                {
+                                    "group": "apps",
+                                    "kind": "StatefulSet",
+                                    "resource": "statefulsets",
+                                    "version": "v1"
+                                },
+                                {
+                                    "group": "batch",
+                                    "kind": "Job",
+                                    "resource": "jobs",
+                                    "version": "v1"
+                                }
+                            ]
+                        }
+                    }
+                },
+                "conditionStatus": {
+                    "conditions": [
+                        {
+                            "lastTransitionTime": "2026-12-12T11:36:04Z",
+                            "message": "Webhook configured.",
+                            "reason": "Succeeded",
+                            "status": "True",
+                            "type": "WebhookConfigured"
+                        },
+                        {
+                            "lastTransitionTime": "2026-12-12T11:36:04Z",
+                            "message": "Policy is ready for reporting.",
+                            "reason": "Succeeded",
+                            "status": "True",
+                            "type": "RBACPermissionsGranted"
+                        }
+                    ],
+                    "message": "skip generating ValidatingAdmissionPolicy: not enabled.",
+                    "ready": true
+                },
+                "generated": false
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

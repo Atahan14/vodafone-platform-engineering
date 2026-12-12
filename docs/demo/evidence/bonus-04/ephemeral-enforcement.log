@@ -1,0 +1,1 @@
+Error from server: admission webhook "vpol.validate.kyverno.svc-fail-70da2a25" denied the request: Policy disallow-ephemeral-containers failed: Ephemeral containers are forbidden in application namespaces.

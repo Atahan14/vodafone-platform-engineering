@@ -1,0 +1,20 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: protect-production-quota
+spec:
+  failurePolicy: Fail
+  validationActions: [Audit, Deny]
+  matchConstraints:
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: prod
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: [CREATE, UPDATE, DELETE]
+        resources: [resourcequotas]
+  validations:
+    - expression: >-
+        request.operation == 'DELETE' ? oldObject.metadata.name != 'production-budget' : (object.metadata.name != 'production-budget' || (quantity(object.spec.hard['limits.cpu']) == quantity('2') && quantity(object.spec.hard['limits.memory']) == quantity('4Gi')))
+      message: "Production resource budget must remain 2 CPU and 4Gi memory."

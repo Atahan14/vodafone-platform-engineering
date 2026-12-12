@@ -1,0 +1,6 @@
+NAME                                            READY   STATUS      RESTARTS   AGE
+kyverno-admission-controller-77cc6f899b-x5fdl   1/1     Running     0          19m
+kyverno-background-controller-ff6dfd47-7whs6    1/1     Running     0          19m
+kyverno-cleanup-controller-c6fd94566-wxk65      1/1     Running     0          19m
+kyverno-migrate-resources-lrlfw                 0/1     Completed   0          14m
+kyverno-reports-controller-697cfbb445-jnhfr     1/1     Running     0          19m

@@ -1,0 +1,48 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: require-runtime-identity
+spec:
+  failurePolicy: Fail
+  validationActions:
+    - Audit
+    - Deny
+  matchConstraints:
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: In
+          values:
+            - dev
+            - prod
+    resourceRules:
+      - apiGroups:
+          - ''
+        apiVersions:
+          - v1
+        operations:
+          - CREATE
+          - UPDATE
+        resources:
+          - pods
+  validations:
+    - expression: has(object.spec.securityContext) && object.spec.securityContext.runAsNonRoot == true && object.spec.securityContext.runAsUser == 1000750000 && object.spec.securityContext.runAsGroup == 0
+      message: Platform runtime identity is required.
+    - expression: '(object.spec.containers +
+
+        object.spec.?initContainers.orValue([])).all(c,
+
+        !has(c.securityContext) ||
+
+        ((!has(c.securityContext.runAsUser) ||
+
+        c.securityContext.runAsUser == 1000750000) &&
+
+        (!has(c.securityContext.runAsGroup) ||
+
+        c.securityContext.runAsGroup == 0) &&
+
+        (!has(c.securityContext.runAsNonRoot) ||
+
+        c.securityContext.runAsNonRoot == true)))'
+      message: Container runtime identity override is forbidden.

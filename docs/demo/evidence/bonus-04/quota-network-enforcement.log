@@ -1,0 +1,8 @@
+========== QUOTA UPDATE ==========
+Error from server: admission webhook "vpol.validate.kyverno.svc-fail-30724055" denied the request: Policy protect-production-quota failed: Production resource budget must remain 2 CPU and 4Gi memory.
+========== QUOTA DELETE ==========
+Error from server: admission webhook "vpol.validate.kyverno.svc-fail-30724055" denied the request: Policy protect-production-quota failed: Production resource budget must remain 2 CPU and 4Gi memory.
+========== NETWORK POLICY DELETE ==========
+Error from server: admission webhook "vpol.validate.kyverno.svc-fail-70da2a25" denied the request: Policy protect-network-isolation failed: Default deny ingress isolation must be preserved.
+========== NETWORK POLICY UPDATE ==========
+Error from server: admission webhook "vpol.validate.kyverno.svc-fail-70da2a25" denied the request: Policy protect-network-isolation failed: Default deny ingress isolation must be preserved.

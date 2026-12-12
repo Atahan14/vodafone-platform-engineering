@@ -1,0 +1,30 @@
+========== compliant-deployment.json ==========
+deployment.apps/policy-test created (server dry run)
+RESULT: PASS (ALLOW)
+========== invalid-uid.json ==========
+Error from server: error when creating "invalid-uid.json": admission webhook "vpol.validate.kyverno.svc-fail-70da2a25" denied the request: Policy require-runtime-identity failed: Platform runtime identity is required.
+RESULT: PASS (DENY)
+========== writable-root.json ==========
+Error from server: error when creating "writable-root.json": admission webhook "vpol.validate.kyverno.svc-fail-70da2a25" denied the request: Policy require-container-security failed: Container security requirements are mandatory.
+RESULT: PASS (DENY)
+========== excessive-cpu.json ==========
+Error from server: error when creating "excessive-cpu.json": admission webhook "vpol.validate.kyverno.svc-fail-70da2a25" denied the request: Policy require-resource-budget failed: Container limits must not exceed 750m CPU and 512Mi memory.
+RESULT: PASS (DENY)
+========== excessive-memory.json ==========
+Error from server: error when creating "excessive-memory.json": admission webhook "vpol.validate.kyverno.svc-fail-70da2a25" denied the request: Policy require-resource-budget failed: Container limits must not exceed 750m CPU and 512Mi memory.
+RESULT: PASS (DENY)
+========== latest-image.json ==========
+Error from server: error when creating "latest-image.json": admission webhook "vpol.validate.kyverno.svc-fail-70da2a25" denied the request: Policy disallow-latest-tag failed: Explicit image version or SHA256 digest is required.
+RESULT: PASS (DENY)
+========== missing-resources.json ==========
+Error from server: error when creating "missing-resources.json": admission webhook "vpol.validate.kyverno.svc-fail-70da2a25" denied the request: Policy require-resource-budget failed: CPU and memory requests and limits are required.
+RESULT: PASS (DENY)
+========== invalid-seccomp.json ==========
+Warning: would violate PodSecurity "restricted:latest": seccompProfile (pod must not set securityContext.seccompProfile.type to "Unconfined")
+Error from server: error when creating "invalid-seccomp.json": admission webhook "vpol.validate.kyverno.svc-fail-70da2a25" denied the request: Policy require-seccomp failed: Seccomp RuntimeDefault is mandatory.
+RESULT: PASS (DENY)
+========== uid-override.json ==========
+Error from server: error when creating "uid-override.json": admission webhook "vpol.validate.kyverno.svc-fail-70da2a25" denied the request: Policy require-runtime-identity failed: Container runtime identity override is forbidden.
+RESULT: PASS (DENY)
+========== SUMMARY ==========
+PASS=9 FAIL=0

@@ -1,0 +1,55 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"policies.kyverno.io/v1","kind":"ValidatingPolicy","metadata":{"annotations":{},"name":"disallow-ephemeral-containers"},"spec":{"failurePolicy":"Fail","matchConstraints":{"namespaceSelector":{"matchExpressions":[{"key":"kubernetes.io/metadata.name","operator":"In","values":["dev","prod"]}]},"resourceRules":[{"apiGroups":[""],"apiVersions":["v1"],"operations":["UPDATE"],"resources":["pods/ephemeralcontainers"]}]},"validationActions":["Audit","Deny"],"validations":[{"expression":"size(object.spec.?ephemeralContainers.orValue([])) == 0","message":"Ephemeral containers are forbidden in application namespaces."}]}}
+  creationTimestamp: "2026-12-12T11:38:57Z"
+  generation: 2
+  name: disallow-ephemeral-containers
+  resourceVersion: "45569"
+  uid: 9c8dc5ab-42fb-48b2-81a6-4cd21ccca583
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    namespaceSelector:
+      matchExpressions:
+      - key: kubernetes.io/metadata.name
+        operator: In
+        values:
+        - dev
+        - prod
+    resourceRules:
+    - apiGroups:
+      - ""
+      apiVersions:
+      - v1
+      operations:
+      - UPDATE
+      resources:
+      - pods/ephemeralcontainers
+  validationActions:
+  - Audit
+  - Deny
+  validations:
+  - expression: size(object.spec.?ephemeralContainers.orValue([])) == 0
+    message: Ephemeral containers are forbidden in application namespaces.
+status:
+  autogen: {}
+  conditionStatus:
+    conditions:
+    - lastTransitionTime: "2026-12-12T11:38:57Z"
+      message: Webhook configured.
+      reason: Succeeded
+      status: "True"
+      type: WebhookConfigured
+    - lastTransitionTime: "2026-12-12T11:38:57Z"
+      message: 'Policy is not ready for reporting, missing permissions: get /v1, Resource=pods/ephemeralcontainers:
+        ; list /v1, Resource=pods/ephemeralcontainers: ; watch /v1, Resource=pods/ephemeralcontainers:
+        .'
+      reason: Failed
+      status: "False"
+      type: RBACPermissionsGranted
+    message: 'skip generating ValidatingAdmissionPolicy: not enabled.'
+    ready: false
+  generated: false

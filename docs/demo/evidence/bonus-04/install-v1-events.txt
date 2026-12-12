@@ -1,0 +1,10 @@
+LAST SEEN   TYPE      REASON             OBJECT                                    MESSAGE
+3m51s       Normal    Scheduled          pod/kyverno-check-legacy-policies-9jchs   Successfully assigned kyverno/kyverno-check-legacy-policies-9jchs to vf-platform-control-plane
+3m51s       Normal    SuccessfulCreate   job/kyverno-check-legacy-policies         Created pod: kyverno-check-legacy-policies-9jchs
+3m50s       Normal    Pulling            pod/kyverno-check-legacy-policies-9jchs   Pulling image "reg.kyverno.io/kyverno/kyverno-cli:v1.20.0"
+111s        Normal    SuccessfulDelete   job/kyverno-check-legacy-policies         Deleted pod: kyverno-check-legacy-policies-9jchs
+110s        Normal    Pulled             pod/kyverno-check-legacy-policies-9jchs   Successfully pulled image "reg.kyverno.io/kyverno/kyverno-cli:v1.20.0" in 2m0.424s (2m0.424s including waiting). Image size: 59784028 bytes.
+110s        Normal    Created            pod/kyverno-check-legacy-policies-9jchs   Container created
+109s        Normal    Started            pod/kyverno-check-legacy-policies-9jchs   Container started
+109s        Normal    Killing            pod/kyverno-check-legacy-policies-9jchs   Stopping container kyverno-cli
+107s        Warning   DeadlineExceeded   job/kyverno-check-legacy-policies         Job was active longer than specified deadline

@@ -1,0 +1,1073 @@
+apiVersion: v1
+items:
+- apiVersion: policies.kyverno.io/v1
+  kind: ValidatingPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"policies.kyverno.io/v1","kind":"ValidatingPolicy","metadata":{"annotations":{},"name":"disallow-ephemeral-containers"},"spec":{"evaluation":{"background":{"enabled":false}},"failurePolicy":"Fail","matchConstraints":{"namespaceSelector":{"matchExpressions":[{"key":"kubernetes.io/metadata.name","operator":"In","values":["dev","prod"]}]},"resourceRules":[{"apiGroups":[""],"apiVersions":["v1"],"operations":["UPDATE"],"resources":["pods/ephemeralcontainers"]}]},"validationActions":["Audit","Deny"],"validations":[{"expression":"size(object.spec.?ephemeralContainers.orValue([])) == 0","message":"Ephemeral containers are forbidden in application namespaces."}]}}
+    creationTimestamp: "2026-12-12T11:38:57Z"
+    generation: 3
+    name: disallow-ephemeral-containers
+    resourceVersion: "46218"
+    uid: 9c8dc5ab-42fb-48b2-81a6-4cd21ccca583
+  spec:
+    evaluation:
+      background:
+        enabled: false
+    failurePolicy: Fail
+    matchConstraints:
+      namespaceSelector:
+        matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: In
+          values:
+          - dev
+          - prod
+      resourceRules:
+      - apiGroups:
+        - ""
+        apiVersions:
+        - v1
+        operations:
+        - UPDATE
+        resources:
+        - pods/ephemeralcontainers
+    validationActions:
+    - Audit
+    - Deny
+    validations:
+    - expression: size(object.spec.?ephemeralContainers.orValue([])) == 0
+      message: Ephemeral containers are forbidden in application namespaces.
+  status:
+    autogen: {}
+    conditionStatus:
+      conditions:
+      - lastTransitionTime: "2026-12-12T11:38:57Z"
+        message: Webhook configured.
+        reason: Succeeded
+        status: "True"
+        type: WebhookConfigured
+      - lastTransitionTime: "2026-12-12T11:41:29Z"
+        message: Background scanning disabled; reporting permissions not required.
+        reason: Succeeded
+        status: "True"
+        type: RBACPermissionsGranted
+      message: 'skip generating ValidatingAdmissionPolicy: not enabled.'
+      ready: true
+    generated: false
+- apiVersion: policies.kyverno.io/v1
+  kind: ValidatingPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"policies.kyverno.io/v1","kind":"ValidatingPolicy","metadata":{"annotations":{},"name":"disallow-latest-tag"},"spec":{"failurePolicy":"Fail","matchConstraints":{"namespaceSelector":{"matchExpressions":[{"key":"kubernetes.io/metadata.name","operator":"In","values":["dev","prod"]}]},"resourceRules":[{"apiGroups":[""],"apiVersions":["v1"],"operations":["CREATE","UPDATE"],"resources":["pods"]}]},"validationActions":["Audit","Deny"],"validations":[{"expression":"(object.spec.containers + object.spec.?initContainers.orValue([])).all(c,\n  !c.image.matches('.*:latest(@.*)?$') \u0026\u0026\n  (c.image.matches('.*@sha256:[a-f0-9]{64}$') ||\n   c.image.matches('.*:[^/:@]+$')))","message":"Explicit image version or SHA256 digest is required."}]}}
+    creationTimestamp: "2026-12-12T11:37:07Z"
+    generation: 3
+    name: disallow-latest-tag
+    resourceVersion: "45574"
+    uid: 3fbcc0fb-15d9-41cf-b1aa-61571b67791e
+  spec:
+    failurePolicy: Fail
+    matchConstraints:
+      namespaceSelector:
+        matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: In
+          values:
+          - dev
+          - prod
+      resourceRules:
+      - apiGroups:
+        - ""
+        apiVersions:
+        - v1
+        operations:
+        - CREATE
+        - UPDATE
+        resources:
+        - pods
+    validationActions:
+    - Audit
+    - Deny
+    validations:
+    - expression: |-
+        (object.spec.containers + object.spec.?initContainers.orValue([])).all(c,
+          !c.image.matches('.*:latest(@.*)?$') &&
+          (c.image.matches('.*@sha256:[a-f0-9]{64}$') ||
+           c.image.matches('.*:[^/:@]+$')))
+      message: Explicit image version or SHA256 digest is required.
+  status:
+    autogen:
+      configs:
+        cronjobs:
+          spec:
+            failurePolicy: Fail
+            matchConstraints:
+              namespaceSelector:
+                matchExpressions:
+                - key: kubernetes.io/metadata.name
+                  operator: In
+                  values:
+                  - dev
+                  - prod
+              resourceRules:
+              - apiGroups:
+                - batch
+                apiVersions:
+                - v1
+                operations:
+                - CREATE
+                - UPDATE
+                resources:
+                - cronjobs
+            validationActions:
+            - Audit
+            - Deny
+            validations:
+            - expression: |-
+                (object.spec.jobTemplate.spec.template.spec.containers + object.spec.jobTemplate.spec.template.spec.?initContainers.orValue([])).all(c,
+                  !c.image.matches('.*:latest(@.*)?$') &&
+                  (c.image.matches('.*@sha256:[a-f0-9]{64}$') ||
+                   c.image.matches('.*:[^/:@]+$')))
+              message: Explicit image version or SHA256 digest is required.
+          targets:
+          - group: batch
+            kind: CronJob
+            resource: cronjobs
+            version: v1
+        defaults:
+          spec:
+            failurePolicy: Fail
+            matchConstraints:
+              namespaceSelector:
+                matchExpressions:
+                - key: kubernetes.io/metadata.name
+                  operator: In
+                  values:
+                  - dev
+                  - prod
+              resourceRules:
+              - apiGroups:
+                - apps
+                apiVersions:
+                - v1
+                operations:
+                - CREATE
+                - UPDATE
+                resources:
+                - daemonsets
+                - deployments
+                - replicasets
+                - statefulsets
+              - apiGroups:
+                - batch
+                apiVersions:
+                - v1
+                operations:
+                - CREATE
+                - UPDATE
+                resources:
+                - jobs
+            validationActions:
+            - Audit
+            - Deny
+            validations:
+            - expression: |-
+                (object.spec.template.spec.containers + object.spec.template.spec.?initContainers.orValue([])).all(c,
+                  !c.image.matches('.*:latest(@.*)?$') &&
+                  (c.image.matches('.*@sha256:[a-f0-9]{64}$') ||
+                   c.image.matches('.*:[^/:@]+$')))
+              message: Explicit image version or SHA256 digest is required.
+          targets:
+          - group: apps
+            kind: DaemonSet
+            resource: daemonsets
+            version: v1
+          - group: apps
+            kind: Deployment
+            resource: deployments
+            version: v1
+          - group: apps
+            kind: ReplicaSet
+            resource: replicasets
+            version: v1
+          - group: apps
+            kind: StatefulSet
+            resource: statefulsets
+            version: v1
+          - group: batch
+            kind: Job
+            resource: jobs
+            version: v1
+    conditionStatus:
+      conditions:
+      - lastTransitionTime: "2026-12-12T11:37:07Z"
+        message: Webhook configured.
+        reason: Succeeded
+        status: "True"
+        type: WebhookConfigured
+      - lastTransitionTime: "2026-12-12T11:37:07Z"
+        message: Policy is ready for reporting.
+        reason: Succeeded
+        status: "True"
+        type: RBACPermissionsGranted
+      message: 'skip generating ValidatingAdmissionPolicy: not enabled.'
+      ready: true
+    generated: false
+- apiVersion: policies.kyverno.io/v1
+  kind: ValidatingPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"policies.kyverno.io/v1","kind":"ValidatingPolicy","metadata":{"annotations":{},"name":"protect-network-isolation"},"spec":{"failurePolicy":"Fail","matchConstraints":{"namespaceSelector":{"matchExpressions":[{"key":"kubernetes.io/metadata.name","operator":"In","values":["dev","prod"]}]},"resourceRules":[{"apiGroups":["networking.k8s.io"],"apiVersions":["v1"],"operations":["CREATE","UPDATE","DELETE"],"resources":["networkpolicies"]}]},"validationActions":["Audit","Deny"],"validations":[{"expression":"request.operation == 'DELETE' ? oldObject.metadata.name != 'default-deny-ingress' : (object.metadata.name != 'default-deny-ingress' || (size(object.spec.podSelector.?matchLabels.orValue({})) == 0 \u0026\u0026 size(object.spec.podSelector.?matchExpressions.orValue([])) == 0 \u0026\u0026 object.spec.policyTypes.exists(t, t == 'Ingress') \u0026\u0026 size(object.spec.?ingress.orValue([])) == 0))","message":"Default deny ingress isolation must be preserved."}]}}
+    creationTimestamp: "2026-12-12T11:38:10Z"
+    generation: 2
+    name: protect-network-isolation
+    resourceVersion: "45572"
+    uid: bc3823d6-37ea-49f7-a4f4-d47a5ef605d4
+  spec:
+    failurePolicy: Fail
+    matchConstraints:
+      namespaceSelector:
+        matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: In
+          values:
+          - dev
+          - prod
+      resourceRules:
+      - apiGroups:
+        - networking.k8s.io
+        apiVersions:
+        - v1
+        operations:
+        - CREATE
+        - UPDATE
+        - DELETE
+        resources:
+        - networkpolicies
+    validationActions:
+    - Audit
+    - Deny
+    validations:
+    - expression: 'request.operation == ''DELETE'' ? oldObject.metadata.name != ''default-deny-ingress''
+        : (object.metadata.name != ''default-deny-ingress'' || (size(object.spec.podSelector.?matchLabels.orValue({}))
+        == 0 && size(object.spec.podSelector.?matchExpressions.orValue([])) == 0 &&
+        object.spec.policyTypes.exists(t, t == ''Ingress'') && size(object.spec.?ingress.orValue([]))
+        == 0))'
+      message: Default deny ingress isolation must be preserved.
+  status:
+    autogen: {}
+    conditionStatus:
+      conditions:
+      - lastTransitionTime: "2026-12-12T11:38:10Z"
+        message: Webhook configured.
+        reason: Succeeded
+        status: "True"
+        type: WebhookConfigured
+      - lastTransitionTime: "2026-12-12T11:38:10Z"
+        message: Policy is ready for reporting.
+        reason: Succeeded
+        status: "True"
+        type: RBACPermissionsGranted
+      message: 'skip generating ValidatingAdmissionPolicy: not enabled.'
+      ready: true
+    generated: false
+- apiVersion: policies.kyverno.io/v1
+  kind: ValidatingPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"policies.kyverno.io/v1","kind":"ValidatingPolicy","metadata":{"annotations":{},"name":"protect-production-quota"},"spec":{"failurePolicy":"Fail","matchConstraints":{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"prod"}},"resourceRules":[{"apiGroups":[""],"apiVersions":["v1"],"operations":["CREATE","UPDATE","DELETE"],"resources":["resourcequotas"]}]},"validationActions":["Audit","Deny"],"validations":[{"expression":"request.operation == 'DELETE' ? oldObject.metadata.name != 'production-budget' : (object.metadata.name != 'production-budget' || (quantity(object.spec.hard['limits.cpu']) == quantity('2') \u0026\u0026 quantity(object.spec.hard['limits.memory']) == quantity('4Gi')))","message":"Production resource budget must remain 2 CPU and 4Gi memory."}]}}
+    creationTimestamp: "2026-12-12T11:38:10Z"
+    generation: 2
+    name: protect-production-quota
+    resourceVersion: "45573"
+    uid: 932a5f97-facf-495e-b72a-078c16db22c7
+  spec:
+    failurePolicy: Fail
+    matchConstraints:
+      namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: prod
+      resourceRules:
+      - apiGroups:
+        - ""
+        apiVersions:
+        - v1
+        operations:
+        - CREATE
+        - UPDATE
+        - DELETE
+        resources:
+        - resourcequotas
+    validationActions:
+    - Audit
+    - Deny
+    validations:
+    - expression: 'request.operation == ''DELETE'' ? oldObject.metadata.name != ''production-budget''
+        : (object.metadata.name != ''production-budget'' || (quantity(object.spec.hard[''limits.cpu''])
+        == quantity(''2'') && quantity(object.spec.hard[''limits.memory'']) == quantity(''4Gi'')))'
+      message: Production resource budget must remain 2 CPU and 4Gi memory.
+  status:
+    autogen: {}
+    conditionStatus:
+      conditions:
+      - lastTransitionTime: "2026-12-12T11:38:10Z"
+        message: Webhook configured.
+        reason: Succeeded
+        status: "True"
+        type: WebhookConfigured
+      - lastTransitionTime: "2026-12-12T11:38:10Z"
+        message: Policy is ready for reporting.
+        reason: Succeeded
+        status: "True"
+        type: RBACPermissionsGranted
+      message: 'skip generating ValidatingAdmissionPolicy: not enabled.'
+      ready: true
+    generated: false
+- apiVersion: policies.kyverno.io/v1
+  kind: ValidatingPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"policies.kyverno.io/v1","kind":"ValidatingPolicy","metadata":{"annotations":{},"name":"require-container-security"},"spec":{"failurePolicy":"Fail","matchConstraints":{"namespaceSelector":{"matchExpressions":[{"key":"kubernetes.io/metadata.name","operator":"In","values":["dev","prod"]}]},"resourceRules":[{"apiGroups":[""],"apiVersions":["v1"],"operations":["CREATE","UPDATE"],"resources":["pods"]}]},"validationActions":["Audit","Deny"],"validations":[{"expression":"(object.spec.containers + object.spec.?initContainers.orValue([])).all(c,\n  has(c.securityContext) \u0026\u0026\n  c.securityContext.readOnlyRootFilesystem == true \u0026\u0026\n  c.securityContext.allowPrivilegeEscalation == false \u0026\u0026\n  (!has(c.securityContext.privileged) ||\n   c.securityContext.privileged == false) \u0026\u0026\n  has(c.securityContext.capabilities) \u0026\u0026\n  c.securityContext.capabilities.drop.exists(x, x == 'ALL') \u0026\u0026\n  (!has(c.securityContext.capabilities.add) ||\n   size(c.securityContext.capabilities.add) == 0))","message":"Container security requirements are mandatory."}]}}
+    creationTimestamp: "2026-12-12T11:36:03Z"
+    generation: 3
+    name: require-container-security
+    resourceVersion: "45582"
+    uid: 5f6e63de-14da-4309-84cb-cf741a525be7
+  spec:
+    failurePolicy: Fail
+    matchConstraints:
+      namespaceSelector:
+        matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: In
+          values:
+          - dev
+          - prod
+      resourceRules:
+      - apiGroups:
+        - ""
+        apiVersions:
+        - v1
+        operations:
+        - CREATE
+        - UPDATE
+        resources:
+        - pods
+    validationActions:
+    - Audit
+    - Deny
+    validations:
+    - expression: |-
+        (object.spec.containers + object.spec.?initContainers.orValue([])).all(c,
+          has(c.securityContext) &&
+          c.securityContext.readOnlyRootFilesystem == true &&
+          c.securityContext.allowPrivilegeEscalation == false &&
+          (!has(c.securityContext.privileged) ||
+           c.securityContext.privileged == false) &&
+          has(c.securityContext.capabilities) &&
+          c.securityContext.capabilities.drop.exists(x, x == 'ALL') &&
+          (!has(c.securityContext.capabilities.add) ||
+           size(c.securityContext.capabilities.add) == 0))
+      message: Container security requirements are mandatory.
+  status:
+    autogen:
+      configs:
+        cronjobs:
+          spec:
+            failurePolicy: Fail
+            matchConstraints:
+              namespaceSelector:
+                matchExpressions:
+                - key: kubernetes.io/metadata.name
+                  operator: In
+                  values:
+                  - dev
+                  - prod
+              resourceRules:
+              - apiGroups:
+                - batch
+                apiVersions:
+                - v1
+                operations:
+                - CREATE
+                - UPDATE
+                resources:
+                - cronjobs
+            validationActions:
+            - Audit
+            - Deny
+            validations:
+            - expression: |-
+                (object.spec.jobTemplate.spec.template.spec.containers + object.spec.jobTemplate.spec.template.spec.?initContainers.orValue([])).all(c,
+                  has(c.securityContext) &&
+                  c.securityContext.readOnlyRootFilesystem == true &&
+                  c.securityContext.allowPrivilegeEscalation == false &&
+                  (!has(c.securityContext.privileged) ||
+                   c.securityContext.privileged == false) &&
+                  has(c.securityContext.capabilities) &&
+                  c.securityContext.capabilities.drop.exists(x, x == 'ALL') &&
+                  (!has(c.securityContext.capabilities.add) ||
+                   size(c.securityContext.capabilities.add) == 0))
+              message: Container security requirements are mandatory.
+          targets:
+          - group: batch
+            kind: CronJob
+            resource: cronjobs
+            version: v1
+        defaults:
+          spec:
+            failurePolicy: Fail
+            matchConstraints:
+              namespaceSelector:
+                matchExpressions:
+                - key: kubernetes.io/metadata.name
+                  operator: In
+                  values:
+                  - dev
+                  - prod
+              resourceRules:
+              - apiGroups:
+                - apps
+                apiVersions:
+                - v1
+                operations:
+                - CREATE
+                - UPDATE
+                resources:
+                - daemonsets
+                - deployments
+                - replicasets
+                - statefulsets
+              - apiGroups:
+                - batch
+                apiVersions:
+                - v1
+                operations:
+                - CREATE
+                - UPDATE
+                resources:
+                - jobs
+            validationActions:
+            - Audit
+            - Deny
+            validations:
+            - expression: |-
+                (object.spec.template.spec.containers + object.spec.template.spec.?initContainers.orValue([])).all(c,
+                  has(c.securityContext) &&
+                  c.securityContext.readOnlyRootFilesystem == true &&
+                  c.securityContext.allowPrivilegeEscalation == false &&
+                  (!has(c.securityContext.privileged) ||
+                   c.securityContext.privileged == false) &&
+                  has(c.securityContext.capabilities) &&
+                  c.securityContext.capabilities.drop.exists(x, x == 'ALL') &&
+                  (!has(c.securityContext.capabilities.add) ||
+                   size(c.securityContext.capabilities.add) == 0))
+              message: Container security requirements are mandatory.
+          targets:
+          - group: apps
+            kind: DaemonSet
+            resource: daemonsets
+            version: v1
+          - group: apps
+            kind: Deployment
+            resource: deployments
+            version: v1
+          - group: apps
+            kind: ReplicaSet
+            resource: replicasets
+            version: v1
+          - group: apps
+            kind: StatefulSet
+            resource: statefulsets
+            version: v1
+          - group: batch
+            kind: Job
+            resource: jobs
+            version: v1
+    conditionStatus:
+      conditions:
+      - lastTransitionTime: "2026-12-12T11:36:04Z"
+        message: Webhook configured.
+        reason: Succeeded
+        status: "True"
+        type: WebhookConfigured
+      - lastTransitionTime: "2026-12-12T11:36:04Z"
+        message: Policy is ready for reporting.
+        reason: Succeeded
+        status: "True"
+        type: RBACPermissionsGranted
+      message: 'skip generating ValidatingAdmissionPolicy: not enabled.'
+      ready: true
+    generated: false
+- apiVersion: policies.kyverno.io/v1
+  kind: ValidatingPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"policies.kyverno.io/v1","kind":"ValidatingPolicy","metadata":{"annotations":{},"name":"require-resource-budget"},"spec":{"failurePolicy":"Fail","matchConstraints":{"namespaceSelector":{"matchExpressions":[{"key":"kubernetes.io/metadata.name","operator":"In","values":["dev","prod"]}]},"resourceRules":[{"apiGroups":[""],"apiVersions":["v1"],"operations":["CREATE","UPDATE"],"resources":["pods"]}]},"validationActions":["Audit","Deny"],"validations":[{"expression":"(object.spec.containers + object.spec.?initContainers.orValue([])).all(c,\n  has(c.resources) \u0026\u0026\n  has(c.resources.requests) \u0026\u0026\n  has(c.resources.limits) \u0026\u0026\n  'cpu' in c.resources.requests \u0026\u0026\n  'memory' in c.resources.requests \u0026\u0026\n  'cpu' in c.resources.limits \u0026\u0026\n  'memory' in c.resources.limits)","message":"CPU and memory requests and limits are required."},{"expression":"(object.spec.containers +\nobject.spec.?initContainers.orValue([])).all(c,\nhas(c.resources) \u0026\u0026\nhas(c.resources.limits) \u0026\u0026\n'cpu' in c.resources.limits \u0026\u0026\n'memory' in c.resources.limits \u0026\u0026\nquantity(c.resources.limits['cpu']).compareTo(quantity('750m')) \u003c= 0 \u0026\u0026\nquantity(c.resources.limits['memory']).compareTo(quantity('512Mi')) \u003c= 0)","message":"Container limits must not exceed 750m CPU and 512Mi memory."}]}}
+    creationTimestamp: "2026-12-12T11:37:08Z"
+    generation: 4
+    name: require-resource-budget
+    resourceVersion: "45583"
+    uid: 452b7f46-b81b-4f81-9348-cc6203ee0ffa
+  spec:
+    failurePolicy: Fail
+    matchConstraints:
+      namespaceSelector:
+        matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: In
+          values:
+          - dev
+          - prod
+      resourceRules:
+      - apiGroups:
+        - ""
+        apiVersions:
+        - v1
+        operations:
+        - CREATE
+        - UPDATE
+        resources:
+        - pods
+    validationActions:
+    - Audit
+    - Deny
+    validations:
+    - expression: |-
+        (object.spec.containers + object.spec.?initContainers.orValue([])).all(c,
+          has(c.resources) &&
+          has(c.resources.requests) &&
+          has(c.resources.limits) &&
+          'cpu' in c.resources.requests &&
+          'memory' in c.resources.requests &&
+          'cpu' in c.resources.limits &&
+          'memory' in c.resources.limits)
+      message: CPU and memory requests and limits are required.
+    - expression: |-
+        (object.spec.containers +
+        object.spec.?initContainers.orValue([])).all(c,
+        has(c.resources) &&
+        has(c.resources.limits) &&
+        'cpu' in c.resources.limits &&
+        'memory' in c.resources.limits &&
+        quantity(c.resources.limits['cpu']).compareTo(quantity('750m')) <= 0 &&
+        quantity(c.resources.limits['memory']).compareTo(quantity('512Mi')) <= 0)
+      message: Container limits must not exceed 750m CPU and 512Mi memory.
+  status:
+    autogen:
+      configs:
+        cronjobs:
+          spec:
+            failurePolicy: Fail
+            matchConstraints:
+              namespaceSelector:
+                matchExpressions:
+                - key: kubernetes.io/metadata.name
+                  operator: In
+                  values:
+                  - dev
+                  - prod
+              resourceRules:
+              - apiGroups:
+                - batch
+                apiVersions:
+                - v1
+                operations:
+                - CREATE
+                - UPDATE
+                resources:
+                - cronjobs
+            validationActions:
+            - Audit
+            - Deny
+            validations:
+            - expression: |-
+                (object.spec.jobTemplate.spec.template.spec.containers + object.spec.jobTemplate.spec.template.spec.?initContainers.orValue([])).all(c,
+                  has(c.resources) &&
+                  has(c.resources.requests) &&
+                  has(c.resources.limits) &&
+                  'cpu' in c.resources.requests &&
+                  'memory' in c.resources.requests &&
+                  'cpu' in c.resources.limits &&
+                  'memory' in c.resources.limits)
+              message: CPU and memory requests and limits are required.
+            - expression: |-
+                (object.spec.jobTemplate.spec.template.spec.containers +
+                object.spec.jobTemplate.spec.template.spec.?initContainers.orValue([])).all(c,
+                has(c.resources) &&
+                has(c.resources.limits) &&
+                'cpu' in c.resources.limits &&
+                'memory' in c.resources.limits &&
+                quantity(c.resources.limits['cpu']).compareTo(quantity('750m')) <= 0 &&
+                quantity(c.resources.limits['memory']).compareTo(quantity('512Mi')) <= 0)
+              message: Container limits must not exceed 750m CPU and 512Mi memory.
+          targets:
+          - group: batch
+            kind: CronJob
+            resource: cronjobs
+            version: v1
+        defaults:
+          spec:
+            failurePolicy: Fail
+            matchConstraints:
+              namespaceSelector:
+                matchExpressions:
+                - key: kubernetes.io/metadata.name
+                  operator: In
+                  values:
+                  - dev
+                  - prod
+              resourceRules:
+              - apiGroups:
+                - apps
+                apiVersions:
+                - v1
+                operations:
+                - CREATE
+                - UPDATE
+                resources:
+                - daemonsets
+                - deployments
+                - replicasets
+                - statefulsets
+              - apiGroups:
+                - batch
+                apiVersions:
+                - v1
+                operations:
+                - CREATE
+                - UPDATE
+                resources:
+                - jobs
+            validationActions:
+            - Audit
+            - Deny
+            validations:
+            - expression: |-
+                (object.spec.template.spec.containers + object.spec.template.spec.?initContainers.orValue([])).all(c,
+                  has(c.resources) &&
+                  has(c.resources.requests) &&
+                  has(c.resources.limits) &&
+                  'cpu' in c.resources.requests &&
+                  'memory' in c.resources.requests &&
+                  'cpu' in c.resources.limits &&
+                  'memory' in c.resources.limits)
+              message: CPU and memory requests and limits are required.
+            - expression: |-
+                (object.spec.template.spec.containers +
+                object.spec.template.spec.?initContainers.orValue([])).all(c,
+                has(c.resources) &&
+                has(c.resources.limits) &&
+                'cpu' in c.resources.limits &&
+                'memory' in c.resources.limits &&
+                quantity(c.resources.limits['cpu']).compareTo(quantity('750m')) <= 0 &&
+                quantity(c.resources.limits['memory']).compareTo(quantity('512Mi')) <= 0)
+              message: Container limits must not exceed 750m CPU and 512Mi memory.
+          targets:
+          - group: apps
+            kind: DaemonSet
+            resource: daemonsets
+            version: v1
+          - group: apps
+            kind: Deployment
+            resource: deployments
+            version: v1
+          - group: apps
+            kind: ReplicaSet
+            resource: replicasets
+            version: v1
+          - group: apps
+            kind: StatefulSet
+            resource: statefulsets
+            version: v1
+          - group: batch
+            kind: Job
+            resource: jobs
+            version: v1
+    conditionStatus:
+      conditions:
+      - lastTransitionTime: "2026-12-12T11:37:08Z"
+        message: Webhook configured.
+        reason: Succeeded
+        status: "True"
+        type: WebhookConfigured
+      - lastTransitionTime: "2026-12-12T11:37:08Z"
+        message: Policy is ready for reporting.
+        reason: Succeeded
+        status: "True"
+        type: RBACPermissionsGranted
+      message: 'skip generating ValidatingAdmissionPolicy: not enabled.'
+      ready: true
+    generated: false
+- apiVersion: policies.kyverno.io/v1
+  kind: ValidatingPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"policies.kyverno.io/v1","kind":"ValidatingPolicy","metadata":{"annotations":{},"name":"require-runtime-identity"},"spec":{"failurePolicy":"Fail","matchConstraints":{"namespaceSelector":{"matchExpressions":[{"key":"kubernetes.io/metadata.name","operator":"In","values":["dev","prod"]}]},"resourceRules":[{"apiGroups":[""],"apiVersions":["v1"],"operations":["CREATE","UPDATE"],"resources":["pods"]}]},"validationActions":["Audit","Deny"],"validations":[{"expression":"has(object.spec.securityContext) \u0026\u0026 object.spec.securityContext.runAsNonRoot == true \u0026\u0026 object.spec.securityContext.runAsUser == 1000750000 \u0026\u0026 object.spec.securityContext.runAsGroup == 0","message":"Platform runtime identity is required."},{"expression":"(object.spec.containers +\nobject.spec.?initContainers.orValue([])).all(c,\n!has(c.securityContext) ||\n((!has(c.securityContext.runAsUser) ||\nc.securityContext.runAsUser == 1000750000) \u0026\u0026\n(!has(c.securityContext.runAsGroup) ||\nc.securityContext.runAsGroup == 0) \u0026\u0026\n(!has(c.securityContext.runAsNonRoot) ||\nc.securityContext.runAsNonRoot == true)))","message":"Container runtime identity override is forbidden."}]}}
+    creationTimestamp: "2026-12-12T11:36:03Z"
+    generation: 3
+    name: require-runtime-identity
+    resourceVersion: "45584"
+    uid: 75ac24cf-bdcf-4b82-94e0-3b2c74ef2c95
+  spec:
+    failurePolicy: Fail
+    matchConstraints:
+      namespaceSelector:
+        matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: In
+          values:
+          - dev
+          - prod
+      resourceRules:
+      - apiGroups:
+        - ""
+        apiVersions:
+        - v1
+        operations:
+        - CREATE
+        - UPDATE
+        resources:
+        - pods
+    validationActions:
+    - Audit
+    - Deny
+    validations:
+    - expression: has(object.spec.securityContext) && object.spec.securityContext.runAsNonRoot
+        == true && object.spec.securityContext.runAsUser == 1000750000 && object.spec.securityContext.runAsGroup
+        == 0
+      message: Platform runtime identity is required.
+    - expression: |-
+        (object.spec.containers +
+        object.spec.?initContainers.orValue([])).all(c,
+        !has(c.securityContext) ||
+        ((!has(c.securityContext.runAsUser) ||
+        c.securityContext.runAsUser == 1000750000) &&
+        (!has(c.securityContext.runAsGroup) ||
+        c.securityContext.runAsGroup == 0) &&
+        (!has(c.securityContext.runAsNonRoot) ||
+        c.securityContext.runAsNonRoot == true)))
+      message: Container runtime identity override is forbidden.
+  status:
+    autogen:
+      configs:
+        cronjobs:
+          spec:
+            failurePolicy: Fail
+            matchConstraints:
+              namespaceSelector:
+                matchExpressions:
+                - key: kubernetes.io/metadata.name
+                  operator: In
+                  values:
+                  - dev
+                  - prod
+              resourceRules:
+              - apiGroups:
+                - batch
+                apiVersions:
+                - v1
+                operations:
+                - CREATE
+                - UPDATE
+                resources:
+                - cronjobs
+            validationActions:
+            - Audit
+            - Deny
+            validations:
+            - expression: has(object.spec.jobTemplate.spec.template.spec.securityContext)
+                && object.spec.jobTemplate.spec.template.spec.securityContext.runAsNonRoot
+                == true && object.spec.jobTemplate.spec.template.spec.securityContext.runAsUser
+                == 1000750000 && object.spec.jobTemplate.spec.template.spec.securityContext.runAsGroup
+                == 0
+              message: Platform runtime identity is required.
+            - expression: |-
+                (object.spec.jobTemplate.spec.template.spec.containers +
+                object.spec.jobTemplate.spec.template.spec.?initContainers.orValue([])).all(c,
+                !has(c.securityContext) ||
+                ((!has(c.securityContext.runAsUser) ||
+                c.securityContext.runAsUser == 1000750000) &&
+                (!has(c.securityContext.runAsGroup) ||
+                c.securityContext.runAsGroup == 0) &&
+                (!has(c.securityContext.runAsNonRoot) ||
+                c.securityContext.runAsNonRoot == true)))
+              message: Container runtime identity override is forbidden.
+          targets:
+          - group: batch
+            kind: CronJob
+            resource: cronjobs
+            version: v1
+        defaults:
+          spec:
+            failurePolicy: Fail
+            matchConstraints:
+              namespaceSelector:
+                matchExpressions:
+                - key: kubernetes.io/metadata.name
+                  operator: In
+                  values:
+                  - dev
+                  - prod
+              resourceRules:
+              - apiGroups:
+                - apps
+                apiVersions:
+                - v1
+                operations:
+                - CREATE
+                - UPDATE
+                resources:
+                - daemonsets
+                - deployments
+                - replicasets
+                - statefulsets
+              - apiGroups:
+                - batch
+                apiVersions:
+                - v1
+                operations:
+                - CREATE
+                - UPDATE
+                resources:
+                - jobs
+            validationActions:
+            - Audit
+            - Deny
+            validations:
+            - expression: has(object.spec.template.spec.securityContext) && object.spec.template.spec.securityContext.runAsNonRoot
+                == true && object.spec.template.spec.securityContext.runAsUser ==
+                1000750000 && object.spec.template.spec.securityContext.runAsGroup
+                == 0
+              message: Platform runtime identity is required.
+            - expression: |-
+                (object.spec.template.spec.containers +
+                object.spec.template.spec.?initContainers.orValue([])).all(c,
+                !has(c.securityContext) ||
+                ((!has(c.securityContext.runAsUser) ||
+                c.securityContext.runAsUser == 1000750000) &&
+                (!has(c.securityContext.runAsGroup) ||
+                c.securityContext.runAsGroup == 0) &&
+                (!has(c.securityContext.runAsNonRoot) ||
+                c.securityContext.runAsNonRoot == true)))
+              message: Container runtime identity override is forbidden.
+          targets:
+          - group: apps
+            kind: DaemonSet
+            resource: daemonsets
+            version: v1
+          - group: apps
+            kind: Deployment
+            resource: deployments
+            version: v1
+          - group: apps
+            kind: ReplicaSet
+            resource: replicasets
+            version: v1
+          - group: apps
+            kind: StatefulSet
+            resource: statefulsets
+            version: v1
+          - group: batch
+            kind: Job
+            resource: jobs
+            version: v1
+    conditionStatus:
+      conditions:
+      - lastTransitionTime: "2026-12-12T11:36:04Z"
+        message: Webhook configured.
+        reason: Succeeded
+        status: "True"
+        type: WebhookConfigured
+      - lastTransitionTime: "2026-12-12T11:36:04Z"
+        message: Policy is ready for reporting.
+        reason: Succeeded
+        status: "True"
+        type: RBACPermissionsGranted
+      message: 'skip generating ValidatingAdmissionPolicy: not enabled.'
+      ready: true
+    generated: false
+- apiVersion: policies.kyverno.io/v1
+  kind: ValidatingPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"policies.kyverno.io/v1","kind":"ValidatingPolicy","metadata":{"annotations":{},"name":"require-seccomp"},"spec":{"failurePolicy":"Fail","matchConstraints":{"namespaceSelector":{"matchExpressions":[{"key":"kubernetes.io/metadata.name","operator":"In","values":["dev","prod"]}]},"resourceRules":[{"apiGroups":[""],"apiVersions":["v1"],"operations":["CREATE","UPDATE"],"resources":["pods"]}]},"validationActions":["Audit","Deny"],"validations":[{"expression":"has(object.spec.securityContext) \u0026\u0026 has(object.spec.securityContext.seccompProfile) \u0026\u0026 object.spec.securityContext.seccompProfile.type == 'RuntimeDefault'","message":"Seccomp RuntimeDefault is mandatory."},{"expression":"(object.spec.containers +\nobject.spec.?initContainers.orValue([])).all(c,\n!has(c.securityContext) ||\n!has(c.securityContext.seccompProfile) ||\nc.securityContext.seccompProfile.type == 'RuntimeDefault')","message":"Container seccomp override is forbidden."}]}}
+    creationTimestamp: "2026-12-12T11:36:03Z"
+    generation: 3
+    name: require-seccomp
+    resourceVersion: "45585"
+    uid: 08ce1283-20e3-452d-85e0-306387a94bdb
+  spec:
+    failurePolicy: Fail
+    matchConstraints:
+      namespaceSelector:
+        matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: In
+          values:
+          - dev
+          - prod
+      resourceRules:
+      - apiGroups:
+        - ""
+        apiVersions:
+        - v1
+        operations:
+        - CREATE
+        - UPDATE
+        resources:
+        - pods
+    validationActions:
+    - Audit
+    - Deny
+    validations:
+    - expression: has(object.spec.securityContext) && has(object.spec.securityContext.seccompProfile)
+        && object.spec.securityContext.seccompProfile.type == 'RuntimeDefault'
+      message: Seccomp RuntimeDefault is mandatory.
+    - expression: |-
+        (object.spec.containers +
+        object.spec.?initContainers.orValue([])).all(c,
+        !has(c.securityContext) ||
+        !has(c.securityContext.seccompProfile) ||
+        c.securityContext.seccompProfile.type == 'RuntimeDefault')
+      message: Container seccomp override is forbidden.
+  status:
+    autogen:
+      configs:
+        cronjobs:
+          spec:
+            failurePolicy: Fail
+            matchConstraints:
+              namespaceSelector:
+                matchExpressions:
+                - key: kubernetes.io/metadata.name
+                  operator: In
+                  values:
+                  - dev
+                  - prod
+              resourceRules:
+              - apiGroups:
+                - batch
+                apiVersions:
+                - v1
+                operations:
+                - CREATE
+                - UPDATE
+                resources:
+                - cronjobs
+            validationActions:
+            - Audit
+            - Deny
+            validations:
+            - expression: has(object.spec.jobTemplate.spec.template.spec.securityContext)
+                && has(object.spec.jobTemplate.spec.template.spec.securityContext.seccompProfile)
+                && object.spec.jobTemplate.spec.template.spec.securityContext.seccompProfile.type
+                == 'RuntimeDefault'
+              message: Seccomp RuntimeDefault is mandatory.
+            - expression: |-
+                (object.spec.jobTemplate.spec.template.spec.containers +
+                object.spec.jobTemplate.spec.template.spec.?initContainers.orValue([])).all(c,
+                !has(c.securityContext) ||
+                !has(c.securityContext.seccompProfile) ||
+                c.securityContext.seccompProfile.type == 'RuntimeDefault')
+              message: Container seccomp override is forbidden.
+          targets:
+          - group: batch
+            kind: CronJob
+            resource: cronjobs
+            version: v1
+        defaults:
+          spec:
+            failurePolicy: Fail
+            matchConstraints:
+              namespaceSelector:
+                matchExpressions:
+                - key: kubernetes.io/metadata.name
+                  operator: In
+                  values:
+                  - dev
+                  - prod
+              resourceRules:
+              - apiGroups:
+                - apps
+                apiVersions:
+                - v1
+                operations:
+                - CREATE
+                - UPDATE
+                resources:
+                - daemonsets
+                - deployments
+                - replicasets
+                - statefulsets
+              - apiGroups:
+                - batch
+                apiVersions:
+                - v1
+                operations:
+                - CREATE
+                - UPDATE
+                resources:
+                - jobs
+            validationActions:
+            - Audit
+            - Deny
+            validations:
+            - expression: has(object.spec.template.spec.securityContext) && has(object.spec.template.spec.securityContext.seccompProfile)
+                && object.spec.template.spec.securityContext.seccompProfile.type ==
+                'RuntimeDefault'
+              message: Seccomp RuntimeDefault is mandatory.
+            - expression: |-
+                (object.spec.template.spec.containers +
+                object.spec.template.spec.?initContainers.orValue([])).all(c,
+                !has(c.securityContext) ||
+                !has(c.securityContext.seccompProfile) ||
+                c.securityContext.seccompProfile.type == 'RuntimeDefault')
+              message: Container seccomp override is forbidden.
+          targets:
+          - group: apps
+            kind: DaemonSet
+            resource: daemonsets
+            version: v1
+          - group: apps
+            kind: Deployment
+            resource: deployments
+            version: v1
+          - group: apps
+            kind: ReplicaSet
+            resource: replicasets
+            version: v1
+          - group: apps
+            kind: StatefulSet
+            resource: statefulsets
+            version: v1
+          - group: batch
+            kind: Job
+            resource: jobs
+            version: v1
+    conditionStatus:
+      conditions:
+      - lastTransitionTime: "2026-12-12T11:36:04Z"
+        message: Webhook configured.
+        reason: Succeeded
+        status: "True"
+        type: WebhookConfigured
+      - lastTransitionTime: "2026-12-12T11:36:04Z"
+        message: Policy is ready for reporting.
+        reason: Succeeded
+        status: "True"
+        type: RBACPermissionsGranted
+      message: 'skip generating ValidatingAdmissionPolicy: not enabled.'
+      ready: true
+    generated: false
+kind: List
+metadata:
+  resourceVersion: ""

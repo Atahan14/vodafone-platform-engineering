@@ -1,0 +1,2 @@
+NAME                REQUEST   LIMIT                                         AGE
+production-budget             limits.cpu: 1250m/2, limits.memory: 1Gi/4Gi   2d16h

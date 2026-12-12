@@ -1,0 +1,30 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: disallow-latest-tag
+spec:
+  failurePolicy: Fail
+  validationActions:
+    - Audit
+    - Deny
+  matchConstraints:
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: In
+          values:
+            - dev
+            - prod
+    resourceRules:
+      - apiGroups:
+          - ''
+        apiVersions:
+          - v1
+        operations:
+          - CREATE
+          - UPDATE
+        resources:
+          - pods
+  validations:
+    - expression: "(object.spec.containers + object.spec.?initContainers.orValue([])).all(c,\n  !c.image.matches('.*:latest(@.*)?$') &&\n  (c.image.matches('.*@sha256:[a-f0-9]{64}$') ||\n   c.image.matches('.*:[^/:@]+$')))"
+      message: Explicit image version or SHA256 digest is required.

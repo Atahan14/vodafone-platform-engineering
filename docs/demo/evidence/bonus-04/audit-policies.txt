@@ -1,0 +1,6 @@
+NAME                         AGE   READY
+disallow-latest-tag          4s    true
+require-container-security   68s   true
+require-resource-budget      3s    true
+require-runtime-identity     68s   true
+require-seccomp              68s   true

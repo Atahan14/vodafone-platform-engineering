@@ -1,0 +1,24 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: disallow-ephemeral-containers
+spec:
+  failurePolicy: Fail
+  validationActions: [Audit, Deny]
+  matchConstraints:
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: In
+          values: [dev, prod]
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: [UPDATE]
+        resources: [pods/ephemeralcontainers]
+  validations:
+    - expression: "size(object.spec.?ephemeralContainers.orValue([])) == 0"
+      message: "Ephemeral containers are forbidden in application namespaces."
+  evaluation:
+    background:
+      enabled: false

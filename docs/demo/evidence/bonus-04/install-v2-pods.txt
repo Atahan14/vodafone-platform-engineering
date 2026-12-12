@@ -1,0 +1,6 @@
+NAME                                            READY   STATUS      RESTARTS   AGE     IP             NODE                        NOMINATED NODE   READINESS GATES
+kyverno-admission-controller-77cc6f899b-x5fdl   1/1     Running     0          7m56s   10.244.0.99    vf-platform-control-plane   <none>           <none>
+kyverno-background-controller-ff6dfd47-7whs6    1/1     Running     0          7m56s   10.244.0.98    vf-platform-control-plane   <none>           <none>
+kyverno-cleanup-controller-c6fd94566-wxk65      1/1     Running     0          7m56s   10.244.0.100   vf-platform-control-plane   <none>           <none>
+kyverno-migrate-resources-lrlfw                 0/1     Completed   0          2m33s   10.244.0.102   vf-platform-control-plane   <none>           <none>
+kyverno-reports-controller-697cfbb445-jnhfr     1/1     Running     0          7m55s   10.244.0.101   vf-platform-control-plane   <none>           <none>
