@@ -535,100 +535,60 @@ eklenecektir.
 
 ---
 
-## Web Portal - Additional AI Findings
+## Web Portal - Ek Yapay Zekâ Bulguları
 
-### Heredoc pipeline error
+### Heredoc pipeline hatası
 
-AI generated a Python heredoc with incorrect pipe placement.
-The measurement script failed after a successful image build.
-Correcting the syntax preserved the image and 138-second result.
+AI tarafından oluşturulan Python heredoc komutunda pipe operatörü yanlış konumlandırıldı. Image build başarılı olmasına rağmen ölçüm scripti hata verdi. Sözdizimi düzeltilerek image ve 138 saniyelik build sonucu korundu.
 
-### Missing Docker metadata
+### Eksik Docker metadata bilgisi
 
-AI assumed Config.User existed in all image metadata.
-Alpine inspection failed because this field was absent.
-JSON inspection with jq fallback corrected the issue.
+AI, Config.User alanının tüm image metadata bilgilerinde bulunduğunu varsaydı. Alpine incelemesi başarısız oldu. jq fallback mekanizmasıyla sorun giderildi.
 
-### Rejected Trixie hypothesis
+### Reddedilen Trixie hipotezi
 
-AI suggested Trixie as a security improvement.
-Measured results showed 83 HIGH and 1 CRITICAL findings.
-The alternative was rejected based on evidence.
+AI, güvenlik iyileştirmesi için Trixie önerdi. Ölçümlerde 83 HIGH ve 1 CRITICAL bulgu tespit edildi. Alternatif reddedildi.
 
-Distroless had one fixable glibc finding.
-Alpine had zero OS findings and 35 bundled npm findings.
-Final Alpine application scan reported zero HIGH/CRITICAL.
+Distroless üzerinde düzeltilebilir bir glibc bulgusu tespit edildi. Alpine üzerinde sıfır OS bulgusu ve 35 npm bulgusu görüldü. Nihai Alpine application image taramasında HIGH veya CRITICAL bulgu bulunmadı.
 
-Base and application scan scopes were distinguished.
-No vulnerabilities were suppressed.
+Base image ve application image tarama kapsamları ayrı değerlendirildi. Hiçbir güvenlik açığı gizlenmedi.
 
-### Limitations
+### Sınırlamalar
 
-V2 initial build reused an existing npm cache.
-Alpine lifecycle metadata warning remains unresolved.
-Build-stage npm findings remain a supply-chain concern.
+- V2 ilk build işleminde mevcut npm cache kullanıldı.
+- Alpine lifecycle metadata uyarısı çözümlenemedi.
+- Build-stage npm bulguları supply-chain riski oluşturmaktadır.
 
-The operator executed all commands and supplied actual outputs.
-AI did not independently execute or attest to lab measurements.
+Tüm komutlar aday tarafından çalıştırılmıştır. AI, laboratuvar ölçümlerini bağımsız olarak gerçekleştirmemiş veya doğrulamamıştır.
 
 ## Task 03 - Performance Engineering
 
-AI assistance was used for k6 scenario design,
-Kubernetes diagnostics, resource optimization,
-Helm lifecycle configuration and documentation.
+AI; k6 senaryo tasarımı, Kubernetes teşhisi, kaynak optimizasyonu, Helm lifecycle yapılandırması ve dokümantasyon süreçlerinde kullanıldı.
 
-Observed AI-assisted implementation mistakes:
+### Gözlemlenen hatalar ve sonuçlar
 
-1. Initial k6 checks relied on content substrings
-   and aggregate check rates instead of per-request
-   business success.
+1. İlk k6 kontrollerinde istek başına business success yerine metin arama ve toplu check oranları kullanıldı.
+2. Null response body üzerinde HTML parsing yapılması nedeniyle dört bağlantı hatası ilk rollout business metriğine dahil edilemedi.
+3. Kubernetes Job specification tamamen kopyalandığında otomatik selector ve controller UID bilgileri korundu. Yalnızca Pod specification ve gerekli Job ayarları kopyalanarak sorun giderildi.
+4. İki indentation duyarlı sed komutu lifecycle template ekleyemedi. Schema validation başarılı olmasına rağmen eksiklik Helm render ve canlı Deployment incelemesinde tespit edildi.
+5. HPA CPU hedefinin %60 seviyesinden %35 seviyesine düşürülmesi spike latency SLO hedefini karşılamadı.
+6. Graceful termination HTTP erişilebilirliğini iyileştirdi ancak business seviyesinde zero-downtime hedefini karşılamadı.
 
-2. HTML parsing was attempted on null response
-   bodies, excluding four connection failures from
-   the initial rollout business metric.
+Başarısız deneyler ve reddedilen hipotezler repository içerisinde korunmuştur. AI önerileri gerçek ölçümler üzerinden değerlendirilmiştir.
 
-3. Cloning a complete Kubernetes Job specification
-   retained generated selectors and controller UIDs.
-   The corrected implementation copies only the
-   pod specification and explicit Job settings.
+## Task 04 - CI/CD ve DevSecOps
 
-4. Two indentation-sensitive sed commands failed
-   to insert the lifecycle template. Schema validation
-   passed despite the missing feature. Rendered and
-   live deployment inspection exposed the problem.
+AI; reusable workflow tasarımı, security gate, registry publishing, GitOps promotion ve evidence toplama süreçlerinde kullanıldı.
 
-5. Lowering the HPA CPU target from 60% to 35%
-   was insufficient to satisfy the spike latency SLO.
+### Gözlemlenen hatalar ve düzeltmeler
 
-6. Graceful termination improved HTTP availability
-   but did not achieve business-level zero-downtime.
+- Hatalı Trivy Action sürüm referansı workflow çalıştırılmadan önce düzeltildi.
+- İlk Trivy Action kurulum mekanizması her iki pipeline üzerinde başarısız oldu. Checksum doğrulamalı Trivy CLI installer ile değiştirildi.
+- Action pinning scriptinin oluşturduğu tekrarlanan yorum satırları düzenlendi.
+- Başarısız workflow için CLI log komutu boş çıktı döndürdü. Gerçek hata kayıtları GitHub API log arşivlerinden alındı.
+- ArgoCD Healthy durumu başlangıçta eski revision bilgisine aitti. Başarı kabul edilmeden önce çalışan image digest değerleri doğrulandı.
 
-Failed experiments and rejected hypotheses remain
-in the repository. AI suggestions were evaluated
-against actual measurements rather than assumed
-to be correct.
-
-## Task 04 - CI/CD and DevSecOps
-
-AI assisted with reusable workflow design, security gates,
-registry publishing, GitOps promotion and evidence collection.
-
-Observed mistakes and corrections:
-
-- An incorrect Trivy Action version reference was proposed.
-  The reference was corrected before workflow execution.
-- The initial Trivy Action installer failed in both pipelines.
-  It was replaced with a checksum-verified Trivy CLI installer.
-- The action pinning script produced duplicate comments.
-  The generated workflow comments were normalized.
-- The failed-run CLI log command returned empty output.
-  GitHub API log archives provided the actual failure evidence.
-- ArgoCD Healthy status initially referred to an older revision.
-  Actual running image digests were checked before accepting success.
-
-The candidate executed and verified the commands.
-The failed security test was intentionally isolated in a PR.
-No failed test changes were merged into main.
+Tüm komutlar aday tarafından çalıştırılmış ve sonuçları doğrulanmıştır. Negatif güvenlik testi ayrı bir PR üzerinde gerçekleştirilmiştir. Başarısız güvenlik testi değişiklikleri main branch ile birleştirilmemiştir.
 
 ## Bonus 02 - Otomatik Performans Kontrolü
 
