@@ -1,0 +1,12 @@
+========== ALLOWED ==========
+yes
+yes
+yes
+yes
+========== DENIED ==========
+no
+no
+no
+no
+no
+no

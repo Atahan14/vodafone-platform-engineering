@@ -1,0 +1,20 @@
+test_availability (test_diagnosis.DiagnosisTests.test_availability) ... ok
+test_crashloop (test_diagnosis.DiagnosisTests.test_crashloop) ... ok
+test_healthy (test_diagnosis.DiagnosisTests.test_healthy) ... ok
+test_human_approval (test_diagnosis.DiagnosisTests.test_human_approval) ... ok
+test_image_pull (test_diagnosis.DiagnosisTests.test_image_pull) ... ok
+test_latency (test_diagnosis.DiagnosisTests.test_latency) ... ok
+test_oom (test_diagnosis.DiagnosisTests.test_oom) ... ok
+test_pending (test_diagnosis.DiagnosisTests.test_pending) ... ok
+test_readiness (test_diagnosis.DiagnosisTests.test_readiness) ... ok
+test_restarts (test_diagnosis.DiagnosisTests.test_restarts) ... ok
+test_command_injection (test_guardrails.GuardrailTests.test_command_injection) ... ok
+test_extra_fields (test_guardrails.GuardrailTests.test_extra_fields) ... ok
+test_hallucinated_category (test_guardrails.GuardrailTests.test_hallucinated_category) ... ok
+test_sanitization (test_guardrails.GuardrailTests.test_sanitization) ... ok
+test_valid_action (test_guardrails.GuardrailTests.test_valid_action) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.003s
+
+OK

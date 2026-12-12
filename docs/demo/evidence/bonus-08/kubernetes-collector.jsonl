@@ -1,0 +1,74 @@
+[
+  {
+    "namespace": "dev",
+    "name": "demo-app-6f647d7b96-wwzq6",
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "demo-app",
+        "ready": true,
+        "restarts": 0,
+        "reason": null,
+        "last_termination": null
+      }
+    ]
+  },
+  {
+    "namespace": "dev",
+    "name": "orders-api-65b49856b9-xzlbb",
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "orders-api",
+        "ready": true,
+        "restarts": 0,
+        "reason": null,
+        "last_termination": null
+      }
+    ]
+  },
+  {
+    "namespace": "dev",
+    "name": "web-portal-668bb6769f-f9hnk",
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "web-portal",
+        "ready": true,
+        "restarts": 0,
+        "reason": null,
+        "last_termination": null
+      }
+    ]
+  }
+]
+[
+  {
+    "namespace": "prod",
+    "name": "orders-api-7547c79bb5-qqm5q",
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "orders-api",
+        "ready": true,
+        "restarts": 0,
+        "reason": null,
+        "last_termination": null
+      }
+    ]
+  },
+  {
+    "namespace": "prod",
+    "name": "web-portal-64dc6b7459-58qbl",
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "web-portal",
+        "ready": true,
+        "restarts": 0,
+        "reason": null,
+        "last_termination": null
+      }
+    ]
+  }
+]

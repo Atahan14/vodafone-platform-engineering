@@ -1,0 +1,18 @@
+========== PATCH VALIDATION ==========
+PASS
+========== GITOPS UNCHANGED ==========
+PASS
+========== APPLICATION HEALTH ==========
+NAME                  SYNC STATUS   HEALTH STATUS
+demo-app-dev          Synced        Healthy
+orders-api-dev        Synced        Healthy
+orders-api-prod       Synced        Healthy
+platform-kyverno      Synced        Healthy
+platform-monitoring   Synced        Healthy
+platform-security     Synced        Healthy
+web-portal-dev        Synced        Healthy
+web-portal-prod       Synced        Healthy
+========== PROD PODS ==========
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-7547c79bb5-qqm5q   1/1     Running   0          20h
+web-portal-64dc6b7459-58qbl   1/1     Running   0          24h

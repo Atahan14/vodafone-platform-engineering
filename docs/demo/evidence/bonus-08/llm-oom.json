@@ -1,0 +1,28 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "scenario": "synthetic-oom",
+  "llm_analysis": {
+    "probable_root_cause": "The JVM heap size is configured too close to the container memory limit, causing the container to exceed its cgroup memory limit due to non-heap memory overhead (Metaspace, Code Cache, Thread Stacks, and Direct Buffers).",
+    "evidence": {
+      "facts": [
+        "Container memory limit is 1024Mi.",
+        "JVM max heap is 900Mi.",
+        "Application is being OOMKilled (Restart count: 5).",
+        "The gap between heap and limit is only 124Mi (approx 12%)."
+      ],
+      "hypotheses": [
+        "The 124Mi overhead is insufficient for the JVM's native memory requirements under load.",
+        "The application may be experiencing a native memory leak or high Metaspace usage."
+      ]
+    },
+    "recommended_action": "Reduce the JVM maximum heap size to 768Mi (approx 75% of container limit) to provide sufficient headroom for non-heap memory, or increase the container memory limit to 1280Mi.",
+    "validation_steps": [
+      "Monitor 'container_memory_working_set_bytes' vs 'jvm_memory_used_bytes' in Prometheus.",
+      "Check 'java_lang_OperatingSystem_CommittedVirtualMemorySize' to identify native memory growth.",
+      "Verify if OOMKills cease after adjusting the heap-to-limit ratio.",
+      "Review GC logs for frequent Full GCs indicating memory pressure."
+    ],
+    "human_handover": "Human approval is mandatory. Please review the proposed heap reduction strategy and confirm if the application's current load profile justifies an increase in container memory limits instead of a heap reduction."
+  },
+  "automatic_remediation": false
+}

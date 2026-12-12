@@ -1,0 +1,15 @@
+test_availability (test_diagnosis.DiagnosisTests.test_availability) ... ok
+test_crashloop (test_diagnosis.DiagnosisTests.test_crashloop) ... ok
+test_healthy (test_diagnosis.DiagnosisTests.test_healthy) ... ok
+test_human_approval (test_diagnosis.DiagnosisTests.test_human_approval) ... ok
+test_image_pull (test_diagnosis.DiagnosisTests.test_image_pull) ... ok
+test_latency (test_diagnosis.DiagnosisTests.test_latency) ... ok
+test_oom (test_diagnosis.DiagnosisTests.test_oom) ... ok
+test_pending (test_diagnosis.DiagnosisTests.test_pending) ... ok
+test_readiness (test_diagnosis.DiagnosisTests.test_readiness) ... ok
+test_restarts (test_diagnosis.DiagnosisTests.test_restarts) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.001s
+
+OK

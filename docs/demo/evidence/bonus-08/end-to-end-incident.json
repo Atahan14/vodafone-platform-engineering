@@ -1,0 +1,67 @@
+{
+  "scenario": "synthetic-java-oom",
+  "synthetic": true,
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "category": "Memory",
+      "target": "prod/synthetic-orders-api",
+      "evidence": "Previous termination: OOMKilled",
+      "recommended_action": "Inspect memory limits and application heap",
+      "approval_required": true
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Application",
+      "target": "prod/synthetic-orders-api",
+      "evidence": "CrashLoopBackOff",
+      "recommended_action": "Inspect startup failure and configuration",
+      "approval_required": true
+    },
+    {
+      "severity": "WARNING",
+      "category": "Readiness",
+      "target": "prod/synthetic-orders-api",
+      "evidence": "Container not ready",
+      "recommended_action": "Inspect readiness probe and events",
+      "approval_required": true
+    },
+    {
+      "severity": "WARNING",
+      "category": "Stability",
+      "target": "prod/synthetic-orders-api",
+      "evidence": "Restart count: 5",
+      "recommended_action": "Investigate termination history",
+      "approval_required": true
+    }
+  ],
+  "ai_advice": {
+    "status": "REVIEW_REQUIRED",
+    "model": "gemini-3.1-flash-lite",
+    "llm_called": true,
+    "recommendation": {
+      "category": "Memory",
+      "action": "REVIEW_MEMORY",
+      "approval_required": true,
+      "automatic_remediation": false
+    }
+  },
+  "remediation": {
+    "title": "SRE review: REVIEW_MEMORY",
+    "type": "GITOPS_PR_PROPOSAL",
+    "review": "Review JVM heap and memory limits",
+    "repository_path": "gitops/applications/",
+    "required_checks": [
+      "Verify incident evidence",
+      "Validate resource quota",
+      "Validate Kyverno policies",
+      "Render Helm manifests",
+      "Run performance regression tests"
+    ],
+    "approval_required": true,
+    "auto_apply": false,
+    "auto_merge": false,
+    "repository_modified": false
+  },
+  "cluster_modified": false
+}

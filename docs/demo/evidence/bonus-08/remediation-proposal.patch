@@ -1,0 +1,11 @@
+--- a/gitops/applications/orders-api/dev-values.yaml
++++ b/gitops/applications/orders-api/dev-values.yaml
+@@ -6,6 +6,8 @@
+   type: java
+   environment: dev
+ env:
++  - name: JAVA_TOOL_OPTIONS
++    value: "-XX:MaxRAMPercentage=60.0"
+   - name: CACHE_DIR
+     value: /app/cache
+   - name: MANAGEMENT_METRICS_DISTRIBUTION_PERCENTILESHISTOGRAM_HTTP_SERVER_REQUESTS

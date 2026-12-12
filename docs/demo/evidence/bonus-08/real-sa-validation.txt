@@ -1,0 +1,17 @@
+========== IDENTITY ==========
+ATTRIBUTE                                           VALUE
+Username                                            system:serviceaccount:sre-agent:sre-agent
+UID                                                 f44fb495-b2de-477e-8119-e5585db48b42
+Groups                                              [system:serviceaccounts system:serviceaccounts:sre-agent system:authenticated]
+Extra: authentication.kubernetes.io/credential-id   [JTI=c3b8ebd5-cdd6-448f-831e-d97b477f464c]
+========== ALLOWED ==========
+NAME                          READY   STATUS    RESTARTS   AGE
+orders-api-7547c79bb5-qqm5q   1/1     Running   0          20h
+web-portal-64dc6b7459-58qbl   1/1     Running   0          24h
+========== DENIED ==========
+no
+no
+no
+Warning: resource 'nodes' is not namespace scoped
+
+no

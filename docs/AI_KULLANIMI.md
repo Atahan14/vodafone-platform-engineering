@@ -723,3 +723,36 @@ Başarısız sonuçlar değiştirilmeden raporlandı.
 
 k6 seçimi yalnızca performans ölçümlerine değil,
 CI/CD entegrasyonu ve bakım kolaylığına dayandı.
+
+## Bonus 08 - AI SRE Agent
+
+AI, collector, diagnosis engine, guardrails ve
+GitOps proposal geliştirilmesinde kullanıldı.
+
+### Başarısız model seçimi
+
+İlk seçilen gemini-2.5-flash-lite modeli,
+model listesinde bulunmasına rağmen generateContent
+çağrısında HTTP 404 döndürdü.
+
+gemini-3.1-flash-lite ile gerçek JSON yanıtı alındı.
+
+### Reddedilen AI önerisi
+
+Sentetik Java OOM senaryosunda model,
+container memory limitini 1280Mi seviyesine
+çıkarmayı alternatif çözüm olarak önerdi.
+
+Platformun Kyverno politikası maksimum 512Mi
+container memory limitine izin verdiğinden bu
+öneri uygulanmadı.
+
+### Güvenlik kararı
+
+LLM serbest komut üretip çalıştıramaz.
+Incident kategorileri ve aksiyonlar allowlist ile
+sınırlandırılmıştır.
+
+DEV orders-api için JVM heap ayarı içeren
+dry-run GitOps patch oluşturuldu.
+Patch doğrulandı ancak uygulanmadı.

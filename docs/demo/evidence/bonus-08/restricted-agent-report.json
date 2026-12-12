@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-12-12T14:37:10.935596+00:00",
+  "agent": "vf-sre-agent",
+  "mode": "read-only",
+  "status": "HEALTHY",
+  "pods_inspected": 5,
+  "metrics_collected": [
+    "availability",
+    "cpu",
+    "memory",
+    "latency_p95",
+    "restarts"
+  ],
+  "collection_errors": [],
+  "findings": [],
+  "ai_advice": {
+    "status": "NO_INCIDENT",
+    "llm_called": false
+  },
+  "remediation": null,
+  "automatic_remediation": false,
+  "human_approval_required": true
+}
