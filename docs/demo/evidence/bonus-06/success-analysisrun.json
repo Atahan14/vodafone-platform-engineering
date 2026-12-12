@@ -1,0 +1,104 @@
+{
+    "apiVersion": "argoproj.io/v1alpha1",
+    "kind": "AnalysisRun",
+    "metadata": {
+        "annotations": {
+            "rollout.argoproj.io/revision": "2"
+        },
+        "creationTimestamp": "2026-12-12T12:18:12Z",
+        "generation": 5,
+        "labels": {
+            "app.kubernetes.io/name": "orders-api",
+            "rollout-type": "Step",
+            "rollouts-pod-template-hash": "65b49856b9",
+            "step-index": "2"
+        },
+        "name": "orders-api-65b49856b9-2-2",
+        "namespace": "dev",
+        "ownerReferences": [
+            {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "blockOwnerDeletion": true,
+                "controller": true,
+                "kind": "Rollout",
+                "name": "orders-api",
+                "uid": "c66873a9-c276-4c5c-830d-1d58613d2cb7"
+            }
+        ],
+        "resourceVersion": "55510",
+        "uid": "604abbc5-bf43-4813-964b-5cd268ee3a8e"
+    },
+    "spec": {
+        "args": [
+            {
+                "name": "canary-hash",
+                "value": "65b49856b9"
+            }
+        ],
+        "metrics": [
+            {
+                "consecutiveErrorLimit": 0,
+                "count": 3,
+                "failureCondition": "len(result) != 1 || result[0] \u003c 1",
+                "failureLimit": 0,
+                "initialDelay": "30s",
+                "interval": "15s",
+                "name": "canary-availability",
+                "provider": {
+                    "prometheus": {
+                        "address": "http://monitoring-kube-prometheus-prometheus.monitoring.svc.cluster.local:9090",
+                        "authentication": {
+                            "basicAuth": {},
+                            "oauth2": {},
+                            "sigv4": {}
+                        },
+                        "query": "min(up{\n  namespace=\"dev\",\n  service=\"orders-api\",\n  pod=~\"orders-api-{{args.canary-hash}}-.*\"\n}) or vector(0)\n"
+                    }
+                },
+                "successCondition": "len(result) == 1 \u0026\u0026 result[0] \u003e= 1"
+            }
+        ]
+    },
+    "status": {
+        "completedAt": "2026-12-12T12:19:12Z",
+        "dryRunSummary": {},
+        "metricResults": [
+            {
+                "consecutiveSuccess": 3,
+                "count": 3,
+                "measurements": [
+                    {
+                        "finishedAt": "2026-12-12T12:18:42Z",
+                        "phase": "Successful",
+                        "startedAt": "2026-12-12T12:18:42Z",
+                        "value": "[1]"
+                    },
+                    {
+                        "finishedAt": "2026-12-12T12:18:57Z",
+                        "phase": "Successful",
+                        "startedAt": "2026-12-12T12:18:57Z",
+                        "value": "[1]"
+                    },
+                    {
+                        "finishedAt": "2026-12-12T12:19:12Z",
+                        "phase": "Successful",
+                        "startedAt": "2026-12-12T12:19:12Z",
+                        "value": "[1]"
+                    }
+                ],
+                "metadata": {
+                    "ResolvedPrometheusQuery": "min(up{\n  namespace=\"dev\",\n  service=\"orders-api\",\n  pod=~\"orders-api-65b49856b9-.*\"\n}) or vector(0)\n"
+                },
+                "name": "canary-availability",
+                "phase": "Successful",
+                "successful": 3
+            }
+        ],
+        "phase": "Successful",
+        "runSummary": {
+            "count": 1,
+            "successful": 1
+        },
+        "startedAt": "2026-12-12T12:18:12Z"
+    }
+}
